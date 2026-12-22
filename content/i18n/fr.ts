@@ -15,7 +15,17 @@ export const fr = {
   home: {
     menuButton: "Voir le menu du jour",
     scenes: {
+      matin: { title: "Le matin à Cotonou.", line: "Le café est servi." },
       midi: { title: "Midi à Cotonou.", line: "Le poisson est prêt." },
+      gouter: { title: "Le goûter à Cotonou.", line: "Le thé glacé est prêt." },
+      soir: { title: "Le soir à Cotonou.", line: "Les lampes s’allument." },
+    },
+    turnHint: "Glissez sur le plat pour le tourner.",
+    ingredients: {
+      fish: "Poisson frit",
+      plantain: "Alloco, plantain frit",
+      sauce: "Sauce pimentée et sauce verte",
+      plate: "{item} · le plat {price}",
     },
   },
   nav: {

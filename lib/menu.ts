@@ -32,3 +32,12 @@ export function lowestPrice(dish: Dish): number {
 export function featuredDish(moment: Moment): Dish | undefined {
   return dishes.find((dish) => dish.model && dish.moments.includes(moment));
 }
+
+/** The dish a scene shows: its featured dish, or a drink of that moment while it has no model. */
+export function sceneDish(moment: Moment): Dish | undefined {
+  return (
+    featuredDish(moment) ??
+    dishes.find((dish) => dish.moments.includes(moment) && dish.category === "boisson") ??
+    dishes.find((dish) => dish.moments.includes(moment))
+  );
+}

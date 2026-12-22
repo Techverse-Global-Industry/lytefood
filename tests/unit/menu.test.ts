@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { featuredDish, getBranch, getDish, lowestPrice, priceAt } from "@/lib/menu";
+import { featuredDish, getBranch, getDish, lowestPrice, priceAt, sceneDish } from "@/lib/menu";
 import { formatPrice } from "@/lib/money";
 
 describe("formatPrice", () => {
@@ -37,5 +37,10 @@ describe("menu", () => {
     expect(featuredDish("midi")?.slug).toBe("poisson-frit");
     expect(featuredDish("gouter")?.slug).toBe("the-glace");
     expect(featuredDish("soir")).toBeUndefined();
+  });
+
+  it("gives every scene a dish, a drink in the evening until it has a model", () => {
+    expect(sceneDish("midi")?.slug).toBe("poisson-frit");
+    expect(sceneDish("soir")?.slug).toBe("cocktail-ananas");
   });
 });
