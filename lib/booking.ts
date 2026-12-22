@@ -1,7 +1,7 @@
 import { openingPeriods } from "./hours";
-import { beninClock, beninTime } from "./time";
+import { BENIN_TIME_ZONE, beninClock, beninTime } from "./time";
 import type { Branch } from "./types";
-import { BENIN_TIME_ZONE, formatTime } from "./whatsapp";
+import { formatTime } from "./whatsapp";
 
 export type Booking = {
   branch: string;

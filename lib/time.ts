@@ -2,6 +2,8 @@
  * Cotonou wall-clock time. Benin stays on UTC+1 all year, so a fixed offset is exact and
  * every phone computes the same hours, whatever its own time zone.
  */
+export const BENIN_TIME_ZONE = "Africa/Porto-Novo";
+
 const OFFSET_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -55,4 +57,22 @@ export function formatClock(at: Date, locale: "fr" | "en"): string {
   const hour = Math.floor(minutes / 60);
   const minute = String(minutes % 60).padStart(2, "0");
   return locale === "fr" ? `${hour}h${minute}` : `${hour}:${minute}`;
+}
+
+const weekdays = {
+  fr: new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: BENIN_TIME_ZONE }),
+  en: new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: BENIN_TIME_ZONE }),
+};
+
+/** "aujourd’hui", "demain", or the weekday, relative to now in Cotonou. */
+export function dayName(
+  target: Date,
+  now: Date,
+  locale: "fr" | "en",
+  words: { today: string; tomorrow: string },
+): string {
+  const days = daysBetween(now, target);
+  if (days === 0) return words.today;
+  if (days === 1) return words.tomorrow;
+  return weekdays[locale].format(target);
 }

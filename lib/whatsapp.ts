@@ -1,23 +1,11 @@
 import { getDish } from "./menu";
 import { formatPrice } from "./money";
+import { formatClock } from "./time";
 import type { Branch, Order, OrderMode } from "./types";
-
-/** Cotonou time, whatever the time zone of the phone that writes the order. */
-export const BENIN_TIME_ZONE = "Africa/Porto-Novo";
-
-const clock = new Intl.DateTimeFormat("fr-FR", {
-  hour: "numeric",
-  minute: "2-digit",
-  hourCycle: "h23",
-  timeZone: BENIN_TIME_ZONE,
-});
 
 /** "12h45", as written in Cotonou. */
 export function formatTime(iso: string): string {
-  const parts = clock.formatToParts(new Date(iso));
-  const hour = Number(parts.find((part) => part.type === "hour")?.value ?? 0);
-  const minute = parts.find((part) => part.type === "minute")?.value ?? "00";
-  return `${hour}h${minute}`;
+  return formatClock(new Date(iso), "fr");
 }
 
 const modeLabel: Record<OrderMode, string> = {

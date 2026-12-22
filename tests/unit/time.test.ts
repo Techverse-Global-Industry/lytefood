@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { currentMoment, momentAt } from "@/lib/moment";
-import { addDays, beninClock, beninTime, daysBetween, formatClock } from "@/lib/time";
+import { addDays, beninClock, beninTime, dayName, daysBetween, formatClock } from "@/lib/time";
 
 const utc = (iso: string) => new Date(`${iso}Z`);
 
@@ -34,5 +34,17 @@ describe("daysBetween and formatClock", () => {
   it("writes the time the French or the English way", () => {
     expect(formatClock(utc("2026-12-22T11:45:00"), "fr")).toBe("12h45");
     expect(formatClock(utc("2026-12-22T08:05:00"), "en")).toBe("9:05");
+  });
+});
+
+describe("dayName", () => {
+  const words = { today: "aujourd’hui", tomorrow: "demain" };
+  const now = utc("2026-12-22T10:00:00");
+
+  it("says today, tomorrow, or the weekday", () => {
+    expect(dayName(utc("2026-12-22T20:00:00"), now, "fr", words)).toBe("aujourd’hui");
+    expect(dayName(utc("2026-12-23T06:00:00"), now, "fr", words)).toBe("demain");
+    expect(dayName(utc("2026-12-25T06:00:00"), now, "fr", words)).toBe("vendredi");
+    expect(dayName(utc("2026-12-25T06:00:00"), now, "en", words)).toBe("Friday");
   });
 });
