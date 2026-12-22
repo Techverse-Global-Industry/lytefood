@@ -53,4 +53,25 @@ describe("DeviceOrderStore", () => {
     await store.clear();
     expect(await store.list()).toEqual([]);
   });
+
+  it("updates the stage, reason and cooked lines", async () => {
+    const store = freshStore();
+    await store.add(sampleOrder(2));
+    const updated = await store.update("AV-7K3Q", {
+      stage: "annulee",
+      reason: "Fermé",
+      cooked: [0],
+    });
+    expect(updated).toMatchObject({ stage: "annulee", reason: "Fermé", cooked: [0] });
+    expect(await store.get("AV-7K3Q")).toEqual(updated);
+    await expect(store.update("AV-9999", { stage: "prete" })).rejects.toThrow("Unknown order");
+  });
+
+  it("deletes orders older than a date", async () => {
+    const store = freshStore();
+    await store.add(sampleOrder(1, { id: "AV-2222", createdAt: "2026-11-01T10:00:00.000Z" }));
+    await store.add(sampleOrder(1, { id: "AV-3333", createdAt: "2026-12-20T10:00:00.000Z" }));
+    expect(await store.removeOlderThan(new Date("2026-11-22T11:00:00.000Z"))).toBe(1);
+    expect((await store.list()).map((order) => order.id)).toEqual(["AV-3333"]);
+  });
 });

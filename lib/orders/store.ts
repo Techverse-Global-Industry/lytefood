@@ -13,6 +13,9 @@ export const BOARD_DB = "lyte-equipe";
 /** The customer's own orders, for Mes commandes. */
 export const CUSTOMER_DB = "lyte-commandes";
 
+/** Orders delete themselves after this many days. */
+export const KEEP_DAYS = 30;
+
 /**
  * Keeps orders in IndexedDB on this device. Version 1 has no server: the backend version
  * swaps in a store with the same methods that calls one.
@@ -60,6 +63,34 @@ export class DeviceOrderStore implements OrderStore {
   /** Forgets every order on this device. */
   async clear(): Promise<void> {
     await (await this.db).clear("orders");
+  }
+
+  /** Changes what the board tracks about an order: its stage, the reason, the cooked lines. */
+  async update(
+    id: string,
+    change: Partial<Pick<Order, "stage" | "reason" | "cooked">>,
+  ): Promise<Order> {
+    const tx = (await this.db).transaction("orders", "readwrite");
+    const order = await tx.store.get(id);
+    if (!order) throw new Error(`Unknown order: ${id}`);
+    const updated = { ...order, ...change };
+    await tx.store.put(updated);
+    await tx.done;
+    return updated;
+  }
+
+  /** Deletes orders created before a date, and says how many went. */
+  async removeOlderThan(date: Date): Promise<number> {
+    const tx = (await this.db).transaction("orders", "readwrite");
+    let removed = 0;
+    for await (const cursor of tx.store) {
+      if (Date.parse(cursor.value.createdAt) < date.getTime()) {
+        await cursor.delete();
+        removed += 1;
+      }
+    }
+    await tx.done;
+    return removed;
   }
 
   async move(id: string, stage: Stage): Promise<void> {
