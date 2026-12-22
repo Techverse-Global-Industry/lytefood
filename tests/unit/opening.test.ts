@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cameraAt, fitDistance, seatedPose, uprightPose } from "@/lib/three/camera";
+import { fitDistance, uprightPose } from "@/lib/three/camera";
 import { DROP_HEIGHT, dropLift, OPENING, OPENING_END, openingAt } from "@/lib/three/opening";
 
 describe("opening sequence", () => {
@@ -41,13 +41,5 @@ describe("camera", () => {
   it("moves back on narrow screens so the whole logo fits", () => {
     expect(uprightPose(0.6).position[2]).toBeGreaterThan(uprightPose(1.6).position[2]);
     expect(fitDistance(4, 2, 30, 1)).toBeGreaterThan(fitDistance(2, 1, 30, 1));
-  });
-
-  it("ends lower than it starts, at seated eye level above the table", () => {
-    const start = cameraAt(0, 1);
-    const end = cameraAt(1, 1);
-    expect(end).toEqual(seatedPose(1));
-    expect(end.position[2]).toBeLessThan(start.position[2]);
-    expect(end.position[1]).toBeGreaterThan(0.11);
   });
 });

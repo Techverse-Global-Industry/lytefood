@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { getMedia } from "@/lib/media";
 import { readDeviceSignals, startLevel } from "@/lib/quality";
+import type { Moment } from "@/lib/types";
+import type { Ingredient } from "./day/dish-slot";
 import { FallbackBoundary } from "./fallback-boundary";
 import { StillFallback } from "./still-fallback";
 
@@ -17,8 +18,8 @@ const SKIP_EVENTS = ["wheel", "touchmove", "pointerdown", "keydown", "scroll"] a
 
 type Props = {
   locale: Locale;
-  stillKey: string;
-  modelKey: string;
+  moment: Moment;
+  onIngredient: (ingredient: Ingredient | null) => void;
 };
 
 type Phase = "still" | "loading" | "ready";
@@ -33,16 +34,16 @@ function whenIdle(callback: () => void): () => void {
 }
 
 /**
- * Shows the still photo straight away, then loads the 3D table once the page is readable,
- * unless the device asks for stills. Any failure keeps the photo.
+ * Shows the scene's still photo straight away, then loads the 3D table once the page is
+ * readable, unless the device asks for stills. Any failure keeps the photo.
  */
-export function StageLoader({ locale, stillKey, modelKey }: Props) {
+export function StageLoader({ locale, moment, onIngredient }: Props) {
   const [phase, setPhase] = useState<Phase>("still");
   const [coarsePointer, setCoarsePointer] = useState(false);
   const [play, setPlay] = useState(true);
   const skip = useRef(false);
+  const visible = useRef(true);
   const container = useRef<HTMLDivElement>(null);
-  const modelUrl = getMedia(modelKey).file;
 
   useEffect(() => {
     const signals = readDeviceSignals();
@@ -65,7 +66,8 @@ export function StageLoader({ locale, stillKey, modelKey }: Props) {
     }
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry && !entry.isIntersecting) skipOpening();
+      visible.current = entry?.isIntersecting ?? true;
+      if (!visible.current) skipOpening();
     });
     if (container.current) observer.observe(container.current);
 
@@ -82,11 +84,8 @@ export function StageLoader({ locale, stillKey, modelKey }: Props) {
   const onFail = useCallback(() => setPhase("still"), []);
 
   return (
-    <div
-      ref={container}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-fond md:aspect-[16/10]"
-    >
-      <StillFallback mediaKey={stillKey} locale={locale} />
+    <div ref={container} className="relative h-full w-full overflow-hidden rounded-3xl bg-fond">
+      <StillFallback mediaKey={`scene.${moment}`} locale={locale} />
       {phase !== "still" && (
         <FallbackBoundary fallback={null} onError={onFail}>
           <div
@@ -96,12 +95,14 @@ export function StageLoader({ locale, stillKey, modelKey }: Props) {
             }`}
           >
             <TableStage
-              modelUrl={modelUrl}
+              moment={moment}
               coarsePointer={coarsePointer}
               play={play}
               skip={skip}
+              visible={visible}
               onReady={onReady}
               onOpeningDone={onOpeningDone}
+              onIngredient={onIngredient}
             />
           </div>
         </FallbackBoundary>
