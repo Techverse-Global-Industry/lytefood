@@ -12,14 +12,14 @@ export function fitDistance(width: number, height: number, fov: number, aspect: 
 
 /** Facing the upright logo, with a margin around it. */
 export function uprightPose(aspect: number): CameraPose {
-  const distance = fitDistance(7.8, 6.4, CAMERA_FOV, aspect);
+  const distance = fitDistance(8.8, 6.8, CAMERA_FOV, aspect);
   return { position: [0, 0.8, distance], target: [0, 0.8, 0] };
 }
 
 /** Seated eye level: a little above the tabletop, looking down at the dish. */
 export function seatedPose(aspect: number): CameraPose {
   const distance = fitDistance(4.4, 2.6, CAMERA_FOV, aspect);
-  return { position: [0, 1.5, distance], target: [0, 0.05, 0] };
+  return { position: [0, 2.2, distance], target: [0, 0.05, 0] };
 }
 
 function mix(a: Vec3, b: Vec3, t: number): Vec3 {
