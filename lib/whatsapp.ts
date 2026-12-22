@@ -1,6 +1,6 @@
 import { getDish } from "./menu";
 import { formatPrice } from "./money";
-import { formatClock } from "./time";
+import { formatClock, formatLongDate } from "./time";
 import type { Branch, Order, OrderMode } from "./types";
 
 /** "12h45", as written in Cotonou. */
@@ -14,9 +14,13 @@ const modeLabel: Record<OrderMode, string> = {
   "sur-place": "Sur place à",
 };
 
-/** The message the customer sends to the branch, always in French for the staff. */
+/**
+ * The message the customer sends to the branch, always in French for the staff. The time line
+ * carries the date, so an order for the next morning cannot be read as one for tonight.
+ */
 export function orderMessage(order: Order, branch: Branch, staffLink: string): string {
   const area = order.mode === "livraison" && order.customer.area ? `, ${order.customer.area}` : "";
+  const day = formatLongDate(new Date(order.dueAt));
   return [
     `Bonjour LYTE FOOD ${branch.name},`,
     `Commande ${order.id}`,
@@ -26,7 +30,7 @@ export function orderMessage(order: Order, branch: Branch, staffLink: string): s
       return `${line.quantity} x ${name}${options} - ${formatPrice(line.quantity * line.unitPrice, "fr")}`;
     }),
     `Total estimé : ${formatPrice(order.total, "fr")}`,
-    `${modeLabel[order.mode]} ${formatTime(order.dueAt)}${area}`,
+    `${modeLabel[order.mode]} ${formatTime(order.dueAt)}, ${day}${area}`,
     `Nom : ${order.customer.name}`,
     ...(order.customer.note ? [`Note : ${order.customer.note}`] : []),
     ...(order.coupon ? [`Code promo : ${order.coupon}`] : []),

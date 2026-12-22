@@ -64,6 +64,21 @@ const weekdays = {
   en: new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: BENIN_TIME_ZONE }),
 };
 
+const longDate = new Intl.DateTimeFormat("fr-FR", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: BENIN_TIME_ZONE,
+});
+
+/**
+ * "mardi 22 décembre" in Cotonou, for messages to the staff. A full date stays right however
+ * late the message is read, where "demain" would not.
+ */
+export function formatLongDate(at: Date): string {
+  return longDate.format(at);
+}
+
 /** "aujourd’hui", "demain", or the weekday, relative to now in Cotonou. */
 export function dayName(
   target: Date,

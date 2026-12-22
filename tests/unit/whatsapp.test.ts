@@ -49,7 +49,7 @@ describe("orderMessage", () => {
         "2 x Poisson frit, Alloco (plantain frit) - 10\u202f000\u00a0FCFA",
         "1 x Jus d’ananas frais - 1\u202f500\u00a0FCFA",
         "Total estimé : 11\u202f500\u00a0FCFA",
-        "Retrait à 12h45",
+        "Retrait à 12h45, mardi 22 décembre",
         "Nom : Aïcha",
         "",
         "Pour l’équipe : https://exemple.test/equipe/#zABC",
@@ -68,9 +68,20 @@ describe("orderMessage", () => {
       avotrou,
       link,
     );
-    expect(message).toContain("\nLivraison à 12h45, Fidjrossè\n");
+    expect(message).toContain("\nLivraison à 12h45, mardi 22 décembre, Fidjrossè\n");
     expect(message).toContain("\nNote : Sans piment\n");
     expect(message).toContain("\nCode promo : MIDI10\n");
+  });
+
+  it("names the day of an order for the next morning", () => {
+    const tomorrow = {
+      ...order,
+      createdAt: "2026-12-22T21:50:00.000Z",
+      dueAt: "2026-12-23T07:00:00.000Z",
+    };
+    expect(orderMessage(tomorrow, avotrou, link)).toContain(
+      "\nRetrait à 8h00, mercredi 23 décembre\n",
+    );
   });
 });
 

@@ -1,5 +1,5 @@
 import { openingPeriods } from "./hours";
-import { BENIN_TIME_ZONE, beninClock, beninTime } from "./time";
+import { beninClock, beninTime, formatLongDate } from "./time";
 import type { Branch } from "./types";
 import { formatTime } from "./whatsapp";
 
@@ -35,13 +35,6 @@ export function bookingTimes(branch: Branch, date: string, now: Date): number[] 
   return times;
 }
 
-const longDate = new Intl.DateTimeFormat("fr-FR", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: BENIN_TIME_ZONE,
-});
-
 /** The booking request, in French for the staff, who confirm by replying. */
 export function bookingMessage(booking: Booking, branch: Branch): string {
   const at = beninTime(booking.date, booking.minutes);
@@ -50,7 +43,7 @@ export function bookingMessage(booking: Booking, branch: Branch): string {
   return [
     `Bonjour LYTE FOOD ${branch.name},`,
     `Je souhaite réserver une table pour ${people}`,
-    `le ${longDate.format(at)} à ${formatTime(at.toISOString())}.`,
+    `le ${formatLongDate(at)} à ${formatTime(at.toISOString())}.`,
     `Nom : ${booking.name.trim()}`,
     ...(note ? [`Note : ${note}`] : []),
     "",
