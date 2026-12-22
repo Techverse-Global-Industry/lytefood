@@ -22,10 +22,10 @@ export function LanguageSwitch({ current, target, label }: Props) {
         href={switchLocalePath(pathname, target)}
         hrefLang={target}
         lang={target}
-        aria-label={label}
         className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full underline underline-offset-4 hover:text-bleu"
       >
         {target.toUpperCase()}
+        <span className="sr-only"> {label}</span>
       </Link>
     </p>
   );
