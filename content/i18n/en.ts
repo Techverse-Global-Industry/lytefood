@@ -193,6 +193,42 @@ export const en: Dictionary = {
     problems: { "no-date": "Choose a date.", "no-name": "Enter your name." },
     photoNote: "Illustrative photos.",
   },
+  privacy: {
+    title: "Privacy",
+    intro: "This site asks for no account and sets no cookies.",
+    sections: {
+      phone: {
+        title: "What stays on your phone",
+        body: "Your cart, the name and area you type, and your past orders are kept in this browser, on this phone only. The “Clear everything” button in My orders deletes them.",
+      },
+      sent: {
+        title: "What goes to the restaurant",
+        body: "Nothing is sent to our site. Your order travels in the WhatsApp message you send to the restaurant yourself; from there, WhatsApp’s own rules apply.",
+      },
+      staff: {
+        title: "At the restaurant",
+        body: "Staff open the link in your message on the restaurant’s device. The order stays there for 30 days at most.",
+      },
+      payment: {
+        title: "Payment",
+        body: "You pay on delivery or at the counter. This site never asks for or keeps payment details.",
+      },
+    },
+  },
+  legal: {
+    title: "Legal notice",
+    demo: "This site is an unofficial demo, prepared to present an idea to LYTE FOOD. It is not the restaurant’s site.",
+    publisher: "Publisher: to be completed.",
+    hosting: "Planned hosting: Vercel Inc.",
+    content:
+      "Photos are illustrations and prices are examples. Names and brands mentioned belong to their owners.",
+  },
+  notFound: {
+    title: "Page not found",
+    body: "This page does not exist or has moved.",
+    menu: "See the menu",
+    home: "Back to home",
+  },
   offline: {
     title: "Offline",
     intro:
@@ -320,6 +356,8 @@ export const en: Dictionary = {
     back: "Back to orders",
   },
   footer: {
+    privacy: "Privacy",
+    legal: "Legal notice",
     demo: "Demo. Illustrative photos and sample prices.",
   },
 };

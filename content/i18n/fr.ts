@@ -192,6 +192,42 @@ export const fr = {
     problems: { "no-date": "Choisissez une date.", "no-name": "Indiquez votre nom." },
     photoNote: "Photos d’illustration.",
   },
+  privacy: {
+    title: "Confidentialité",
+    intro: "Ce site ne demande pas de compte et ne dépose pas de cookies.",
+    sections: {
+      phone: {
+        title: "Ce qui reste sur votre téléphone",
+        body: "Votre panier, le nom et le quartier que vous saisissez, et vos commandes passées sont gardés dans ce navigateur, sur ce téléphone seulement. Le bouton « Tout effacer » de Mes commandes les supprime.",
+      },
+      sent: {
+        title: "Ce qui part au restaurant",
+        body: "Rien n’est envoyé à notre site. Votre commande part dans le message WhatsApp que vous envoyez vous-même au restaurant ; la suite se passe sur WhatsApp, selon ses propres règles.",
+      },
+      staff: {
+        title: "Chez le restaurant",
+        body: "L’équipe ouvre le lien de votre message sur l’appareil du restaurant. La commande y reste au plus 30 jours.",
+      },
+      payment: {
+        title: "Paiement",
+        body: "Vous payez à la livraison ou au comptoir. Ce site ne demande et ne garde aucune donnée de paiement.",
+      },
+    },
+  },
+  legal: {
+    title: "Mentions légales",
+    demo: "Ce site est une démonstration non officielle, préparée pour présenter une idée à LYTE FOOD. Ce n’est pas le site du restaurant.",
+    publisher: "Éditeur du site : à compléter.",
+    hosting: "Hébergement prévu : Vercel Inc.",
+    content:
+      "Les photos sont des illustrations et les prix sont des exemples. Les noms et marques cités appartiennent à leurs propriétaires.",
+  },
+  notFound: {
+    title: "Page introuvable",
+    body: "Cette page n’existe pas ou a changé d’adresse.",
+    menu: "Voir le menu",
+    home: "Retour à l’accueil",
+  },
   offline: {
     title: "Hors ligne",
     intro:
@@ -325,6 +361,8 @@ export const fr = {
     back: "Retour aux commandes",
   },
   footer: {
+    privacy: "Confidentialité",
+    legal: "Mentions légales",
     demo: "Démo. Photos d’illustration et prix d’exemple.",
   },
 };
