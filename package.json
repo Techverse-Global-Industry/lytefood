@@ -7,11 +7,14 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run check:content",
     "build": "next build",
     "start": "next start",
+    "check:content": "vitest run tests/unit/content.test.ts tests/unit/i18n.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "biome check",
     "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm test",
     "format": "biome check --write"
   },
   "dependencies": {
