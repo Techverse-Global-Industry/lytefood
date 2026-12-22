@@ -146,7 +146,7 @@ export function MyOrders({ branches, locale, text }: Props) {
             // biome-ignore lint/suspicious/noArrayIndexKey: see above
             <li key={index}>
               {line.quantity} × {dishName(line.dish, locale)}
-              {line.options.length > 0 && ` (${line.options.join(", ")})`}
+              {line.options.length > 0 && `, ${line.options.join(", ")}`}
             </li>
           ))}
         </ul>
