@@ -13,6 +13,8 @@ export const fr = {
     homeLink: "LYTE FOOD, accueil",
   },
   home: {
+    featuredTitle: "À découvrir",
+    lastOrderTitle: "Votre dernière commande",
     menuButton: "Voir le menu du jour",
     scenes: {
       matin: { title: "Le matin à Cotonou.", line: "Le café est servi." },

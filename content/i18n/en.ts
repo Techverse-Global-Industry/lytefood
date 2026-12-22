@@ -15,6 +15,8 @@ export const en: Dictionary = {
     homeLink: "LYTE FOOD, home",
   },
   home: {
+    featuredTitle: "Worth a try",
+    lastOrderTitle: "Your last order",
     menuButton: "See today’s menu",
     scenes: {
       matin: { title: "Morning in Cotonou.", line: "The coffee is served." },
