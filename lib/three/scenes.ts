@@ -10,7 +10,13 @@ export type SceneSpec = {
   sky: { top: string; ground: string; intensity: number };
   camera: (aspect: number) => CameraPose;
   /** The dish on the table: a model, or a clay shape until one is supplied */
-  dish: { model: string | null; clay: "cup" | "fish" | "glass" | "cocktail"; length: number };
+  dish: {
+    model: string | null;
+    clay: "cup" | "fish" | "glass" | "cocktail";
+    length: number;
+    /** Turn of the model before it is placed, such as a fish laid on its side */
+    rotation?: [number, number, number];
+  };
   /** Moves that keep going while the scene is shown, only at the Full level */
   continuous: boolean;
 };
@@ -39,7 +45,7 @@ export const SCENES: Record<Moment, SceneSpec> = {
       const distance = fitDistance(3.6, 2.4, FOV, aspect);
       return { position: [0, distance, 0.25], target: [0, 0, 0.1] };
     },
-    dish: { model: "model.poisson", clay: "fish", length: 2 },
+    dish: { model: "model.poisson", clay: "fish", length: 2, rotation: [Math.PI / 2, 0, 0] },
     continuous: false,
   },
   gouter: {
@@ -58,7 +64,7 @@ export const SCENES: Record<Moment, SceneSpec> = {
     continuous: true,
   },
   soir: {
-    background: "#dfe4f2",
+    background: "#c9d1ea",
     sun: { position: [-3, 5, -4], color: "#9fb2e6", intensity: 0.9 },
     sky: { top: "#5d74b8", ground: "#2b2440", intensity: 1 },
     // Pulled back to show the table and the terrace lamps.
