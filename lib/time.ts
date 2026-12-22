@@ -41,3 +41,18 @@ export function toMinutes(time: string): number {
   const [hours = 0, minutes = 0] = time.split(":").map(Number);
   return hours * 60 + minutes;
 }
+
+/** Whole days from one Cotonou date to another: 0 for the same day, 1 for the next. */
+export function daysBetween(from: Date, to: Date): number {
+  const a = Date.parse(`${beninClock(from).date}T00:00:00.000Z`);
+  const b = Date.parse(`${beninClock(to).date}T00:00:00.000Z`);
+  return Math.round((b - a) / DAY_MS);
+}
+
+/** "12h45" in French, "12:45" in English, in Cotonou time. */
+export function formatClock(at: Date, locale: "fr" | "en"): string {
+  const { minutes } = beninClock(at);
+  const hour = Math.floor(minutes / 60);
+  const minute = String(minutes % 60).padStart(2, "0");
+  return locale === "fr" ? `${hour}h${minute}` : `${hour}:${minute}`;
+}

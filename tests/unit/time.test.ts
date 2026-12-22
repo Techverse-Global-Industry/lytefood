@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { currentMoment, momentAt } from "@/lib/moment";
-import { addDays, beninClock, beninTime } from "@/lib/time";
+import { addDays, beninClock, beninTime, daysBetween, formatClock } from "@/lib/time";
 
 const utc = (iso: string) => new Date(`${iso}Z`);
 
@@ -22,5 +22,17 @@ describe("Cotonou time", () => {
     expect(momentAt(15 * 60)).toBe("gouter");
     expect(momentAt(18 * 60)).toBe("soir");
     expect(currentMoment(utc("2026-12-22T11:30:00"))).toBe("midi");
+  });
+});
+
+describe("daysBetween and formatClock", () => {
+  it("counts Cotonou days, not UTC days", () => {
+    expect(daysBetween(utc("2026-12-22T22:30:00"), utc("2026-12-22T23:30:00"))).toBe(1);
+    expect(daysBetween(utc("2026-12-22T08:00:00"), utc("2026-12-22T20:00:00"))).toBe(0);
+  });
+
+  it("writes the time the French or the English way", () => {
+    expect(formatClock(utc("2026-12-22T11:45:00"), "fr")).toBe("12h45");
+    expect(formatClock(utc("2026-12-22T08:05:00"), "en")).toBe("9:05");
   });
 });
