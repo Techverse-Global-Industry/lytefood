@@ -1,4 +1,4 @@
-import { type CartLine, priceLine } from "@/lib/cart-lines";
+import { type CartLine, choicesFromLabels, priceLine } from "@/lib/cart-lines";
 import { getDish } from "@/lib/menu";
 import type { Order } from "@/lib/types";
 
@@ -21,14 +21,9 @@ export function reorder(order: Order): { lines: CartLine[]; changes: ReorderChan
       changes.push({ kind: "unavailable", dish: old.dish });
       continue;
     }
-    const options = dish.options ?? [];
-    const choices = options.map((option) => {
-      const found = option.choices.findIndex((choice) => old.options.includes(choice.label.fr));
-      return Math.max(0, found);
-    });
-    const kept = options.filter((option, index) =>
-      old.options.includes(option.choices[choices[index] ?? 0]?.label.fr ?? ""),
-    ).length;
+    const found = choicesFromLabels(dish, old.options);
+    const choices = found.map((choice) => Math.max(0, choice));
+    const kept = found.filter((choice) => choice >= 0).length;
     if (kept < old.options.length) changes.push({ kind: "option", dish: old.dish });
 
     const priced = priceLine({ dish: old.dish, choices, quantity: old.quantity }, order.branch);

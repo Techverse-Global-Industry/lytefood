@@ -26,6 +26,13 @@ export function defaultChoices(dish: Dish): number[] {
   return (dish.options ?? []).map(() => 0);
 }
 
+/** The choice positions matching option names saved in an order, or -1 where none matches. */
+export function choicesFromLabels(dish: Dish, labels: string[]): number[] {
+  return (dish.options ?? []).map((option) =>
+    option.choices.findIndex((choice) => labels.includes(choice.label.fr)),
+  );
+}
+
 /** The chosen entries, falling back to the first wherever a choice no longer exists. */
 function validChoices(dish: Dish, choices: number[]): number[] {
   return (dish.options ?? []).map((option, index) => {
