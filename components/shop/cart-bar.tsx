@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BagIcon } from "@/components/ui/nav-icons";
 import type { Dictionary } from "@/content/i18n/fr";
 import { useCart } from "@/lib/cart";
 import { cartTotal, itemCount, priceCart } from "@/lib/cart-lines";
@@ -27,7 +28,7 @@ export function CartBar({ locale, text }: Props) {
           className="mx-auto flex min-h-14 max-w-xl items-center justify-between gap-3 rounded-full bg-bleu px-5 text-white shadow-lg"
         >
           <span className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-1.5 w-6 rounded-full bg-orange-logo" />
+            <BagIcon />
             <span>
               {format(count === 1 ? text.itemsOne : text.itemsMany, { count })} ·{" "}
               <strong>{formatPrice(total, locale)}</strong>

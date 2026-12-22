@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { InstallOffer } from "@/components/app/install-offer";
 import { PackingLoader } from "@/components/three/packing-loader";
+import { TotalPrice } from "@/components/ui/total-price";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import type { Dictionary } from "@/content/i18n/fr";
 import { useCart, useCartHydrated } from "@/lib/cart";
@@ -297,10 +298,7 @@ export function Checkout({ branches, locale, text }: Props) {
         <div className="flex flex-col gap-1 border-bois/10 border-t pt-4">
           <p className="flex items-baseline justify-between gap-3">
             <span className="font-semibold">{text.checkout.total}</span>
-            <span className="flex items-center gap-2 font-bold font-display text-2xl text-bleu">
-              <span aria-hidden="true" className="h-1.5 w-6 rounded-full bg-orange-logo" />
-              {formatPrice(cartTotal(priced), locale)}
-            </span>
+            <TotalPrice>{formatPrice(cartTotal(priced), locale)}</TotalPrice>
           </p>
           <p className="text-sm">{text.checkout.totalHelp}</p>
           {isDemo && <p className="text-sm">{text.demo}</p>}

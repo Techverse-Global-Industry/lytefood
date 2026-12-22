@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { TotalPrice } from "@/components/ui/total-price";
 import type { Dictionary } from "@/content/i18n/fr";
 import { useCart } from "@/lib/cart";
 import { defaultChoices, priceLine } from "@/lib/cart-lines";
@@ -65,10 +66,7 @@ export function DishOrderPanel({ dish, branches, locale, text }: Props) {
               less={text.dish.less}
               more={text.dish.more}
             />
-            <span className="flex items-center gap-2 font-bold font-display text-2xl text-bleu">
-              <span aria-hidden="true" className="h-1.5 w-6 rounded-full bg-orange-logo" />
-              {total}
-            </span>
+            <TotalPrice>{total}</TotalPrice>
           </div>
           {priced.status === "sold-out" ? (
             <p role="status" className="rounded-2xl bg-fond px-4 py-3 font-semibold">
