@@ -2,14 +2,10 @@ import type { MediaSlot } from "@/lib/types";
 
 /**
  * Every media slot the site uses. Components ask for a key and never write a file path.
- * `source` is the file in the owner's media folder; `file` is the copy the site serves.
- * Until the media move, files are compressed draft copies made by `npm run media:draft`.
- * A slot with no source shows a plain placeholder at the size given here.
+ * `source` is the name of the original the owner supplied, kept with the owner's originals;
+ * `file` is the prepared copy the site serves. A slot with no source shows a plain placeholder
+ * at the size given here.
  */
-
-function draft(folder: string, name: string): string {
-  return `/_draft/${folder}/${name}`;
-}
 
 /** Final media, published with the site. */
 function published(folder: string, name: string): string {
@@ -339,7 +335,7 @@ export const media: MediaSlot[] = [
     key: "hdr.jour",
     kind: "hdr",
     source: "glasshouse_interior_1k.hdr",
-    file: draft("hdr", "jour.hdr"),
+    file: published("hdr", "jour.hdr"),
     description: {
       fr: "Lumière de jour à travers une verrière",
       en: "Daylight through a glass roof",
@@ -352,7 +348,7 @@ export const media: MediaSlot[] = [
     key: "hdr.soir",
     kind: "hdr",
     source: "warm_restaurant_night_1k.hdr",
-    file: draft("hdr", "soir.hdr"),
+    file: published("hdr", "soir.hdr"),
     description: {
       fr: "Lumière chaude d’un restaurant le soir",
       en: "Warm restaurant light at night",
