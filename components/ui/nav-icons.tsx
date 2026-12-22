@@ -17,10 +17,22 @@ export function HomeIcon() {
   );
 }
 
+/** Three lines: more pages of the site. */
 export function MenuIcon() {
   return (
     <svg aria-hidden="true" {...common}>
       <path d="M5 6h14M5 12h14M5 18h9" />
+    </svg>
+  );
+}
+
+/** A fork and a knife: the food menu, kept apart from the three lines of the site menu. */
+export function CutleryIcon() {
+  return (
+    <svg aria-hidden="true" {...common}>
+      <path d="M5 3v6a3 3 0 0 0 6 0V3" />
+      <path d="M8 3v18" />
+      <path d="M19 21V3c-2.5 1-4 4-4 8h4" />
     </svg>
   );
 }

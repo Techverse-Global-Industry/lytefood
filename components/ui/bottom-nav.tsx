@@ -7,7 +7,7 @@ import type { Dictionary } from "@/content/i18n/fr";
 import { useCart } from "@/lib/cart";
 import { itemCount } from "@/lib/cart-lines";
 import type { Locale } from "@/lib/i18n";
-import { BagIcon, HomeIcon, MenuIcon, ReceiptIcon } from "./nav-icons";
+import { BagIcon, CutleryIcon, HomeIcon, ReceiptIcon } from "./nav-icons";
 
 type Props = { locale: Locale; text: Dictionary["nav"] };
 
@@ -20,7 +20,7 @@ export function BottomNav({ locale, text }: Props) {
   const home = `/${locale}/`;
   const items: Item[] = [
     { href: home, label: text.home, icon: <HomeIcon /> },
-    { href: `/${locale}/menu/`, label: text.menu, icon: <MenuIcon /> },
+    { href: `/${locale}/menu/`, label: text.menu, icon: <CutleryIcon /> },
     { href: `/${locale}/commande/`, label: text.cart, icon: <BagIcon />, badge: count },
     { href: `/${locale}/mes-commandes/`, label: text.orders, icon: <ReceiptIcon /> },
   ];
