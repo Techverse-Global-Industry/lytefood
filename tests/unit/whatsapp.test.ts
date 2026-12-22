@@ -4,6 +4,7 @@ import type { Order } from "@/lib/types";
 import {
   followUpMessage,
   formatTime,
+  helloMessage,
   orderMessage,
   recipientFor,
   replyUrl,
@@ -134,5 +135,11 @@ describe("replyUrl", () => {
     expect(replyUrl("Merci, à bientôt !", false, undefined)).toBe(
       "https://wa.me/?text=Merci%2C%20%C3%A0%20bient%C3%B4t%20!",
     );
+  });
+});
+
+describe("helloMessage", () => {
+  it("greets the branch by name", () => {
+    expect(helloMessage(avotrou)).toBe("Bonjour LYTE FOOD Avotrou, ");
   });
 });

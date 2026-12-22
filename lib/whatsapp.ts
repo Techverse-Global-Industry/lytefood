@@ -80,3 +80,8 @@ export function replyUrl(
   const digits = (demoNumber ?? "").replace(/\D/g, "");
   return digits.length >= 8 ? whatsappUrl(digits, text) : null;
 }
+
+/** A first message to a branch, for questions before ordering. */
+export function helloMessage(branch: Branch): string {
+  return `Bonjour LYTE FOOD ${branch.name}, `;
+}
