@@ -29,6 +29,7 @@ export default async function BookingPage({ params }: PageProps<"/[lang]/reserve
           days: t.days,
           dish: t.dish,
           whatsapp: t.whatsapp,
+          offline: t.offline,
         }}
       />
     </main>

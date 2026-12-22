@@ -10,11 +10,12 @@ import type { Locale } from "@/lib/i18n";
 import { addDays, beninClock, beninTime, formatClock } from "@/lib/time";
 import type { Branch } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
+import { useOnline } from "@/lib/use-online";
 import { demoWhatsAppNumber, recipientFor, whatsappUrl } from "@/lib/whatsapp";
 import { BranchPicker } from "./branch-picker";
 import { QuantityStepper } from "./quantity-stepper";
 
-type Text = Pick<Dictionary, "booking" | "branch" | "days" | "dish" | "whatsapp">;
+type Text = Pick<Dictionary, "booking" | "branch" | "days" | "dish" | "whatsapp" | "offline">;
 
 type Props = { branches: Branch[]; locale: Locale; text: Text };
 
@@ -28,6 +29,7 @@ const field = "min-h-12 rounded-xl border border-bois/30 bg-white px-3 font-norm
 export function BookingForm({ branches, locale, text }: Props) {
   const ids = useId();
   const now = useNow();
+  const online = useOnline();
   const slug = useCart((state) => state.branch);
   const customer = useCart((state) => state.customer);
   const setCustomer = useCart((state) => state.setCustomer);
@@ -56,15 +58,17 @@ export function BookingForm({ branches, locale, text }: Props) {
         )
       : null;
   const recipient = recipientFor(branch, isDemo, demoWhatsAppNumber);
-  const href = message && recipient.ok ? whatsappUrl(recipient.number, message) : null;
+  const href = online && message && recipient.ok ? whatsappUrl(recipient.number, message) : null;
   const firstProblem = problems[0];
-  const reason = firstProblem
-    ? text.booking.problems[firstProblem]
-    : recipient.ok
-      ? undefined
-      : text.whatsapp[
-          recipient.reason === "demo-number-missing" ? "demoNumberMissing" : "branchNumberMissing"
-        ];
+  const reason = !online
+    ? text.offline.reconnect
+    : firstProblem
+      ? text.booking.problems[firstProblem]
+      : recipient.ok
+        ? undefined
+        : text.whatsapp[
+            recipient.reason === "demo-number-missing" ? "demoNumberMissing" : "branchNumberMissing"
+          ];
 
   return (
     <form

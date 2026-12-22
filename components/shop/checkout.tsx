@@ -17,11 +17,15 @@ import { CUSTOMER_DB, DeviceOrderStore } from "@/lib/orders/store";
 import { dayName, formatClock } from "@/lib/time";
 import type { Branch, Order } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
+import { useOnline } from "@/lib/use-online";
 import { demoWhatsAppNumber, orderMessage, recipientFor, whatsappUrl } from "@/lib/whatsapp";
 import { BranchPicker } from "./branch-picker";
 import { OrderSummary } from "./order-summary";
 
-type Text = Pick<Dictionary, "checkout" | "dish" | "menu" | "branch" | "days" | "whatsapp"> & {
+type Text = Pick<
+  Dictionary,
+  "checkout" | "dish" | "menu" | "branch" | "days" | "whatsapp" | "offline"
+> & {
   demo: string;
 };
 
@@ -45,6 +49,7 @@ export function Checkout({ branches, locale, text }: Props) {
   const ids = useId();
   const hydrated = useCartHydrated();
   const now = useNow();
+  const online = useOnline();
   const slug = useCart((state) => state.branch);
   const lines = useCart((state) => state.lines);
   const customer = useCart((state) => state.customer);
@@ -138,15 +143,18 @@ export function Checkout({ branches, locale, text }: Props) {
   }
 
   const recipient = recipientFor(branch, isDemo, demoWhatsAppNumber);
-  const href = prepared && recipient.ok ? whatsappUrl(recipient.number, prepared.message) : null;
+  const href =
+    online && prepared && recipient.ok ? whatsappUrl(recipient.number, prepared.message) : null;
   const firstProblem = problems[0];
-  const reason = firstProblem
-    ? text.checkout.problems[firstProblem]
-    : recipient.ok
-      ? text.whatsapp.preparing
-      : text.whatsapp[
-          recipient.reason === "demo-number-missing" ? "demoNumberMissing" : "branchNumberMissing"
-        ];
+  const reason = !online
+    ? text.offline.reconnect
+    : firstProblem
+      ? text.checkout.problems[firstProblem]
+      : recipient.ok
+        ? text.whatsapp.preparing
+        : text.whatsapp[
+            recipient.reason === "demo-number-missing" ? "demoNumberMissing" : "branchNumberMissing"
+          ];
 
   const store = () => new DeviceOrderStore(CUSTOMER_DB);
   const onOpenWhatsApp = () => {

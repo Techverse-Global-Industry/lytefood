@@ -29,6 +29,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/comman
           branch: t.branch,
           days: t.days,
           whatsapp: t.whatsapp,
+          offline: t.offline,
           demo: t.footer.demo,
         }}
       />
