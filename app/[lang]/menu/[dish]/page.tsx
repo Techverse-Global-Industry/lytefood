@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DishCard } from "@/components/shop/dish-card";
 import { DishOrderPanel } from "@/components/shop/dish-order-panel";
+import { StageLoader } from "@/components/three/stage-loader";
 import { Photo } from "@/components/ui/photo";
 import { format, getDictionary, isLocale } from "@/lib/i18n";
 import { getDish, listBranches, listDishes } from "@/lib/menu";
@@ -38,14 +39,25 @@ export default async function DishPage({ params }: PageProps<"/[lang]/menu/[dish
         {t.dish.back}
       </Link>
       <div className="mt-2 grid gap-6 md:grid-cols-2 md:items-start">
-        <Photo
-          mediaKey={dish.photo}
-          locale={lang}
-          aspect="4 / 3"
-          sizes="(min-width: 768px) 50vw, 100vw"
-          preload
-          className="rounded-3xl"
-        />
+        {dish.model && dish.moments[0] ? (
+          <div className="h-[46vh] md:h-[60vh]">
+            <StageLoader
+              locale={lang}
+              moment={dish.moments[0]}
+              opening={false}
+              stillKey={dish.photo}
+            />
+          </div>
+        ) : (
+          <Photo
+            mediaKey={dish.photo}
+            locale={lang}
+            aspect="4 / 3"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            preload
+            className="rounded-3xl"
+          />
+        )}
         <div>
           <h1 className="text-4xl">{dish.name[lang]}</h1>
           <p className="mt-2 text-lg">{dish.description[lang]}</p>

@@ -19,7 +19,11 @@ const SKIP_EVENTS = ["wheel", "touchmove", "pointerdown", "keydown", "scroll"] a
 type Props = {
   locale: Locale;
   moment: Moment;
-  onIngredient: (ingredient: Ingredient | null) => void;
+  onIngredient?: (ingredient: Ingredient | null) => void;
+  /** The opening plays on the home page only */
+  opening?: boolean;
+  /** Photo shown first and kept for the Still level; the scene's own still by default */
+  stillKey?: string;
 };
 
 type Phase = "still" | "loading" | "ready";
@@ -37,7 +41,13 @@ function whenIdle(callback: () => void): () => void {
  * Shows the scene's still photo straight away, then loads the 3D table once the page is
  * readable, unless the device asks for stills. Any failure keeps the photo.
  */
-export function StageLoader({ locale, moment, onIngredient }: Props) {
+export function StageLoader({
+  locale,
+  moment,
+  onIngredient = () => {},
+  opening = true,
+  stillKey,
+}: Props) {
   const [phase, setPhase] = useState<Phase>("still");
   const [coarsePointer, setCoarsePointer] = useState(false);
   const [play, setPlay] = useState(true);
@@ -49,7 +59,7 @@ export function StageLoader({ locale, moment, onIngredient }: Props) {
     const signals = readDeviceSignals();
     if (startLevel(signals) === "still") return;
     setCoarsePointer(signals.coarsePointer);
-    setPlay(sessionStorage.getItem(PLAYED_KEY) === null);
+    setPlay(opening && sessionStorage.getItem(PLAYED_KEY) === null);
 
     let cancelIdle = () => {};
     const begin = () => {
@@ -77,7 +87,7 @@ export function StageLoader({ locale, moment, onIngredient }: Props) {
       for (const type of SKIP_EVENTS) window.removeEventListener(type, skipOpening);
       observer.disconnect();
     };
-  }, []);
+  }, [opening]);
 
   const onReady = useCallback(() => setPhase("ready"), []);
   const onOpeningDone = useCallback(() => sessionStorage.setItem(PLAYED_KEY, "1"), []);
@@ -85,7 +95,7 @@ export function StageLoader({ locale, moment, onIngredient }: Props) {
 
   return (
     <div ref={container} className="relative h-full w-full overflow-hidden rounded-3xl bg-fond">
-      <StillFallback mediaKey={`scene.${moment}`} locale={locale} />
+      <StillFallback mediaKey={stillKey ?? `scene.${moment}`} locale={locale} />
       {phase !== "still" && (
         <FallbackBoundary fallback={null} onError={onFail}>
           <div
