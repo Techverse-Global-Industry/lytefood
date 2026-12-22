@@ -6,6 +6,7 @@ import {
   formatTime,
   orderMessage,
   recipientFor,
+  replyUrl,
   whatsappUrl,
 } from "@/lib/whatsapp";
 
@@ -119,6 +120,19 @@ describe("followUpMessage", () => {
   it("names the branch and the order", () => {
     expect(followUpMessage(order, avotrou)).toBe(
       "Bonjour LYTE FOOD Avotrou, à propos de ma commande AV-7K3Q : ",
+    );
+  });
+});
+
+describe("replyUrl", () => {
+  it("sends demo replies to the test number, or nowhere without one", () => {
+    expect(replyUrl("Merci", true, "2290100000000")).toBe("https://wa.me/2290100000000?text=Merci");
+    expect(replyUrl("Merci", true, "")).toBeNull();
+  });
+
+  it("lets staff pick the customer's chat after launch", () => {
+    expect(replyUrl("Merci, à bientôt !", false, undefined)).toBe(
+      "https://wa.me/?text=Merci%2C%20%C3%A0%20bient%C3%B4t%20!",
     );
   });
 });

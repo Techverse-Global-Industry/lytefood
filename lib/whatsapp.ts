@@ -66,3 +66,17 @@ export const demoWhatsAppNumber = process.env.NEXT_PUBLIC_DEMO_WHATSAPP;
 export function followUpMessage(order: Order, branch: Branch): string {
   return `Bonjour LYTE FOOD ${branch.name}, à propos de ma commande ${order.id} : `;
 }
+
+/**
+ * A staff reply. The board does not know the customer's number, so after launch WhatsApp opens
+ * its chat list and staff pick the customer's chat. In the demo it goes to the test number.
+ */
+export function replyUrl(
+  text: string,
+  demo: boolean,
+  demoNumber: string | undefined,
+): string | null {
+  if (!demo) return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  const digits = (demoNumber ?? "").replace(/\D/g, "");
+  return digits.length >= 8 ? whatsappUrl(digits, text) : null;
+}
