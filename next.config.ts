@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   // Browser tests build into their own folder, with a fake test number, away from the real build.
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   poweredByHeader: false,
+  experimental: {
+    // One 404 page for addresses outside the two root layouts (the languages and the staff pages).
+    globalNotFound: true,
+  },
   env: {
     // Shown offline as the date the menu and prices were saved.
     NEXT_PUBLIC_BUILD_DATE: new Date().toISOString(),
