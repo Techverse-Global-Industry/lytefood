@@ -1,5 +1,6 @@
 export const fr = {
   meta: {
+    demoTitle: "%s · LYTE FOOD (démo)",
     title: "LYTE FOOD, commander à Cotonou (démo)",
     description:
       "Démo d’une app de commande pour LYTE FOOD à Cotonou : le menu du moment, le panier et l’envoi de la commande par WhatsApp.",

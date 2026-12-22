@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
   return {
-    title: t.meta.title,
+    title: { default: t.meta.title, template: isDemo ? t.meta.demoTitle : "%s · LYTE FOOD" },
     description: t.meta.description,
     robots: isDemo ? { index: false, follow: false } : undefined,
   };
