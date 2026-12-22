@@ -76,3 +76,11 @@ export function dayName(
   if (days === 1) return words.tomorrow;
   return weekdays[locale].format(target);
 }
+
+/** An opening time from the content files, "07:00", written "7h00" in French and "7:00" in English. */
+export function formatHourString(time: string, locale: "fr" | "en"): string {
+  const minutes = toMinutes(time);
+  const hour = Math.floor(minutes / 60);
+  const minute = String(minutes % 60).padStart(2, "0");
+  return locale === "fr" ? `${hour}h${minute}` : `${hour}:${minute}`;
+}

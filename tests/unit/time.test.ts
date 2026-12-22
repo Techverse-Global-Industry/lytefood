@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { currentMoment, momentAt } from "@/lib/moment";
-import { addDays, beninClock, beninTime, dayName, daysBetween, formatClock } from "@/lib/time";
+import {
+  addDays,
+  beninClock,
+  beninTime,
+  dayName,
+  daysBetween,
+  formatClock,
+  formatHourString,
+} from "@/lib/time";
 
 const utc = (iso: string) => new Date(`${iso}Z`);
 
@@ -46,5 +54,12 @@ describe("dayName", () => {
     expect(dayName(utc("2026-12-23T06:00:00"), now, "fr", words)).toBe("demain");
     expect(dayName(utc("2026-12-25T06:00:00"), now, "fr", words)).toBe("vendredi");
     expect(dayName(utc("2026-12-25T06:00:00"), now, "en", words)).toBe("Friday");
+  });
+});
+
+describe("formatHourString", () => {
+  it("writes opening times the French or the English way", () => {
+    expect(formatHourString("07:00", "fr")).toBe("7h00");
+    expect(formatHourString("23:30", "en")).toBe("23:30");
   });
 });
