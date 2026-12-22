@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { isDemo } from "@/lib/demo";
 import { fontVariables } from "@/lib/fonts";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: t.meta.title,
     description: t.meta.description,
+    robots: isDemo ? { index: false, follow: false } : undefined,
   };
 }
 
