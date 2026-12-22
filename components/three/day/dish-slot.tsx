@@ -1,4 +1,4 @@
-import { type ThreeEvent, useFrame } from "@react-three/fiber";
+import { type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import {
   type ReactNode,
   type RefObject,
@@ -314,8 +314,16 @@ function findLiquid(root: Object3D): Object3D | null {
 
 /** One moment's dish: its base, the model or a clay shape, and its moves. */
 export function DishSlot({ moment, clock, modelUrl, waitForModel, onIngredient }: Props) {
+  const invalidate = useThree((state) => state.invalidate);
   const group = useRef<Group>(null);
   const liquid = useRef<Object3D | null>(null);
+  /** Frames left to draw this dish at a tiny size, so its first real showing does not stutter */
+  const warm = useRef(2);
+
+  useEffect(() => {
+    warm.current = 2;
+    invalidate();
+  }, [invalidate]);
   const spec = SCENES[moment].dish;
   const base = BASES[moment];
 
@@ -325,6 +333,17 @@ export function DishSlot({ moment, clock, modelUrl, waitForModel, onIngredient }
     const c = clock.current;
     const offset = c.slide[moment];
     const current = c.current === moment;
+    if (!current && warm.current > 0 && Math.abs(offset) >= 2.6) {
+      // Drawn once almost invisibly at the centre, which compiles its shaders and uploads its
+      // textures while nobody is watching.
+      warm.current -= 1;
+      slot.visible = true;
+      slot.scale.setScalar(0.001);
+      slot.position.set(0, TABLETOP.top, DISH_Z);
+      invalidate();
+      return;
+    }
+    slot.scale.setScalar(1);
     slot.visible = Math.abs(offset) < 2.6;
     slot.position.x = offset;
     slot.position.y = TABLETOP.top + (current ? c.lift : 0);
@@ -334,8 +353,10 @@ export function DishSlot({ moment, clock, modelUrl, waitForModel, onIngredient }
   const onLoaded = useCallback(
     (root: Object3D) => {
       if (moment === "gouter") liquid.current = findLiquid(root);
+      warm.current = 2;
+      invalidate();
     },
-    [moment],
+    [moment, invalidate],
   );
 
   const clay = <Clay moment={moment} />;

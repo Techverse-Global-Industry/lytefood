@@ -18,6 +18,7 @@ import { createDayClock, type DayClock } from "./day/day-clock";
 import { Director } from "./day/director";
 import { DishSlot, type Ingredient } from "./day/dish-slot";
 import { TerraceLamps } from "./day/terrace-lamps";
+import { preloadDish } from "./dish-model";
 import { LogoTable } from "./logo-table";
 import { SoftShadow } from "./soft-shadow";
 
@@ -69,6 +70,20 @@ function Scene({
   useEffect(() => {
     setVisited((list) => (list.includes(moment) ? list : [...list, moment]));
   }, [moment]);
+
+  // Once the first scene shows, load the other scenes' dishes while the visitor reads.
+  const [first] = useState(moment);
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      const all = ["matin", "midi", "gouter", "soir"] as const;
+      for (const other of all) {
+        const file = other === first ? null : modelFile(other);
+        if (file) preloadDish(file);
+      }
+      setVisited((list) => [...list, ...all.filter((each) => !list.includes(each))]);
+    }, 3000);
+    return () => window.clearTimeout(id);
+  }, [first]);
 
   return (
     <>

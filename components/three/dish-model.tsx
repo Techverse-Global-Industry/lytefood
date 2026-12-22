@@ -36,6 +36,11 @@ function withMeshopt(loader: GLTFLoader): void {
   loader.setMeshoptDecoder(MeshoptDecoder);
 }
 
+/** Fetches and decodes a model ahead of time, so showing it later causes no stutter. */
+export function preloadDish(url: string): void {
+  useLoader.preload(GLTFLoader, url, withMeshopt);
+}
+
 /** A dish model, scaled to fit and resting on y = 0. */
 export function DishModel({ url, length, onLoaded, rotation }: Props) {
   const gltf = useLoader(GLTFLoader, url, withMeshopt);
