@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MomentTabs } from "@/components/shop/moment-tabs";
 import type { Ingredient } from "@/components/three/day/dish-slot";
 import { StageLoader } from "@/components/three/stage-loader";
@@ -27,13 +27,23 @@ type Props = {
 export function DayScroller({ locale, captions, platePrice, text }: Props) {
   const [order, setOrder] = useState<Moment[]>(() => dayFrom("midi"));
   const [moment, setMoment] = useState<Moment>("midi");
+  /** The headline reveal plays on changes of scene, not on arrival, where the 3D opening moves. */
+  const [reveal, setReveal] = useState(false);
+  const current = useRef<Moment>("midi");
   const [ingredient, setIngredient] = useState<Ingredient | null>(null);
   const panels = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     const start = currentMoment(new Date());
     setOrder(dayFrom(start));
+    current.current = start;
     setMoment(start);
+  }, []);
+
+  const show = useCallback((next: Moment) => {
+    if (next !== current.current) setReveal(true);
+    current.current = next;
+    setMoment(next);
   }, []);
 
   useEffect(() => {
@@ -41,21 +51,21 @@ export function DayScroller({ locale, captions, platePrice, text }: Props) {
       (entries) => {
         for (const entry of entries) {
           const next = (entry.target as HTMLElement).dataset.moment as Moment | undefined;
-          if (entry.isIntersecting && next) setMoment(next);
+          if (entry.isIntersecting && next) show(next);
         }
       },
       { rootMargin: "-45% 0px -45% 0px" },
     );
     for (const panel of panels.current) if (panel) observer.observe(panel);
     return () => observer.disconnect();
-  }, []);
+  }, [show]);
 
   useEffect(() => {
     if (moment !== "midi") setIngredient(null);
   }, [moment]);
 
   const goTo = (next: Moment) => {
-    setMoment(next);
+    show(next);
     const panel = panels.current[order.indexOf(next)];
     panel?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
@@ -102,10 +112,16 @@ export function DayScroller({ locale, captions, platePrice, text }: Props) {
               data-moment={each}
               className="flex min-h-[55vh] flex-col justify-center gap-4 py-8 md:min-h-[70vh]"
             >
-              <Heading className="text-4xl leading-tight md:text-5xl">
-                {scene.title}
-                <br />
-                <span className="text-bois">{scene.line}</span>
+              <Heading
+                data-reveal={reveal && each === moment ? "on" : undefined}
+                className="text-balance text-4xl leading-tight tracking-tight md:text-5xl"
+              >
+                <span className="headline-line">
+                  <span>{scene.title}</span>
+                </span>{" "}
+                <span className="headline-line text-bois">
+                  <span>{scene.line}</span>
+                </span>
               </Heading>
               <p>{captions[each]}</p>
               {each === "midi" && <p className="text-sm">{text.turnHint}</p>}
