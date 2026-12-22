@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { Branch, Dish, MediaSlot } from "./types";
+import { ORDER_ID_PATTERN } from "./orders/id";
+import type { Branch, Dish, MediaSlot, Order } from "./types";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase words joined by hyphens");
 
@@ -73,3 +74,34 @@ export const mediaSlotSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ ...mediaBase, kind: z.literal("model") }),
 ]) satisfies z.ZodType<MediaSlot>;
+
+/** Text a customer typed, kept short enough for a WhatsApp message. */
+const typed = (max: number) => z.string().trim().max(max);
+
+export const orderSchema = z.object({
+  id: z.string().regex(ORDER_ID_PATTERN, "order number such as AV-7K3Q"),
+  branch: slug,
+  createdAt: z.iso.datetime(),
+  dueAt: z.iso.datetime(),
+  mode: z.enum(["retrait", "livraison", "sur-place"]),
+  lines: z
+    .array(
+      z.object({
+        dish: slug,
+        options: z.array(typed(80)).max(6),
+        quantity: z.number().int().min(1).max(50),
+        unitPrice: z.number().int().nonnegative(),
+      }),
+    )
+    .min(1)
+    .max(40),
+  total: z.number().int().nonnegative(),
+  customer: z.object({
+    name: typed(60).min(1),
+    area: typed(80).optional(),
+    note: typed(300).optional(),
+  }),
+  coupon: typed(30).optional(),
+  stage: z.enum(["nouvelle", "preparation", "prete", "remise", "annulee"]),
+  sent: z.boolean(),
+}) satisfies z.ZodType<Order>;
