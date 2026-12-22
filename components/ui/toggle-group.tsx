@@ -13,9 +13,9 @@ type Props<T extends string> = {
  */
 export function ToggleGroup<T extends string>({ label, options, value, onChange }: Props<T>) {
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="sr-only">{label}</legend>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1.5">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none]">
         {options.map((option) => {
           const active = option.value === value;
           return (
