@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { fontVariables } from "@/lib/fonts";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -24,8 +25,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang}>
-      <body>{children}</body>
+    <html lang={lang} className={fontVariables}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

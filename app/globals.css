@@ -7,18 +7,24 @@
   --color-braise: #b84a2b;
   --color-orange-logo: #ce5a39;
   --color-ananas: #f4b73b;
+
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-gabarito), system-ui, sans-serif;
 }
 
 @layer base {
   body {
     background-color: var(--color-fond);
     color: var(--color-bois);
+    font-family: var(--font-sans);
   }
 
   h1,
   h2,
   h3 {
     color: var(--color-bleu);
+    font-family: var(--font-display);
+    font-weight: 700;
   }
 
   :focus-visible {
