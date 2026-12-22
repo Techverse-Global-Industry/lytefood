@@ -20,6 +20,7 @@ export function HeaderNav({ locale, text }: Props) {
     { href: `/${locale}/menu/`, label: text.menu },
     { href: `/${locale}/reserver/`, label: text.booking },
     { href: `/${locale}/restaurants/`, label: text.restaurants },
+    { href: `/${locale}/evenements/`, label: text.events },
     { href: `/${locale}/mes-commandes/`, label: text.orders },
     { href: `/${locale}/commande/`, label: count > 0 ? `${text.cart} (${count})` : text.cart },
   ];
