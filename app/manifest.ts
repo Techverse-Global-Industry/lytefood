@@ -24,9 +24,9 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: BLUE,
     theme_color: BLUE,
     icons: [
-      { src: "/icon/192", sizes: "192x192", type: "image/png" },
-      { src: "/icon/512", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icon/512", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/icon/192/", sizes: "192x192", type: "image/png" },
+      { src: "/icon/512/", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icon/512/", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
       { name: t.nav.menu, url: "/fr/menu/" },
