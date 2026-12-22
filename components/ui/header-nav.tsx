@@ -35,9 +35,16 @@ export function HeaderNav({ locale, text }: Props) {
               <Link
                 href={link.href}
                 aria-current={isCurrent(link.href) ? "page" : undefined}
-                className="inline-flex min-h-11 items-center rounded-full px-3 font-semibold hover:bg-white aria-[current=page]:text-bleu"
+                className="relative inline-flex min-h-11 items-center rounded-full px-3 font-semibold hover:bg-white aria-[current=page]:text-bleu"
               >
                 {link.label}
+                {isCurrent(link.href) && (
+                  // The logo's bar marks the page, as on the phone tab bar, so colour is not the only sign
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-0.5 h-1 rounded-full bg-orange-logo"
+                  />
+                )}
               </Link>
             </li>
           ))}
