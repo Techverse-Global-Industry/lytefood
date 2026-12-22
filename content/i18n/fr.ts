@@ -98,6 +98,7 @@ export const fr = {
     delivery: "Livraison",
     noDelivery: "Ce restaurant ne livre pas.",
     slot: "Prête pour",
+    slotDelivery: "Livrée pour",
     noSlots: "Plus de créneau dans les prochaines 24 heures.",
     name: "Votre nom",
     area: "Quartier et repère pour le livreur",

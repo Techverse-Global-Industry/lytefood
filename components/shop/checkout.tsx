@@ -223,7 +223,7 @@ export function Checkout({ branches, locale, text }: Props) {
         </fieldset>
 
         <label className="flex flex-col gap-1 font-semibold" htmlFor={`${ids}-slot`}>
-          {text.checkout.slot}
+          {effectiveMode === "livraison" ? text.checkout.slotDelivery : text.checkout.slot}
           {now && slots.length === 0 ? (
             <span className="font-normal">{text.checkout.noSlots}</span>
           ) : (

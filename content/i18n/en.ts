@@ -100,6 +100,7 @@ export const en: Dictionary = {
     delivery: "Delivery",
     noDelivery: "This restaurant does not deliver.",
     slot: "Ready at",
+    slotDelivery: "Delivered at",
     noSlots: "No time left in the next 24 hours.",
     name: "Your name",
     area: "Area and landmark for the rider",
