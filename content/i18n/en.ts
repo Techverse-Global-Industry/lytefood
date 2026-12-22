@@ -144,6 +144,23 @@ export const en: Dictionary = {
     noTimes: "No table can be booked that day. Choose another day.",
     problems: { "no-time": "Choose a time.", "no-name": "Enter your name." },
   },
+  offline: {
+    title: "Offline",
+    intro:
+      "No connection right now. The saved menu, your cart and your orders are still on this phone.",
+    saved: "Menu and prices saved on {date}.",
+    banner: "Offline · menu and prices from {date}",
+    reconnect: "Offline: your cart is kept. Reconnect to send.",
+  },
+  app: {
+    installTitle: "Install the LYTE FOOD app",
+    installIntro: "Keep it on your home screen to order faster, even with a weak signal.",
+    install: "Install",
+    iosSteps: "On iPhone: tap Share, then “Add to Home Screen”.",
+    later: "Later",
+    update: "A new version is ready.",
+    updateNow: "Update",
+  },
   whatsapp: {
     open: "Open WhatsApp",
     preparing: "Preparing the message…",

@@ -143,6 +143,24 @@ export const fr = {
     noTimes: "Pas de table possible ce jour-là. Choisissez un autre jour.",
     problems: { "no-time": "Choisissez une heure.", "no-name": "Indiquez votre nom." },
   },
+  offline: {
+    title: "Hors ligne",
+    intro:
+      "Pas de connexion pour le moment. Le menu enregistré, votre panier et vos commandes restent disponibles sur ce téléphone.",
+    saved: "Menu et prix enregistrés le {date}.",
+    banner: "Hors ligne · menu et prix du {date}",
+    reconnect: "Hors ligne : votre panier est gardé. Reconnectez-vous pour envoyer.",
+  },
+  app: {
+    installTitle: "Installer l’app LYTE FOOD",
+    installIntro:
+      "Gardez-la sur votre écran d’accueil pour commander plus vite, même avec peu de réseau.",
+    install: "Installer",
+    iosSteps: "Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».",
+    later: "Plus tard",
+    update: "Nouvelle version disponible.",
+    updateNow: "Mettre à jour",
+  },
   whatsapp: {
     open: "Ouvrir WhatsApp",
     preparing: "Préparation du message…",
