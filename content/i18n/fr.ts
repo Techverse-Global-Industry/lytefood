@@ -274,6 +274,7 @@ export const fr = {
     storageError:
       "Ce navigateur ne peut pas garder les commandes. Ouvrez le lien dans Chrome ou un autre navigateur.",
     due: "Pour {time}",
+    dueOn: "Pour {day} à {time}",
     total: "Total estimé",
     customer: "Client",
     note: "Note",

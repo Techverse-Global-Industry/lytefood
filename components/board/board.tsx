@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ToggleGroup } from "@/components/ui/toggle-group";
-import type { Dictionary } from "@/content/i18n/fr";
 import { format } from "@/lib/i18n";
 import { ordersCsv } from "@/lib/orders/csv";
 import { unpackOrder } from "@/lib/orders/link";
@@ -12,12 +11,12 @@ import { beninClock } from "@/lib/time";
 import type { Branch, Order, Stage } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
 import { DemandView } from "./demand-view";
-import { OrderCard, type OrderChange } from "./order-card";
+import { type BoardText, OrderCard, type OrderChange } from "./order-card";
 import { WalkInForm } from "./walk-in-form";
 
 type Notice = { tone: "ok" | "error"; message: string };
 
-type Props = { branches: Branch[]; text: Dictionary["board"] };
+type Props = { branches: Branch[]; text: BoardText };
 
 /** The branch this device serves, kept on the device. */
 const BRANCH_KEY = "lyte:equipe-restaurant";

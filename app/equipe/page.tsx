@@ -16,7 +16,7 @@ export default function BoardPage() {
       >
         {t.board.trialLink}
       </Link>
-      <Board branches={listBranches()} text={t.board} />
+      <Board branches={listBranches()} text={{ ...t.board, days: t.days }} />
     </main>
   );
 }

@@ -269,6 +269,7 @@ export const en: Dictionary = {
     damaged: "This order link is damaged. Ask the customer to send their message again.",
     storageError: "This browser cannot keep orders. Open the link in Chrome or another browser.",
     due: "For {time}",
+    dueOn: "For {day} at {time}",
     total: "Estimated total",
     customer: "Customer",
     note: "Note",

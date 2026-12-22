@@ -8,19 +8,31 @@ import { formatPrice } from "@/lib/money";
 import { checkTotal } from "@/lib/orders/check";
 import { isLate } from "@/lib/orders/demand";
 import { type ReplyKind, staffReply } from "@/lib/orders/replies";
+import { dayName, daysBetween } from "@/lib/time";
 import type { Order } from "@/lib/types";
 import { formatTime } from "@/lib/whatsapp";
 import { ReplyBox } from "./reply-box";
 
 export type OrderChange = Partial<Pick<Order, "stage" | "reason" | "cooked">>;
 
+/** The board's words, with "aujourd’hui" and "demain" for due times on another day. */
+export type BoardText = Dictionary["board"] & { days: Dictionary["days"] };
+
 type Props = {
   order: Order;
   now: Date | null;
   reply: ReplyKind | null;
   onChange: (change: OrderChange, reply: ReplyKind | null) => void;
-  text: Dictionary["board"];
+  text: BoardText;
 };
+
+/** "Pour 12h45" today; "Pour demain à 8h00" or the weekday when the order is due another day. */
+function dueLabel(order: Order, now: Date | null, text: BoardText): string {
+  const due = new Date(order.dueAt);
+  const time = formatTime(order.dueAt);
+  if (now === null || daysBetween(now, due) === 0) return format(text.due, { time });
+  return format(text.dueOn, { day: dayName(due, now, "fr", text.days), time });
+}
 
 type ReasonKey = keyof Dictionary["board"]["reasons"];
 
@@ -70,8 +82,7 @@ export function OrderCard({ order, now, reply, onChange, text }: Props) {
         </div>
       </header>
       <p className="text-sm">
-        {branch} · {text.modes[order.mode]} ·{" "}
-        <strong>{format(text.due, { time: formatTime(order.dueAt) })}</strong>
+        {branch} · {text.modes[order.mode]} · <strong>{dueLabel(order, now, text)}</strong>
       </p>
 
       {order.stage === "preparation" ? (
