@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Footer } from "@/components/ui/footer";
+import { Header } from "@/components/ui/header";
 import { isDemo } from "@/lib/demo";
 import { fontVariables } from "@/lib/fonts";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
@@ -28,7 +30,11 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang} className={fontVariables}>
-      <body className="antialiased">{children}</body>
+      <body className="flex min-h-dvh flex-col antialiased">
+        <Header locale={lang} />
+        <div className="flex-1">{children}</div>
+        <Footer locale={lang} />
+      </body>
     </html>
   );
 }
