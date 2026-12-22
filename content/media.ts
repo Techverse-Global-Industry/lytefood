@@ -11,6 +11,11 @@ function draft(folder: string, name: string): string {
   return `/_draft/${folder}/${name}`;
 }
 
+/** Final media, published with the site. */
+function published(folder: string, name: string): string {
+  return `/assets/${folder}/${name}`;
+}
+
 const emptyPhoto = { source: null, file: null, credit: null, width: 2000, height: 1500 } as const;
 
 export const media: MediaSlot[] = [
@@ -18,7 +23,7 @@ export const media: MediaSlot[] = [
     key: "dish.cappuccino",
     kind: "photo",
     source: "pexels-alexeydemidov-11385490.jpg",
-    file: draft("photos", "matin-cappuccino.jpg"),
+    file: published("photos", "matin-cappuccino.jpg"),
     description: {
       fr: "Cappuccino avec une feuille dessinée dans la mousse, vu du dessus sur une table en bois",
       en: "Cappuccino with a leaf drawn in the foam, seen from above on a wooden table",
@@ -37,7 +42,7 @@ export const media: MediaSlot[] = [
     key: "dish.petit-dejeuner-complet",
     kind: "photo",
     source: "pexels-diego-simonovich-1225706085-22598227.jpg",
-    file: draft("photos", "matin-petit-dejeuner.jpg"),
+    file: published("photos", "matin-petit-dejeuner.jpg"),
     description: {
       fr: "Table de petit-déjeuner : café, jus d’orange, croissant, pain, jambon et fromage",
       en: "Breakfast table: coffee, orange juice, croissant, bread, ham and cheese",
@@ -50,7 +55,7 @@ export const media: MediaSlot[] = [
     key: "dish.omelette-pain-grille",
     kind: "photo",
     source: "pexels-shambhudananda-sahoo-886612956-27396343.jpg",
-    file: draft("photos", "matin-omelette.jpg"),
+    file: published("photos", "matin-omelette.jpg"),
     description: {
       fr: "Omelette aux herbes et deux tranches de pain grillé dans une assiette blanche",
       en: "Herb omelette and two slices of toast on a white plate",
@@ -63,7 +68,7 @@ export const media: MediaSlot[] = [
     key: "dish.poisson-frit",
     kind: "photo",
     source: "fish.jpg",
-    file: draft("photos", "midi-poisson-frit.jpg"),
+    file: published("photos", "midi-poisson-frit.jpg"),
     description: {
       fr: "Poisson entier frit sur une planche en bois, avec des frites, du citron vert et une sauce pimentée",
       en: "Whole fried fish on a wooden board, with fries, lime and chilli sauce",
@@ -76,7 +81,7 @@ export const media: MediaSlot[] = [
     key: "dish.riz-au-gras-alloco",
     kind: "photo",
     source: "pexels-saizstudio-17952748.jpg",
-    file: draft("photos", "midi-riz-au-gras.jpg"),
+    file: published("photos", "midi-riz-au-gras.jpg"),
     description: {
       fr: "Riz au gras et dés de plantain frit dans une assiette blanche",
       en: "Riz au gras and cubes of fried plantain on a white plate",
@@ -101,7 +106,7 @@ export const media: MediaSlot[] = [
     key: "dish.jus-ananas",
     kind: "photo",
     source: "pexels-shameel-mukkath-3421394-5817633.jpg",
-    file: draft("photos", "gouter-jus-ananas.jpg"),
+    file: published("photos", "gouter-jus-ananas.jpg"),
     description: {
       fr: "Jus d’ananas dans un grand verre avec une tranche d’ananas, devant un ananas entier",
       en: "Pineapple juice in a tall glass with a slice of pineapple, in front of a whole pineapple",
@@ -126,7 +131,7 @@ export const media: MediaSlot[] = [
     key: "dish.alloco",
     kind: "photo",
     source: "pexels-snappr-27556971.jpg",
-    file: draft("photos", "gouter-alloco.jpg"),
+    file: published("photos", "gouter-alloco.jpg"),
     description: {
       fr: "Tranches de plantain frit dorées dans une assiette blanche",
       en: "Golden slices of fried plantain on a white plate",
@@ -139,7 +144,7 @@ export const media: MediaSlot[] = [
     key: "dish.poulet-braise",
     kind: "photo",
     source: "pexels-jonathan-reynaga-861774-17429043.jpg",
-    file: draft("photos", "soir-poulet-braise.jpg"),
+    file: published("photos", "soir-poulet-braise.jpg"),
     description: {
       fr: "Poulets grillés sur la braise, l’un soulevé à la pince",
       en: "Chickens on the grill, one lifted with tongs",
@@ -152,7 +157,7 @@ export const media: MediaSlot[] = [
     key: "dish.plateau-a-partager",
     kind: "photo",
     source: "food.jpg",
-    file: draft("photos", "soir-plateau.jpg"),
+    file: published("photos", "soir-plateau.jpg"),
     description: {
       fr: "Grand plateau garni de riz, frites, plantain, brochettes, poivrons et sauce",
       en: "Large platter of rice, fries, plantain, skewers, peppers and sauce",
