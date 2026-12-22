@@ -31,6 +31,8 @@ export type OpeningHours = [string, string];
 
 export type Branch = {
   slug: string;
+  /** Two capital letters that start each order number, such as AV */
+  code: string;
   name: string;
   /** Digits only, with 229 and 01. Empty until LYTE confirms the number. */
   whatsapp: string;
