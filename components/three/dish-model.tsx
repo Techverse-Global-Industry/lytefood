@@ -1,6 +1,6 @@
 import { useLoader } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { Box3, type Object3D, Vector3 } from "three";
+import { Box3, type Mesh, MeshPhysicalMaterial, type Object3D, Vector3 } from "three";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
@@ -14,14 +14,35 @@ type Props = {
   rotation?: [number, number, number];
 };
 
+/**
+ * Swaps "transmission" glass for plain see-through glass. Transmission draws the scene twice on
+ * every frame, which phones cannot afford.
+ */
+function cheapGlass(root: Object3D): void {
+  root.traverse((child) => {
+    const mesh = child as Mesh;
+    if (!mesh.isMesh || !(mesh.material instanceof MeshPhysicalMaterial)) return;
+    if (mesh.material.transmission <= 0) return;
+    const glass = mesh.material.clone();
+    glass.transmission = 0;
+    glass.transparent = true;
+    glass.opacity = 0.35;
+    glass.depthWrite = false;
+    mesh.material = glass;
+  });
+}
+
+function withMeshopt(loader: GLTFLoader): void {
+  loader.setMeshoptDecoder(MeshoptDecoder);
+}
+
 /** A dish model, scaled to fit and resting on y = 0. */
 export function DishModel({ url, length, onLoaded, rotation }: Props) {
-  const gltf = useLoader(GLTFLoader, url, (loader) => {
-    loader.setMeshoptDecoder(MeshoptDecoder);
-  });
+  const gltf = useLoader(GLTFLoader, url, withMeshopt);
 
   const model = useMemo(() => {
     const scene = gltf.scene.clone(true);
+    cheapGlass(scene);
     if (rotation) scene.rotation.set(...rotation);
     scene.updateMatrixWorld(true);
     const size = new Box3().setFromObject(scene).getSize(new Vector3());
