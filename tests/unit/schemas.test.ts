@@ -37,7 +37,7 @@ const photo: MediaSlot = {
   key: "dish.poisson-frit",
   kind: "photo",
   source: "fish.jpg",
-  file: "/_draft/photos/midi-poisson-frit.jpg",
+  file: "/assets/photos/midi-poisson-frit.jpg",
   description: { fr: "Poisson frit", en: "Fried fish" },
   width: 1600,
   height: 1200,

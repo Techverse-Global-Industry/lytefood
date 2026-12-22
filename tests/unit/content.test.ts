@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { branches } from "@/content/branches";
 import { dishes } from "@/content/dishes";
@@ -97,6 +98,16 @@ describe("media", () => {
       if (!slot.file) continue;
       if (sourceOf.has(slot.file)) expect(sourceOf.get(slot.file), slot.key).toBe(slot.source);
       sourceOf.set(slot.file, slot.source);
+    }
+  });
+
+  it("point only at files published with the site", () => {
+    for (const slot of media) {
+      if (!slot.file) continue;
+      expect(slot.file.startsWith("/assets/"), slot.key).toBe(true);
+      expect(existsSync(new URL(`../../public${slot.file}`, import.meta.url)), slot.file).toBe(
+        true,
+      );
     }
   });
 
