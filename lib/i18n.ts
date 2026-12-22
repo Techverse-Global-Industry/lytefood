@@ -1,9 +1,22 @@
+import { en } from "@/content/i18n/en";
+import { type Dictionary, fr } from "@/content/i18n/fr";
+
 export const locales = ["fr", "en"] as const;
 
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "fr";
 
+const dictionaries: Record<Locale, Dictionary> = { fr, en };
+
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
+}
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}
+
+export function otherLocale(locale: Locale): Locale {
+  return locale === "fr" ? "en" : "fr";
 }
