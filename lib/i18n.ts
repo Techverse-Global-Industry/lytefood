@@ -20,3 +20,11 @@ export function getDictionary(locale: Locale): Dictionary {
 export function otherLocale(locale: Locale): Locale {
   return locale === "fr" ? "en" : "fr";
 }
+
+/** The same page in another language, with the trailing slash the site uses. */
+export function switchLocalePath(pathname: string, target: Locale): string {
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments[0] && isLocale(segments[0])) segments[0] = target;
+  else segments.unshift(target);
+  return `/${segments.join("/")}/`;
+}

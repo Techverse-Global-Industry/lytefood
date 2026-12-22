@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getDictionary, isLocale, locales, otherLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, locales, otherLocale, switchLocalePath } from "@/lib/i18n";
 
 function textEntries(value: unknown, path = ""): [string, unknown][] {
   if (typeof value === "object" && value !== null) {
@@ -28,6 +28,18 @@ describe("otherLocale", () => {
   it("switches between French and English", () => {
     expect(otherLocale("fr")).toBe("en");
     expect(otherLocale("en")).toBe("fr");
+  });
+});
+
+describe("switchLocalePath", () => {
+  it.each([
+    ["/fr/", "en", "/en/"],
+    ["/fr", "en", "/en/"],
+    ["/en/menu/poisson-frit/", "fr", "/fr/menu/poisson-frit/"],
+    ["/fr/commande", "en", "/en/commande/"],
+    ["/", "en", "/en/"],
+  ] as const)("%s in %s is %s", (pathname, target, expected) => {
+    expect(switchLocalePath(pathname, target)).toBe(expected);
   });
 });
 
