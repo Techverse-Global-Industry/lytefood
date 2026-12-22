@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { InstallOffer } from "@/components/app/install-offer";
+import { PackingLoader } from "@/components/three/packing-loader";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import type { Dictionary } from "@/content/i18n/fr";
 import { useCart, useCartHydrated } from "@/lib/cart";
@@ -305,6 +306,7 @@ export function Checkout({ branches, locale, text }: Props) {
           {isDemo && <p className="text-sm">{text.demo}</p>}
         </div>
 
+        <PackingLoader ready={href !== null} />
         <WhatsAppLink
           href={href}
           label={text.whatsapp.open}
