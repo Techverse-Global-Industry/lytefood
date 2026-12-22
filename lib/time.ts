@@ -1,0 +1,43 @@
+/**
+ * Cotonou wall-clock time. Benin stays on UTC+1 all year, so a fixed offset is exact and
+ * every phone computes the same hours, whatever its own time zone.
+ */
+const OFFSET_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export type BeninClock = {
+  /** "YYYY-MM-DD" in Cotonou */
+  date: string;
+  /** 0 for Sunday to 6 for Saturday */
+  day: number;
+  /** Minutes since midnight in Cotonou */
+  minutes: number;
+};
+
+export function beninClock(at: Date): BeninClock {
+  const local = new Date(at.getTime() + OFFSET_MS);
+  return {
+    date: local.toISOString().slice(0, 10),
+    day: local.getUTCDay(),
+    minutes: local.getUTCHours() * 60 + local.getUTCMinutes(),
+  };
+}
+
+/** The moment a Cotonou date and time happen. Minutes may run past 24 hours. */
+export function beninTime(date: string, minutes: number): Date {
+  return new Date(Date.parse(`${date}T00:00:00.000Z`) - OFFSET_MS + minutes * 60 * 1000);
+}
+
+export function addDays(date: string, days: number): string {
+  return new Date(Date.parse(`${date}T00:00:00.000Z`) + days * DAY_MS).toISOString().slice(0, 10);
+}
+
+export function dayOfWeek(date: string): number {
+  return new Date(`${date}T00:00:00.000Z`).getUTCDay();
+}
+
+/** "07:30" to 450 */
+export function toMinutes(time: string): number {
+  const [hours = 0, minutes = 0] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
