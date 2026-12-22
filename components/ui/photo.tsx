@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { getMedia } from "@/lib/media";
+import { CutleryIcon } from "./nav-icons";
 
 type Props = {
   mediaKey: string;
@@ -16,7 +17,7 @@ type Props = {
   className?: string;
 };
 
-/** A photo from the media list, or a plain brand placeholder of the same size when there is none. */
+/** A photo from the media list, or a quiet brand placeholder of the same size when there is none. */
 export function Photo({ mediaKey, locale, sizes, aspect, preload = false, className = "" }: Props) {
   const slot = getMedia(mediaKey);
   const [failed, setFailed] = useState(false);
@@ -42,8 +43,16 @@ export function Photo({ mediaKey, locale, sizes, aspect, preload = false, classN
           onError={() => setFailed(true)}
         />
       ) : (
-        <div role="img" aria-label={alt} className="absolute inset-0 flex items-end p-4">
-          <span className="h-2.5 w-16 rounded-full bg-orange-logo" />
+        // A centred mark, not a bar in the corner, so a missing photo does not look like one loading
+        <div
+          role="img"
+          aria-label={alt}
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-bleu/40"
+        >
+          <span className="[&>svg]:size-10">
+            <CutleryIcon />
+          </span>
+          <span className="h-1.5 w-6 rounded-full bg-orange-logo" />
         </div>
       )}
     </div>
