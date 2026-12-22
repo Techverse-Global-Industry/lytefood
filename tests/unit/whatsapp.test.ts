@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { getBranch } from "@/lib/menu";
 import type { Order } from "@/lib/types";
-import { formatTime, orderMessage, recipientFor, whatsappUrl } from "@/lib/whatsapp";
+import {
+  followUpMessage,
+  formatTime,
+  orderMessage,
+  recipientFor,
+  whatsappUrl,
+} from "@/lib/whatsapp";
 
 const avotrou = getBranch("avotrou");
 if (!avotrou) throw new Error("missing sample branch");
@@ -105,6 +111,14 @@ describe("whatsappUrl", () => {
     expect(url).not.toContain("#");
     expect(decodeURIComponent(url.split("?text=")[1] ?? "")).toBe(
       "Ligne 1\nPour l’équipe : https://x.test/equipe/#zA",
+    );
+  });
+});
+
+describe("followUpMessage", () => {
+  it("names the branch and the order", () => {
+    expect(followUpMessage(order, avotrou)).toBe(
+      "Bonjour LYTE FOOD Avotrou, à propos de ma commande AV-7K3Q : ",
     );
   });
 });

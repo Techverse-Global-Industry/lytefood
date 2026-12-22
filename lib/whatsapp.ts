@@ -61,3 +61,8 @@ export function whatsappUrl(number: string, text: string): string {
 }
 
 export const demoWhatsAppNumber = process.env.NEXT_PUBLIC_DEMO_WHATSAPP;
+
+/** A follow-up message to the branch about an order already sent. */
+export function followUpMessage(order: Order, branch: Branch): string {
+  return `Bonjour LYTE FOOD ${branch.name}, à propos de ma commande ${order.id} : `;
+}
