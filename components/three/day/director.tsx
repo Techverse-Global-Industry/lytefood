@@ -15,6 +15,8 @@ const ENTRANCE_SECONDS = 2.4;
 /** Goûter's slow quarter circle around the glass */
 const ARC_SECONDS = 14;
 const HIDDEN = 99;
+/** Steam and ice alone are drawn at about 30 frames a second, to spare the battery. */
+const AMBIENT_FRAME_MS = 33;
 
 type Props = {
   moment: Moment;
@@ -73,6 +75,14 @@ export function Director({
   const opening = useRef({ startedAt: null as number | null, drawn: 0, finished: !play });
   const sample = useRef({ frames: 0, done: false });
   const colour = useMemo(() => ({ a: new Color(), b: new Color() }), []);
+  const ambientTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (ambientTimer.current !== null) window.clearTimeout(ambientTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const current = change.current;
@@ -177,11 +187,18 @@ export function Director({
       !state.done ||
       current.startedAt !== null ||
       entering ||
-      (day.full && (to.continuous || (arc > 0 && arc < 1))) ||
+      (arc > 0 && arc < 1) ||
       turning.current ||
       day.turn !== 0 ||
       open.drawn < 3;
+    const ambient = day.full && to.continuous;
     if (moving) invalidate();
+    else if (ambient && ambientTimer.current === null) {
+      ambientTimer.current = window.setTimeout(() => {
+        ambientTimer.current = null;
+        invalidate();
+      }, AMBIENT_FRAME_MS);
+    }
   });
 
   return (
