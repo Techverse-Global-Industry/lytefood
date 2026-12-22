@@ -228,6 +228,13 @@ export const fr = {
     menu: "Voir le menu",
     home: "Retour à l’accueil",
   },
+  share: {
+    demo: "Démo",
+    menu: "Matin, midi, goûter et soir, à Cotonou.",
+    booking: "Réservez une table sur WhatsApp.",
+    events: "Repas d’équipe et traiteur sur WhatsApp.",
+    from: "à partir de {price}",
+  },
   offline: {
     title: "Hors ligne",
     intro:

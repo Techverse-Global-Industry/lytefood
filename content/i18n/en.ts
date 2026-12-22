@@ -229,6 +229,13 @@ export const en: Dictionary = {
     menu: "See the menu",
     home: "Back to home",
   },
+  share: {
+    demo: "Demo",
+    menu: "Morning, midday, afternoon and evening, in Cotonou.",
+    booking: "Book a table on WhatsApp.",
+    events: "Team meals and catering on WhatsApp.",
+    from: "from {price}",
+  },
   offline: {
     title: "Offline",
     intro:
