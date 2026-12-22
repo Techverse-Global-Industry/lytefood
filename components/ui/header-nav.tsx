@@ -53,6 +53,7 @@ export function HeaderNav({ locale, text }: Props) {
           {[
             { href: `/${locale}/reserver/`, label: text.booking },
             { href: `/${locale}/restaurants/`, label: text.restaurants },
+            { href: `/${locale}/evenements/`, label: text.events },
           ].map((link) => (
             <li key={link.href}>
               <Link
