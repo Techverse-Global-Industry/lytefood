@@ -19,6 +19,7 @@ export function HeaderNav({ locale, text }: Props) {
   const links = [
     { href: `/${locale}/menu/`, label: text.menu },
     { href: `/${locale}/reserver/`, label: text.booking },
+    { href: `/${locale}/restaurants/`, label: text.restaurants },
     { href: `/${locale}/mes-commandes/`, label: text.orders },
     { href: `/${locale}/commande/`, label: count > 0 ? `${text.cart} (${count})` : text.cart },
   ];
@@ -49,15 +50,20 @@ export function HeaderNav({ locale, text }: Props) {
           <MenuIcon />
         </summary>
         <ul className="absolute top-12 right-0 z-40 min-w-52 rounded-2xl bg-white p-2 shadow-lg">
-          <li>
-            <Link
-              href={`/${locale}/reserver/`}
-              onClick={() => more.current?.removeAttribute("open")}
-              className="flex min-h-11 items-center rounded-xl px-3 font-semibold"
-            >
-              {text.booking}
-            </Link>
-          </li>
+          {[
+            { href: `/${locale}/reserver/`, label: text.booking },
+            { href: `/${locale}/restaurants/`, label: text.restaurants },
+          ].map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => more.current?.removeAttribute("open")}
+                className="flex min-h-11 items-center rounded-xl px-3 font-semibold"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </details>
     </>
