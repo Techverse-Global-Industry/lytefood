@@ -41,6 +41,7 @@ export const branchSchema = z.object({
   slug,
   code: z.string().regex(/^[A-Z]{2}$/, "two capital letters"),
   name: z.string().trim().min(1),
+  city: z.string().trim().min(1),
   whatsapp: z.string().regex(/^(22901\d{8})?$/, "digits only, starting 22901, or empty"),
   mapUrl: z.url(),
   hours: z.object({

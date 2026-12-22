@@ -17,6 +17,7 @@ const branch: Branch = {
   slug: "avotrou",
   code: "AV",
   name: "Avotrou",
+  city: "Cotonou",
   whatsapp: "",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Avotrou",
   hours: {

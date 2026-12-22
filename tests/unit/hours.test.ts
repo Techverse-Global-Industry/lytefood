@@ -7,6 +7,7 @@ const branch: Branch = {
   slug: "essai",
   code: "ES",
   name: "Essai",
+  city: "Cotonou",
   whatsapp: "",
   mapUrl: "https://example.test/",
   hours: {

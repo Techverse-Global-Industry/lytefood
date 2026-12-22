@@ -34,6 +34,8 @@ export type Branch = {
   /** Two capital letters that start each order number, such as AV */
   code: string;
   name: string;
+  /** Town the branch is in, such as Cotonou */
+  city: string;
   /** Digits only, with 229 and 01. Empty until LYTE confirms the number. */
   whatsapp: string;
   mapUrl: string;
