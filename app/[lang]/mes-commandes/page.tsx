@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { MyOrders } from "@/components/shop/my-orders";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/mes-commandes">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).orders.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).orders.title, alternates: alternates(lang, "mes-commandes/") }
+    : {};
 }
 
 export default async function MyOrdersPage({ params }: PageProps<"/[lang]/mes-commandes">) {

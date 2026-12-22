@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import { OpenStatus } from "@/components/ui/open-status";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/restaurants">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).restaurants.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).restaurants.title, alternates: alternates(lang, "restaurants/") }
+    : {};
 }
 
 export default async function BranchesPage({ params }: PageProps<"/[lang]/restaurants">) {

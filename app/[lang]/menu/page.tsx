@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import { MenuBrowser } from "@/components/shop/menu-browser";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches, listDishes } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/menu">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).menu.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).menu.title, alternates: alternates(lang, "menu/") }
+    : {};
 }
 
 export default async function MenuPage({ params }: PageProps<"/[lang]/menu">) {

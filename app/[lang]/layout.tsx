@@ -9,6 +9,7 @@ import { Header } from "@/components/ui/header";
 import { isDemo } from "@/lib/demo";
 import { fontVariables } from "@/lib/fonts";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
   return {
+    metadataBase: new URL(siteUrl()),
     title: { default: t.meta.title, template: isDemo ? t.meta.demoTitle : "%s · LYTE FOOD" },
     description: t.meta.description,
     robots: isDemo ? { index: false, follow: false } : undefined,

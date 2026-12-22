@@ -7,6 +7,7 @@ import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { isDemo } from "@/lib/demo";
 import { format, getDictionary, isLocale } from "@/lib/i18n";
 import { getBranch, listBranches } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { jsonForScript, restaurantData } from "@/lib/structured-data";
 import { formatHourString } from "@/lib/time";
@@ -27,7 +28,10 @@ export async function generateMetadata({
   const { lang, branch: slug } = await params;
   const branch = getBranch(slug);
   if (!isLocale(lang) || !branch) return {};
-  return { title: format(getDictionary(lang).restaurants.page, { name: branch.name }) };
+  return {
+    title: format(getDictionary(lang).restaurants.page, { name: branch.name }),
+    alternates: alternates(lang, `restaurants/${branch.slug}/`),
+  };
 }
 
 export default async function BranchPage({ params }: PageProps<"/[lang]/restaurants/[branch]">) {

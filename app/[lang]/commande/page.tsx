@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { Checkout } from "@/components/shop/checkout";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/commande">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).checkout.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).checkout.title, alternates: alternates(lang, "commande/") }
+    : {};
 }
 
 export default async function CheckoutPage({ params }: PageProps<"/[lang]/commande">) {

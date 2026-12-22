@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DayScroller } from "@/components/home/day-scroller";
@@ -8,7 +9,13 @@ import { getDictionary, isLocale } from "@/lib/i18n";
 import { featuredDish, listBranches, lowestPrice, sceneDish } from "@/lib/menu";
 import { MOMENTS } from "@/lib/moment";
 import { formatPrice } from "@/lib/money";
+import { alternates } from "@/lib/seo";
 import type { Moment } from "@/lib/types";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  return isLocale(lang) ? { alternates: alternates(lang, "") } : {};
+}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;

@@ -3,12 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { format, getDictionary, isLocale } from "@/lib/i18n";
 import { savedOn } from "@/lib/saved-on";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/hors-ligne">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).offline.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).offline.title, alternates: alternates(lang, "hors-ligne/") }
+    : {};
 }
 
 /** Shown for any page that was never saved, when there is no connection. */

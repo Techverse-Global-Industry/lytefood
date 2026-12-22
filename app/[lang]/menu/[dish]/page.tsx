@@ -8,6 +8,7 @@ import { Photo } from "@/components/ui/photo";
 import { format, getDictionary, isLocale } from "@/lib/i18n";
 import { getDish, listBranches, listDishes } from "@/lib/menu";
 import { similarDishes } from "@/lib/menu-filter";
+import { alternates } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -21,7 +22,11 @@ export async function generateMetadata({
   const { lang, dish: slug } = await params;
   const dish = getDish(slug);
   if (!isLocale(lang) || !dish) return {};
-  return { title: dish.name[lang], description: dish.description[lang] };
+  return {
+    title: dish.name[lang],
+    description: dish.description[lang],
+    alternates: alternates(lang, `menu/${dish.slug}/`),
+  };
 }
 
 export default async function DishPage({ params }: PageProps<"/[lang]/menu/[dish]">) {

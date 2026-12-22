@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/shop/booking-form";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/reserver">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).booking.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).booking.title, alternates: alternates(lang, "reserver/") }
+    : {};
 }
 
 export default async function BookingPage({ params }: PageProps<"/[lang]/reserver">) {

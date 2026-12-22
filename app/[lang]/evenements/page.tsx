@@ -4,12 +4,15 @@ import { QuoteForm } from "@/components/shop/quote-form";
 import { Photo } from "@/components/ui/photo";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches } from "@/lib/menu";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/evenements">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDictionary(lang).events.title } : {};
+  return isLocale(lang)
+    ? { title: getDictionary(lang).events.title, alternates: alternates(lang, "evenements/") }
+    : {};
 }
 
 export default async function EventsPage({ params }: PageProps<"/[lang]/evenements">) {
