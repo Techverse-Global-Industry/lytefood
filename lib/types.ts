@@ -72,6 +72,10 @@ export type Order = {
   stage: Stage;
   /** Used on the customer's phone */
   sent: boolean;
+  /** Board only: why staff refused or cancelled it */
+  reason?: string;
+  /** Board only: positions of the lines already cooked */
+  cooked?: number[];
 };
 
 export interface OrderStore {
