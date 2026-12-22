@@ -11,6 +11,35 @@ import { currentMoment } from "@/lib/moment";
 import { dayFrom } from "@/lib/three/scenes";
 import type { Moment } from "@/lib/types";
 
+/** Space kept above a scene's words when they do not fill the open space. */
+const BREATHING_ROOM = 16;
+/** Longest a jump between scenes may take before scrolling is followed again. */
+const JUMP_MS = 1200;
+
+/**
+ * Where to scroll so a scene's words sit in the middle of the open space: below the 3D stage on
+ * phones, where it sticks to the top, and the whole height beside it on wider screens.
+ */
+function jumpTarget(panel: HTMLElement, stage: HTMLElement | null): number {
+  const first = panel.firstElementChild;
+  const last = panel.lastElementChild;
+  if (!first || !last) return panel.offsetTop;
+  const words = {
+    top: first.getBoundingClientRect().top,
+    bottom: last.getBoundingClientRect().bottom,
+  };
+  const panelBox = panel.getBoundingClientRect();
+  const stageBox = stage?.getBoundingClientRect();
+  const stageAbove =
+    stageBox !== undefined && stageBox.left < panelBox.right && stageBox.right > panelBox.left;
+  const openTop = stageAbove && stage ? stage.offsetHeight : 0;
+  const bar = document.querySelector<HTMLElement>("[data-bottom-bar]")?.offsetHeight ?? 0;
+  const open = window.innerHeight - bar - openTop;
+  const height = words.bottom - words.top;
+  const offset = openTop + Math.max(BREATHING_ROOM, (open - height) / 2);
+  return window.scrollY + words.top - offset;
+}
+
 type Props = {
   locale: Locale;
   /** "Poisson frit · 5 000 FCFA" for each scene's dish */
@@ -32,6 +61,9 @@ export function DayScroller({ locale, captions, platePrice, text }: Props) {
   const current = useRef<Moment>("midi");
   const [ingredient, setIngredient] = useState<Ingredient | null>(null);
   const panels = useRef<(HTMLElement | null)[]>([]);
+  const stage = useRef<HTMLDivElement | null>(null);
+  /** Set while a moment button scrolls the page, so scenes passed on the way are not shown. */
+  const jump = useRef({ id: 0, active: false });
 
   useEffect(() => {
     const start = currentMoment(new Date());
@@ -51,7 +83,7 @@ export function DayScroller({ locale, captions, platePrice, text }: Props) {
       (entries) => {
         for (const entry of entries) {
           const next = (entry.target as HTMLElement).dataset.moment as Moment | undefined;
-          if (entry.isIntersecting && next) show(next);
+          if (entry.isIntersecting && next && !jump.current.active) show(next);
         }
       },
       { rootMargin: "-45% 0px -45% 0px" },
@@ -67,12 +99,23 @@ export function DayScroller({ locale, captions, platePrice, text }: Props) {
   const goTo = (next: Moment) => {
     show(next);
     const panel = panels.current[order.indexOf(next)];
-    panel?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!panel) return;
+    const id = jump.current.id + 1;
+    jump.current = { id, active: true };
+    const release = () => {
+      if (jump.current.id === id) jump.current.active = false;
+    };
+    window.addEventListener("scrollend", release, { once: true });
+    window.setTimeout(release, JUMP_MS);
+    window.scrollTo({ top: jumpTarget(panel, stage.current), behavior: "smooth" });
   };
 
   return (
     <div className="grid gap-6 md:grid-cols-3">
-      <div className="sticky top-0 z-10 -mx-4 bg-fond px-4 pt-2 pb-3 md:top-4 md:order-2 md:col-span-2 md:mx-0 md:self-start md:px-0">
+      <div
+        ref={stage}
+        className="sticky top-0 z-10 -mx-4 bg-fond px-4 pt-2 pb-3 md:top-4 md:order-2 md:col-span-2 md:mx-0 md:self-start md:px-0"
+      >
         <div className="relative h-[42vh] md:h-[68vh]">
           <StageLoader locale={locale} moment={moment} onIngredient={setIngredient} />
           {ingredient && (

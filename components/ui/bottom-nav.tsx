@@ -32,6 +32,8 @@ export function BottomNav({ locale, text }: Props) {
   return (
     <nav
       aria-label={text.label}
+      // Measured by pages that scroll content into the space above this bar
+      data-bottom-bar=""
       className="fixed inset-x-0 bottom-0 z-30 border-bois/10 border-t bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid grid-cols-4">
