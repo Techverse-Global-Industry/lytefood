@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
+import { InstallOffer } from "@/components/app/install-offer";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import type { Dictionary } from "@/content/i18n/fr";
 import { useCart, useCartHydrated } from "@/lib/cart";
@@ -24,7 +25,7 @@ import { OrderSummary } from "./order-summary";
 
 type Text = Pick<
   Dictionary,
-  "checkout" | "dish" | "menu" | "branch" | "days" | "whatsapp" | "offline"
+  "checkout" | "dish" | "menu" | "branch" | "days" | "whatsapp" | "offline" | "app"
 > & {
   demo: string;
 };
@@ -124,6 +125,7 @@ export function Checkout({ branches, locale, text }: Props) {
         >
           {text.checkout.seeOrders}
         </Link>
+        <InstallOffer text={text.app} />
       </section>
     );
   }

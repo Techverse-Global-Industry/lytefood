@@ -30,6 +30,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/comman
           days: t.days,
           whatsapp: t.whatsapp,
           offline: t.offline,
+          app: t.app,
           demo: t.footer.demo,
         }}
       />

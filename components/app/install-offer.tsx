@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Dictionary } from "@/content/i18n/fr";
+
+type InstallPrompt = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
+
+/** Set when the visitor says "Plus tard", so the offer does not come back. */
+const DISMISSED_KEY = "lyte:installation-plus-tard";
+
+function installed(): boolean {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+/**
+ * Offers to install the app, shown only after a first order, never on arrival. Android gets the
+ * browser's own prompt; iPhone gets the Share, then "Sur l’écran d’accueil" steps.
+ */
+export function InstallOffer({ text }: { text: Dictionary["app"] }) {
+  const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
+  const [iphone, setIphone] = useState(false);
+  const [hidden, setHidden] = useState(true);
+
+  useEffect(() => {
+    if (installed() || localStorage.getItem(DISMISSED_KEY)) return;
+    setHidden(false);
+    setIphone(/iphone|ipad|ipod/i.test(navigator.userAgent));
+    const onPrompt = (event: Event) => {
+      event.preventDefault();
+      setPrompt(event as InstallPrompt);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+  }, []);
+
+  if (hidden || (!prompt && !iphone)) return null;
+
+  const later = () => {
+    localStorage.setItem(DISMISSED_KEY, "1");
+    setHidden(true);
+  };
+
+  const install = async () => {
+    if (!prompt) return;
+    await prompt.prompt();
+    const choice = await prompt.userChoice;
+    if (choice.outcome === "accepted") setHidden(true);
+    setPrompt(null);
+  };
+
+  return (
+    <aside className="flex flex-col gap-3 rounded-3xl bg-bleu p-5 text-white">
+      <h2 className="text-white text-xl">{text.installTitle}</h2>
+      <p>{text.installIntro}</p>
+      {iphone && !prompt && <p className="font-semibold">{text.iosSteps}</p>}
+      <div className="flex flex-wrap gap-2">
+        {prompt && (
+          <button
+            type="button"
+            onClick={install}
+            className="min-h-12 rounded-full bg-ananas px-6 font-semibold text-bois"
+          >
+            {text.install}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={later}
+          className="min-h-12 rounded-full border-2 border-white px-6 font-semibold"
+        >
+          {text.later}
+        </button>
+      </div>
+    </aside>
+  );
+}

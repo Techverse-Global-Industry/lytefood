@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { InstallOffer } from "@/components/app/install-offer";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import type { Dictionary } from "@/content/i18n/fr";
 import { useCart } from "@/lib/cart";
@@ -17,7 +18,7 @@ import type { Branch, Order } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
 import { demoWhatsAppNumber, followUpMessage, recipientFor, whatsappUrl } from "@/lib/whatsapp";
 
-type Text = Pick<Dictionary, "orders" | "days" | "whatsapp">;
+type Text = Pick<Dictionary, "orders" | "days" | "whatsapp" | "app">;
 
 type Props = { branches: Branch[]; locale: Locale; text: Text };
 
@@ -195,6 +196,7 @@ export function MyOrders({ branches, locale, text }: Props) {
       {failed && <p role="alert">{text.orders.storageError}</p>}
       {cleared && <p role="status">{text.orders.cleared}</p>}
       {orders.length === 0 && !cleared && <p>{text.orders.empty}</p>}
+      {orders.length > 0 && <InstallOffer text={text.app} />}
       {groups.map((group) => (
         <section key={group.title} className="flex flex-col gap-3">
           <h2 className="text-2xl">{group.title}</h2>

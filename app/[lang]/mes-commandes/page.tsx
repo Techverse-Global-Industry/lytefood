@@ -22,7 +22,7 @@ export default async function MyOrdersPage({ params }: PageProps<"/[lang]/mes-co
       <MyOrders
         branches={listBranches()}
         locale={lang}
-        text={{ orders: t.orders, days: t.days, whatsapp: t.whatsapp }}
+        text={{ orders: t.orders, days: t.days, whatsapp: t.whatsapp, app: t.app }}
       />
     </main>
   );
