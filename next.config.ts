@@ -1,5 +1,7 @@
 import { withSerwist } from "@serwist/turbopack";
 import type { NextConfig } from "next";
+import { isDemo } from "./lib/demo";
+import { STAFF_HEADERS, securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -15,6 +17,13 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 960, 1440, 2000],
     imageSizes: [],
     qualities: [70],
+  },
+  async headers() {
+    const production = process.env.NODE_ENV === "production";
+    return [
+      { source: "/:path*", headers: securityHeaders({ demo: isDemo, production }) },
+      { source: "/equipe/:path*", headers: STAFF_HEADERS },
+    ];
   },
   async redirects() {
     return [{ source: "/", destination: "/fr/", permanent: false }];
