@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  images: {
+    // Vercel bills each size it makes, so keep to four widths and one quality.
+    deviceSizes: [640, 960, 1440, 2000],
+    imageSizes: [],
+    qualities: [70],
+  },
   async redirects() {
     return [{ source: "/", destination: "/fr/", permanent: false }];
   },
