@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDictionary, type Locale, otherLocale } from "@/lib/i18n";
+import { HeaderNav } from "./header-nav";
 import { LanguageSwitch } from "./language-switch";
 
 export function Header({ locale }: { locale: Locale }) {
@@ -15,11 +16,14 @@ export function Header({ locale }: { locale: Locale }) {
       >
         LYTE FOOD
       </Link>
-      <LanguageSwitch
-        current={locale}
-        target={target}
-        label={getDictionary(target).language.switchLabel}
-      />
+      <div className="flex items-center gap-1">
+        <HeaderNav locale={locale} text={t.nav} />
+        <LanguageSwitch
+          current={locale}
+          target={target}
+          label={getDictionary(target).language.switchLabel}
+        />
+      </div>
     </header>
   );
 }
