@@ -36,8 +36,12 @@ export function LogoTable({ fold }: Props) {
     [geometries, materials],
   );
 
+  const lastFold = useRef(-1);
+
   useFrame(() => {
     const t = fold.current;
+    if (t === lastFold.current) return;
+    lastFold.current = t;
     logoBars.forEach((bar, index) => {
       const mesh = meshes.current[index];
       if (!mesh) return;
