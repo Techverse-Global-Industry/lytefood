@@ -56,8 +56,8 @@ export function LogoTable({ fold }: Props) {
           ref={(mesh) => {
             meshes.current[index] = mesh;
           }}
-          geometry={geometries[index]}
-          material={materials.get(bar.colour)}
+          // Passed to the constructor, which sets up the morph target slots.
+          args={[geometries[index], materials.get(bar.colour)]}
           position={bar.upright.center}
           rotation={bar.upright.rotation}
         />
