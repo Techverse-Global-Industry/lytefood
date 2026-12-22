@@ -17,7 +17,7 @@ export default function StaffLayout({ children }: LayoutProps<"/equipe">) {
   return (
     <html lang="fr" className={fontVariables}>
       <body className="flex min-h-dvh flex-col antialiased">
-        <header className="mx-auto w-full max-w-3xl px-4 py-2">
+        <header className="mx-auto w-full max-w-6xl px-4 py-2">
           <Link
             href="/equipe/"
             className="inline-flex min-h-11 items-center font-bold font-display text-bleu text-xl"

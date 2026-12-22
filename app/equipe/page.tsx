@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Board } from "@/components/board/board";
 import { getDictionary } from "@/lib/i18n";
+import { listBranches } from "@/lib/menu";
 
 export default function BoardPage() {
   const t = getDictionary("fr");
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-10">
+    <main className="mx-auto w-full max-w-6xl px-4 pb-10">
       <h1 className="text-4xl">{t.board.title}</h1>
       <p className="mt-2">{t.board.intro}</p>
       <Link
@@ -15,7 +16,7 @@ export default function BoardPage() {
       >
         {t.board.trialLink}
       </Link>
-      <Board text={t.board} />
+      <Board branches={listBranches()} text={t.board} />
     </main>
   );
 }
