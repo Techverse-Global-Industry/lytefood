@@ -10,6 +10,9 @@ const VERSION = 1;
 /** The staff board's orders, kept in this browser only. */
 export const BOARD_DB = "lyte-equipe";
 
+/** The customer's own orders, for Mes commandes. */
+export const CUSTOMER_DB = "lyte-commandes";
+
 /**
  * Keeps orders in IndexedDB on this device. Version 1 has no server: the backend version
  * swaps in a store with the same methods that calls one.
@@ -44,6 +47,19 @@ export class DeviceOrderStore implements OrderStore {
     return orders
       .filter((order) => !filter.stage || order.stage === filter.stage)
       .sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+  }
+
+  /** Marks an order as sent once the customer confirms they sent the message. */
+  async markSent(id: string): Promise<void> {
+    const tx = (await this.db).transaction("orders", "readwrite");
+    const order = await tx.store.get(id);
+    if (order) await tx.store.put({ ...order, sent: true });
+    await tx.done;
+  }
+
+  /** Forgets every order on this device. */
+  async clear(): Promise<void> {
+    await (await this.db).clear("orders");
   }
 
   async move(id: string, stage: Stage): Promise<void> {

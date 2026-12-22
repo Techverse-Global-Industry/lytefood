@@ -43,4 +43,14 @@ describe("DeviceOrderStore", () => {
   it("refuses to move an order it does not have", async () => {
     await expect(freshStore().move("AV-9999", "prete")).rejects.toThrow("Unknown order: AV-9999");
   });
+
+  it("marks an order as sent, and forgets everything on request", async () => {
+    const store = freshStore();
+    await store.add(sampleOrder(1, { sent: false }));
+    await store.markSent("AV-7K3Q");
+    expect((await store.get("AV-7K3Q"))?.sent).toBe(true);
+    await store.markSent("AV-9999");
+    await store.clear();
+    expect(await store.list()).toEqual([]);
+  });
 });
