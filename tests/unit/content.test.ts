@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { branches } from "@/content/branches";
 import { dishes } from "@/content/dishes";
-import { branchSchema, dishSchema } from "@/lib/schemas";
+import { media } from "@/content/media";
+import { branchSchema, dishSchema, mediaSlotSchema } from "@/lib/schemas";
 import type { Moment } from "@/lib/types";
 
 describe("branches", () => {
@@ -78,5 +79,38 @@ describe("dishes", () => {
       "poisson-frit",
       "the-glace",
     ]);
+  });
+});
+
+describe("media", () => {
+  const slots = new Map(media.map((slot) => [slot.key, slot]));
+
+  it.each(media.map((slot) => [slot.key, slot]))("%s is valid", (_key, slot) => {
+    const result = mediaSlotSchema.safeParse(slot);
+    expect(result.error?.issues ?? []).toEqual([]);
+  });
+
+  it("have unique keys and unique files", () => {
+    expect(slots.size).toBe(media.length);
+    const files = media.flatMap((slot) => (slot.file ? [slot.file] : []));
+    expect(new Set(files).size).toBe(files.length);
+  });
+
+  it("fill a slot only with both a source and a file", () => {
+    for (const slot of media) {
+      expect(slot.source === null, slot.key).toBe(slot.file === null);
+    }
+  });
+
+  it("give every dish a photo slot", () => {
+    for (const dish of dishes) {
+      expect(slots.get(dish.photo)?.kind, dish.slug).toBe("photo");
+    }
+  });
+
+  it("give every featured dish a model slot", () => {
+    for (const dish of dishes) {
+      if (dish.model) expect(slots.get(dish.model)?.kind, dish.slug).toBe("model");
+    }
   });
 });
