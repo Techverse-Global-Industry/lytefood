@@ -11,6 +11,12 @@ export const fr = {
   header: {
     homeLink: "LYTE FOOD, accueil",
   },
+  home: {
+    menuButton: "Voir le menu du jour",
+    scenes: {
+      midi: { title: "Midi à Cotonou.", line: "Le poisson est prêt." },
+    },
+  },
   footer: {
     demo: "Démo. Photos d’illustration et prix d’exemple.",
   },

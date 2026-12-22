@@ -13,6 +13,12 @@ export const en: Dictionary = {
   header: {
     homeLink: "LYTE FOOD, home",
   },
+  home: {
+    menuButton: "See today’s menu",
+    scenes: {
+      midi: { title: "Midday in Cotonou.", line: "The fish is ready." },
+    },
+  },
   footer: {
     demo: "Demo. Illustrative photos and sample prices.",
   },
