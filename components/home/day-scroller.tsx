@@ -107,7 +107,11 @@ export function DayScroller({ locale, captions, platePrice, text }: Props) {
     };
     window.addEventListener("scrollend", release, { once: true });
     window.setTimeout(release, JUMP_MS);
-    window.scrollTo({ top: jumpTarget(panel, stage.current), behavior: "smooth" });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: jumpTarget(panel, stage.current),
+      behavior: still ? "instant" : "smooth",
+    });
   };
 
   return (
