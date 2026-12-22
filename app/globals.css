@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fond: #eef2fa;
+  --color-bleu: #2f52a2;
+  --color-bois: #402417;
+  --color-braise: #b84a2b;
+  --color-orange-logo: #ce5a39;
+  --color-ananas: #f4b73b;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-fond);
+    color: var(--color-bois);
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-bleu);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-bleu);
+    outline-offset: 2px;
+  }
+}
