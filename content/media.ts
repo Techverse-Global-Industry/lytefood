@@ -289,7 +289,7 @@ export const media: MediaSlot[] = [
     key: "livraison.sac",
     kind: "photo",
     source: "pexels-mart-production-7706373.jpg",
-    file: draft("photos", "livraison-sac.jpg"),
+    file: published("photos", "livraison-sac.jpg"),
     description: {
       fr: "Un livreur avec un sac isotherme jaune arrive devant une porte",
       en: "A rider with a yellow insulated bag arrives at a door",
@@ -302,7 +302,7 @@ export const media: MediaSlot[] = [
     key: "livraison.boite",
     kind: "photo",
     source: "pexels-roman-odintsov-12725411.jpg",
-    file: draft("photos", "livraison-boite.jpg"),
+    file: published("photos", "livraison-boite.jpg"),
     description: {
       fr: "Des mains tendent une boîte à emporter en carton",
       en: "Hands hold out a cardboard takeaway box",
