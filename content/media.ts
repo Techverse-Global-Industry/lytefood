@@ -185,7 +185,7 @@ export const media: MediaSlot[] = [
     key: "scene.matin",
     kind: "photo",
     source: "pexels-alexeydemidov-11385490.jpg",
-    file: draft("photos", "scene-matin.jpg"),
+    file: published("photos", "matin-cappuccino.jpg"),
     description: {
       fr: "Le matin : un cappuccino sur une table en bois",
       en: "Morning: a cappuccino on a wooden table",
@@ -198,7 +198,7 @@ export const media: MediaSlot[] = [
     key: "scene.midi",
     kind: "photo",
     source: "fish.jpg",
-    file: draft("photos", "scene-midi.jpg"),
+    file: published("photos", "midi-poisson-frit.jpg"),
     description: {
       fr: "Midi : poisson frit, frites et sauce pimentée sur une planche",
       en: "Midday: fried fish, fries and chilli sauce on a board",
@@ -211,7 +211,7 @@ export const media: MediaSlot[] = [
     key: "scene.gouter",
     kind: "photo",
     source: "pexels-shameel-mukkath-3421394-5817633.jpg",
-    file: draft("photos", "scene-gouter.jpg"),
+    file: published("photos", "gouter-jus-ananas.jpg"),
     description: {
       fr: "Le goûter : un jus d’ananas frais",
       en: "Afternoon: a cold pineapple juice",
@@ -224,7 +224,7 @@ export const media: MediaSlot[] = [
     key: "scene.soir",
     kind: "photo",
     source: "pexels-jdgromov-12645171.jpg",
-    file: draft("photos", "scene-soir.jpg"),
+    file: published("photos", "soir-amis-cocktails.jpg"),
     description: {
       fr: "Le soir : des amis trinquent avec des cocktails autour d’un repas",
       en: "Evening: friends raise cocktails around a meal",
