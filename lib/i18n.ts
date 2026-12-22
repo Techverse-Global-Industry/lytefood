@@ -28,3 +28,10 @@ export function switchLocalePath(pathname: string, target: Locale): string {
   else segments.unshift(target);
   return `/${segments.join("/")}/`;
 }
+
+/** Fills {name} placeholders, such as format("Commande {id}", { id: "AV-7K3Q" }). */
+export function format(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
+}

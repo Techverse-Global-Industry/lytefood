@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getDictionary, isLocale, locales, otherLocale, switchLocalePath } from "@/lib/i18n";
+import {
+  format,
+  getDictionary,
+  isLocale,
+  locales,
+  otherLocale,
+  switchLocalePath,
+} from "@/lib/i18n";
 
 function textEntries(value: unknown, path = ""): [string, unknown][] {
   if (typeof value === "object" && value !== null) {
@@ -63,5 +70,15 @@ describe("interface text", () => {
     french.forEach(([key, text], index) => {
       expect(placeholders(english[index]?.[1]), key).toEqual(placeholders(text));
     });
+  });
+});
+
+describe("format", () => {
+  it("fills placeholders and leaves unknown ones visible", () => {
+    expect(format("Commande {id} pour {time}", { id: "AV-7K3Q", time: "12h45" })).toBe(
+      "Commande AV-7K3Q pour 12h45",
+    );
+    expect(format("Lien : {count} caractères", { count: 412 })).toBe("Lien : 412 caractères");
+    expect(format("Bonjour {name}", {})).toBe("Bonjour {name}");
   });
 });
