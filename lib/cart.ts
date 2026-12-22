@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { addLine, type CartLine, setLineQuantity } from "./cart-lines";
@@ -52,3 +53,21 @@ export const useCart = create<CartState>()(
     },
   ),
 );
+
+/** Reads the saved cart back into the page. Called once, from the layout. */
+export function useRestoreCart(): void {
+  useEffect(() => {
+    void useCart.persist.rehydrate();
+  }, []);
+}
+
+/** True once the saved cart has been read, so an empty cart is not shown by mistake. */
+export function useCartHydrated(): boolean {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    const unsubscribe = useCart.persist.onFinishHydration(() => setHydrated(true));
+    setHydrated(useCart.persist.hasHydrated());
+    return unsubscribe;
+  }, []);
+  return hydrated;
+}
