@@ -90,10 +90,14 @@ describe("media", () => {
     expect(result.error?.issues ?? []).toEqual([]);
   });
 
-  it("have unique keys and unique files", () => {
+  it("have unique keys, and share a file only when it is the same original", () => {
     expect(slots.size).toBe(media.length);
-    const files = media.flatMap((slot) => (slot.file ? [slot.file] : []));
-    expect(new Set(files).size).toBe(files.length);
+    const sourceOf = new Map<string, string | null>();
+    for (const slot of media) {
+      if (!slot.file) continue;
+      if (sourceOf.has(slot.file)) expect(sourceOf.get(slot.file), slot.key).toBe(slot.source);
+      sourceOf.set(slot.file, slot.source);
+    }
   });
 
   it("fill a slot only with both a source and a file", () => {
