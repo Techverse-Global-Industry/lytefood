@@ -218,6 +218,7 @@ export const en: Dictionary = {
       create: "Create the order",
       empty: "Add at least one dish.",
       noName: "Enter the customer’s name.",
+      noSlot: "No time available: the restaurant is closed for now.",
       created: "Order {id} added.",
     },
     demand: {

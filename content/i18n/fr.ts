@@ -222,6 +222,7 @@ export const fr = {
       create: "Créer la commande",
       empty: "Ajoutez au moins un plat.",
       noName: "Indiquez le nom du client.",
+      noSlot: "Aucun créneau : le restaurant est fermé pour le moment.",
       created: "Commande {id} ajoutée.",
     },
     demand: {
