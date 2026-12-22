@@ -237,7 +237,7 @@ export const media: MediaSlot[] = [
     key: "service.comptoir",
     kind: "photo",
     source: "pexels-thirdman-8937255.jpg",
-    file: draft("photos", "service-comptoir.jpg"),
+    file: published("photos", "service-comptoir.jpg"),
     description: {
       fr: "Un serveur prépare une boisson au comptoir",
       en: "A server makes a drink at the counter",
@@ -250,7 +250,7 @@ export const media: MediaSlot[] = [
     key: "service.cuisine",
     kind: "photo",
     source: "pexels-karl-rayson-10231869-14621560.jpg",
-    file: draft("photos", "service-cuisine.jpg"),
+    file: published("photos", "service-cuisine.jpg"),
     description: {
       fr: "Un chef fait flamber une poêle en cuisine",
       en: "A chef flambés a pan in the kitchen",
@@ -263,7 +263,7 @@ export const media: MediaSlot[] = [
     key: "service.terrasse",
     kind: "photo",
     source: "pexels-criticalimagery-31412508.jpg",
-    file: draft("photos", "service-terrasse.jpg"),
+    file: published("photos", "service-terrasse.jpg"),
     description: {
       fr: "Trois amies rient autour d’une table en terrasse",
       en: "Three friends laugh around a table outside",
@@ -276,7 +276,7 @@ export const media: MediaSlot[] = [
     key: "service.groupe",
     kind: "photo",
     source: "pexels-jdgromov-12645171.jpg",
-    file: draft("photos", "service-groupe.jpg"),
+    file: published("photos", "soir-amis-cocktails.jpg"),
     description: {
       fr: "Un groupe trinque avec des cocktails autour d’un repas",
       en: "A group raises cocktails around a meal",
