@@ -15,6 +15,7 @@
       "tests/**",
       "*.ts",
       "*.mjs",
+      "*.mts",
       "*.json",
       "!package-lock.json"
     ]
