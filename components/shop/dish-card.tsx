@@ -48,7 +48,7 @@ export function DishCard({ dish, locale, text }: Props) {
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3">
         <h3 className="text-base leading-snug sm:text-lg">
-          <Link href={href} className="hover:underline">
+          <Link href={href} className="flex min-h-11 items-center hover:underline">
             {name}
           </Link>
         </h3>
