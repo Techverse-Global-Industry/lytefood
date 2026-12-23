@@ -37,6 +37,12 @@ const photos = [
     why: "centres the cup and drops the empty table on the right",
   },
   {
+    file: "matin-cafe-table.jpg",
+    source: "originals/pexels-alexeydemidov-11385490.jpg",
+    crop: null,
+    why: "whole and wide, for a full screen: the cup with the wooden table around it",
+  },
+  {
     file: "matin-petit-dejeuner.jpg",
     source: "originals/pexels-diego-simonovich-1225706085-22598227.jpg",
     crop: [0.12, 0.3, 0.88, 0.62],
@@ -77,6 +83,12 @@ const photos = [
     source: "originals/pexels-snappr-27556971.jpg",
     crop: [0.12, 0, 0.76, 1],
     why: "fills the frame with the plate",
+  },
+  {
+    file: "gouter-alloco-table.jpg",
+    source: "originals/pexels-snappr-27556971.jpg",
+    crop: null,
+    why: "whole and wide, for a full screen: the plate with the dark table around it",
   },
   {
     file: "soir-poulet-braise.jpg",
