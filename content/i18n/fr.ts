@@ -47,6 +47,12 @@ export const fr = {
       newTab: "s’ouvre dans un nouvel onglet",
       sampleHours: "Horaires d’exemple.",
     },
+    events: {
+      titleStart: "Une équipe à nourrir\u00a0?",
+      titleEnd: "Une fête à préparer\u00a0?",
+      text: "Repas d’équipe au bureau ou traiteur pour vos fêtes et vos réunions : décrivez votre besoin, le restaurant vous répond sur WhatsApp.",
+      button: "Demander un devis",
+    },
     lastOrderTitle: "Votre dernière commande",
   },
   nav: {

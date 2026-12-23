@@ -25,5 +25,6 @@ export const home = {
     { moment: "soir", dish: "cocktail-ananas", photo: "scene.soir" },
   ] satisfies { moment: Moment; dish: string; photo: string }[],
 
-  events: { photo: "service.terrasse" },
+  /** Party food, with no other brand in sight */
+  events: { photo: "event.plateau" },
 };

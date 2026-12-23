@@ -49,6 +49,12 @@ export const en: Dictionary = {
       newTab: "opens in a new tab",
       sampleHours: "Sample hours.",
     },
+    events: {
+      titleStart: "A team to feed?",
+      titleEnd: "A party to plan?",
+      text: "Team lunches at the office, catering for your parties and meetings: tell us what you need and the restaurant replies on WhatsApp.",
+      button: "Ask for a quote",
+    },
     lastOrderTitle: "Your last order",
   },
   nav: {

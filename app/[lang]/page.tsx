@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DayAtLyte } from "@/components/home/day-at-lyte";
+import { EventsBand } from "@/components/home/events-band";
 import { Hero } from "@/components/home/hero";
 import { MenuOfMoment } from "@/components/home/menu-of-moment";
 import { OrderAgain } from "@/components/home/order-again";
@@ -69,6 +70,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         locale={lang}
         text={{ rows: t.home.restaurants, branch: t.branch, days: t.days }}
       />
+      <EventsBand locale={lang} text={t.home.events} />
     </main>
   );
 }
