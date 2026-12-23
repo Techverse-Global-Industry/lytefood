@@ -103,17 +103,20 @@
   [data-tone="nuit"] :focus-visible {
     outline-color: var(--color-ananas);
   }
+}
 
-  /* With reduced motion, every change happens at once */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    ::before,
-    ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+/*
+ * With reduced motion, every change happens at once. Left outside the layers on purpose:
+ * unlayered rules win over every layered utility, so no !important is needed.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }
 
