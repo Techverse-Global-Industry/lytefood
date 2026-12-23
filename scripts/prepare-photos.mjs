@@ -7,7 +7,9 @@
  *
  *   node scripts/prepare-photos.mjs
  *
- * It prints each file's final size, to copy into `content/media.ts`.
+ * It prints each file's final size, to copy into `content/media.ts`. When a new crop removes
+ * something that must not be seen, give the file a new name too: image caches keep the old
+ * picture under the old address.
  */
 import { existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -55,7 +57,7 @@ const photos = [
     why: "fills the frame with the plate",
   },
   {
-    file: "midi-poisson-frit.jpg",
+    file: "midi-poisson-planche.jpg",
     source: "originals/fish.jpg",
     crop: [0.1, 0.15, 0.7, 0.83],
     why: "removes the pen, the cups and the sauce bottle at the edges",
@@ -97,7 +99,7 @@ const photos = [
     why: "drops the bare wall above the grill",
   },
   {
-    file: "soir-plateau.jpg",
+    file: "soir-plateau-partage.jpg",
     source: "originals/food.jpg",
     crop: [0.08, 0.15, 0.84, 0.71],
     why: "removes the cups above and another restaurant's printed name below",
@@ -127,7 +129,7 @@ const photos = [
     why: "whole",
   },
   {
-    file: "service-cuisine.jpg",
+    file: "service-flamme.jpg",
     source: "originals/pexels-karl-rayson-10231869-14621560.jpg",
     crop: [0.5, 0.3, 0.5, 0.7],
     why: "keeps the flame and the pan, away from another organisation's logo on the chef's jacket",

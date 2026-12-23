@@ -157,7 +157,7 @@ export const media: MediaSlot[] = [
     key: "dish.plateau-a-partager",
     kind: "photo",
     source: "food.jpg",
-    file: published("photos", "soir-plateau.jpg"),
+    file: published("photos", "soir-plateau-partage.jpg"),
     description: {
       fr: "Grand plateau garni de riz, frites, plantain, brochettes, poivrons et sauce",
       en: "Large platter of rice, fries, plantain, skewers, peppers and sauce",
@@ -200,7 +200,7 @@ export const media: MediaSlot[] = [
     key: "scene.midi",
     kind: "photo",
     source: "fish.jpg",
-    file: published("photos", "midi-poisson-frit.jpg"),
+    file: published("photos", "midi-poisson-planche.jpg"),
     description: {
       fr: "Midi : poisson entier frit sur une planche, avec frites, citron vert et sauce pimentée",
       en: "Midday: whole fried fish on a board, with fries, lime and chilli sauce",
@@ -253,7 +253,7 @@ export const media: MediaSlot[] = [
     key: "service.cuisine",
     kind: "photo",
     source: "pexels-karl-rayson-10231869-14621560.jpg",
-    file: published("photos", "service-cuisine.jpg"),
+    file: published("photos", "service-flamme.jpg"),
     description: {
       fr: "Un chef fait flamber une poêle en cuisine",
       en: "A chef flambés a pan in the kitchen",
