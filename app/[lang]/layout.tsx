@@ -10,6 +10,7 @@ import { fontVariables } from "@/lib/fonts";
 import { openingScript } from "@/lib/hero-opening";
 import { heroPreloadScript, heroPreloads } from "@/lib/hero-preload";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { installScript } from "@/lib/install-prompt";
 import { momentScript } from "@/lib/moment";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -43,11 +44,16 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
     // The head script writes data-moment and data-opening on <html> before React starts
     <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Before the first paint: the moment in Cotonou for the hero photo, and the opening */}
+        {/* Before the first paint: the browser's install offer, kept for later; the moment in Cotonou
+        for the hero photo; and the opening */}
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from our own constants
           dangerouslySetInnerHTML={{
-            __html: momentScript() + openingScript() + heroPreloadScript(heroPreloads()),
+            __html:
+              installScript() +
+              momentScript() +
+              openingScript() +
+              heroPreloadScript(heroPreloads()),
           }}
         />
       </head>

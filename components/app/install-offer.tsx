@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/content/i18n/fr";
-
-type InstallPrompt = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
+import { INSTALL_READY, type InstallPrompt } from "@/lib/install-prompt";
 
 /** Set when the visitor says "Plus tard", so the offer does not come back. */
 const DISMISSED_KEY = "lyte:installation-plus-tard";
@@ -19,8 +15,9 @@ function installed(): boolean {
 }
 
 /**
- * Offers to install the app, shown only after a first order, never on arrival. Android gets the
- * browser's own prompt; iPhone gets the Share, then "Sur l’écran d’accueil" steps.
+ * Offers to install the app, shown only after a first order, never on arrival. Android and
+ * laptops get the browser's own prompt, kept by the page head script since the page loaded;
+ * iPhone gets the Share, then "Sur l’écran d’accueil" steps.
  */
 export function InstallOffer({ text }: { text: Dictionary["app"] }) {
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
@@ -31,12 +28,16 @@ export function InstallOffer({ text }: { text: Dictionary["app"] }) {
     if (installed() || localStorage.getItem(DISMISSED_KEY)) return;
     setHidden(false);
     setIphone(/iphone|ipad|ipod/i.test(navigator.userAgent));
-    const onPrompt = (event: Event) => {
-      event.preventDefault();
-      setPrompt(event as InstallPrompt);
+    // The browser offered installation once, as the page loaded, long before this appeared
+    const take = () => setPrompt(window.lyteInstallPrompt ?? null);
+    const done = () => setHidden(true);
+    take();
+    window.addEventListener(INSTALL_READY, take);
+    window.addEventListener("appinstalled", done);
+    return () => {
+      window.removeEventListener(INSTALL_READY, take);
+      window.removeEventListener("appinstalled", done);
     };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
 
   if (hidden || (!prompt && !iphone)) return null;
@@ -48,6 +49,8 @@ export function InstallOffer({ text }: { text: Dictionary["app"] }) {
 
   const install = async () => {
     if (!prompt) return;
+    // The browser's offer can be used once only
+    window.lyteInstallPrompt = null;
     await prompt.prompt();
     const choice = await prompt.userChoice;
     if (choice.outcome === "accepted") setHidden(true);
