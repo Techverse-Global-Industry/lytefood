@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
@@ -13,7 +12,7 @@ import type { Order } from "@/lib/types";
 
 type Props = {
   locale: Locale;
-  text: { title: string; orderAgain: string; seeOrders: string };
+  text: { title: string; orderAgain: string };
 };
 
 /**
@@ -62,7 +61,7 @@ export function OrderAgain({ locale, text }: Props) {
             </span>
           </span>
         </p>
-        <div className="flex flex-wrap gap-x-7">
+        <div>
           <button
             type="button"
             onClick={again}
@@ -70,12 +69,6 @@ export function OrderAgain({ locale, text }: Props) {
           >
             <span className="link-line">{text.orderAgain}</span>
           </button>
-          <Link
-            href={`/${locale}/mes-commandes/`}
-            className="inline-flex min-h-11 items-center font-medium"
-          >
-            <span className="link-line">{text.seeOrders}</span>
-          </Link>
         </div>
       </div>
     </section>

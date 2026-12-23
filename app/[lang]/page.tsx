@@ -42,7 +42,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         text={{
           title: t.home.lastOrderTitle,
           orderAgain: t.orders.orderAgain,
-          seeOrders: t.checkout.seeOrders,
         }}
       />
       <ThreePlates locale={lang} title={t.home.platesTitle} />
