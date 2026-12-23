@@ -4,7 +4,7 @@
  */
 export const BENIN_TIME_ZONE = "Africa/Porto-Novo";
 
-const OFFSET_MS = 60 * 60 * 1000;
+export const OFFSET_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type BeninClock = {
