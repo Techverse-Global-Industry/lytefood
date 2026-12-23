@@ -234,11 +234,11 @@
     --rest: 0%;
   }
 
+  [aria-current="page"] .link-line,
   .link-line:hover,
   .link-line:focus-visible,
   a:hover .link-line,
-  a:focus-visible .link-line,
-  [aria-current="page"] .link-line {
+  a:focus-visible .link-line {
     background-size:
       100% 1.5px,
       100% 1.5px;
