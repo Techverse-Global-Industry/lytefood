@@ -26,6 +26,22 @@ type Props = {
 
 type Change = { from: Moment; to: Moment; direction: 1 | -1 };
 
+/** Starts loading a hidden photo of the hero; hidden lazy photos never load on their own. */
+function warm(frame: HTMLElement | null | undefined): void {
+  const image = frame?.querySelector("img");
+  if (image && image.loading !== "eager") image.loading = "eager";
+}
+
+/** Fast enough to load the other moments' photos in the background, and not saving data */
+function roomToSpare(): boolean {
+  const connection = (
+    navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+  ).connection;
+  return (
+    !connection?.saveData && !["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "")
+  );
+}
+
 function loaded(frame: HTMLElement): Promise<void> {
   const image = frame.querySelector("img");
   if (!image || image.complete) return Promise.resolve();
@@ -55,6 +71,12 @@ export function HeroPhotos({ locale, photos, text }: Props) {
   useEffect(() => {
     const named = document.documentElement.dataset.moment as Moment | undefined;
     setShown(named && MOMENTS.includes(named) ? named : currentMoment(new Date()));
+    // Once the page has settled, the other moments load quietly, so a change of moment is instant
+    if (!roomToSpare()) return;
+    const timer = window.setTimeout(() => {
+      for (const frame of Object.values(frames.current)) warm(frame);
+    }, 3000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // A sideways swipe changes the photo, as the labels do; vertical moves still scroll the page
@@ -236,6 +258,9 @@ export function HeroPhotos({ locale, photos, text }: Props) {
                 type="button"
                 aria-pressed={moment === shown}
                 onClick={() => show(moment)}
+                // Pointing at a label already starts loading its photo
+                onPointerEnter={() => warm(frames.current[moment])}
+                onFocus={() => warm(frames.current[moment])}
                 className={`inline-flex min-h-11 items-center font-medium text-small transition-colors duration-150 ease-table ${
                   moment === shown ? "text-nappe" : "text-nappe/75 hover:text-nappe"
                 }`}
