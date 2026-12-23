@@ -20,6 +20,46 @@
 
   --font-sans: var(--font-hanken), system-ui, sans-serif;
   --font-display: var(--font-young-serif), Georgia, serif;
+
+  /* Type: each size grows smoothly from a 390 px phone to a 1,440 px laptop */
+  --text-hero: clamp(2.75rem, 1.7286rem + 4.1905vw, 5.5rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.015em;
+  --text-title: clamp(2rem, 1.5357rem + 1.9048vw, 3.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.01em;
+  --text-dish: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
+  --text-dish--line-height: 1.25;
+  --text-body: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: clamp(0.875rem, 0.8518rem + 0.0952vw, 0.9375rem);
+  --text-small--line-height: 1.5;
+
+  /* Space: 72 px between sections on phones, 144 px on laptops; side margins grow with them */
+  --spacing-section: clamp(4.5rem, 2.8286rem + 6.8571vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6667vw, 3rem);
+  --container-page: 80rem;
+
+  /* Shape: photos nearly square-cornered, controls softer, sheets softest */
+  --radius-photo: 4px;
+  --radius-control: 10px;
+  --radius-sheet: 20px;
+
+  /* Movement: smooth and slightly weighted, like setting down a plate */
+  --ease-table: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The page column: 1,280 px of content, centred, with side margins that grow with the screen */
+@utility page {
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Paragraphs stay under 65 characters a line */
+@utility measure {
+  max-width: 34em;
 }
 
 @layer base {
@@ -32,6 +72,8 @@
     background-color: var(--color-nappe);
     color: var(--color-bois);
     font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   /* Headings take the colour of their section: wood on light, white on night blue */
@@ -40,11 +82,38 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-ananas);
+    color: var(--color-bois);
   }
 
   :focus-visible {
     outline: 3px solid var(--color-bleu);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  /* On night blue, the focus ring turns pineapple so it stays visible */
+  [data-tone="nuit"] :focus-visible {
+    outline-color: var(--color-ananas);
+  }
+
+  /* With reduced motion, every change happens at once */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
