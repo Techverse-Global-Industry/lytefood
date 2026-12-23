@@ -17,12 +17,12 @@ export const home = {
   /** The three dishes with the strongest photos, the first shown large */
   plates: ["poisson-frit", "plateau-a-partager", "riz-au-gras-alloco"],
 
-  /** A day at LYTE: one full-screen photo and one dish for each moment */
+  /** A day at LYTE: one full-screen photo and one dish for each moment; wide photos only */
   day: [
     { moment: "matin", dish: "cappuccino", photo: "scene.matin" },
     { moment: "midi", dish: "poisson-frit", photo: "dish.poisson-frit" },
-    { moment: "gouter", dish: "alloco", photo: "dish.alloco" },
-    { moment: "soir", dish: "cocktail-ananas", photo: "service.groupe" },
+    { moment: "gouter", dish: "alloco", photo: "scene.gouter" },
+    { moment: "soir", dish: "cocktail-ananas", photo: "scene.soir" },
   ] satisfies { moment: Moment; dish: string; photo: string }[],
 
   events: { photo: "service.terrasse" },

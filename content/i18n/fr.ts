@@ -27,6 +27,15 @@ export const fr = {
       go: "Commander",
     },
     platesTitle: "À goûter en premier",
+    day: {
+      title: "Une journée chez LYTE",
+      lines: {
+        matin: "Le café est servi.",
+        midi: "Le poisson est prêt.",
+        gouter: "L’heure du goûter.",
+        soir: "Les lampes s’allument.",
+      },
+    },
     lastOrderTitle: "Votre dernière commande",
   },
   nav: {
@@ -66,6 +75,8 @@ export const fr = {
     noResults: "Aucun plat ne correspond. Essayez un autre mot ou un autre moment.",
     soldOut: "Épuisé",
     add: "Ajouter {dish} au panier",
+    addShort: "Ajouter",
+    addedShort: "Ajouté",
     choose: "Choisir",
   },
   dish: {

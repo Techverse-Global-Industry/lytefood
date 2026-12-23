@@ -29,6 +29,15 @@ export const en: Dictionary = {
       go: "Order",
     },
     platesTitle: "Taste these first",
+    day: {
+      title: "A day at LYTE",
+      lines: {
+        matin: "The coffee is served.",
+        midi: "The fish is ready.",
+        gouter: "Time for a snack.",
+        soir: "The lamps are coming on.",
+      },
+    },
     lastOrderTitle: "Your last order",
   },
   nav: {
@@ -68,6 +77,8 @@ export const en: Dictionary = {
     noResults: "No dish matches. Try another word or another time of day.",
     soldOut: "Sold out",
     add: "Add {dish} to the cart",
+    addShort: "Add",
+    addedShort: "Added",
     choose: "Choose",
   },
   dish: {

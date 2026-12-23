@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DayAtLyte } from "@/components/home/day-at-lyte";
 import { Hero } from "@/components/home/hero";
 import { OrderAgain } from "@/components/home/order-again";
 import { OrderBar } from "@/components/home/order-bar";
@@ -44,6 +45,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         }}
       />
       <ThreePlates locale={lang} title={t.home.platesTitle} />
+      <DayAtLyte
+        locale={lang}
+        text={{
+          day: t.home.day,
+          moments: t.moments,
+          add: { ...t.menu, added: t.dish.added, notServed: t.dish.notServed },
+        }}
+      />
 
       <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col gap-10 px-4 pb-10">
         <section className="flex flex-col gap-3">
