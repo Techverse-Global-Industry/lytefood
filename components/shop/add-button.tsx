@@ -40,7 +40,7 @@ export function AddButton({ dish, locale, text, look = "words", className = "" }
     return () => window.clearTimeout(timer);
   }, [added]);
 
-  if (!entry || !entry.available) {
+  if (!entry?.available) {
     const reason = entry
       ? text.soldOut
       : format(text.notServed, { branch: getBranch(branchSlug)?.name ?? "" });
