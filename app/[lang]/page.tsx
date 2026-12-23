@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/hero";
-import { OrderBar } from "@/components/home/order-bar";
 import { OrderAgain } from "@/components/home/order-again";
-import { DishCard } from "@/components/shop/dish-card";
+import { OrderBar } from "@/components/home/order-bar";
+import { ThreePlates } from "@/components/home/three-plates";
 import { OpenStatus } from "@/components/ui/open-status";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { featuredDish, listBranches } from "@/lib/menu";
-import { MOMENTS } from "@/lib/moment";
+import { listBranches } from "@/lib/menu";
 import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -36,30 +35,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         }}
       />
 
+      <OrderAgain
+        locale={lang}
+        text={{
+          title: t.home.lastOrderTitle,
+          orderAgain: t.orders.orderAgain,
+          seeOrders: t.checkout.seeOrders,
+        }}
+      />
+      <ThreePlates locale={lang} title={t.home.platesTitle} />
+
       <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col gap-10 px-4 pb-10">
-        <OrderAgain
-          locale={lang}
-          text={{
-            title: t.home.lastOrderTitle,
-            orderAgain: t.orders.orderAgain,
-            seeOrders: t.checkout.seeOrders,
-          }}
-        />
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-3xl">{t.home.featuredTitle}</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {MOMENTS.flatMap((moment) => {
-              const dish = featuredDish(moment);
-              return dish ? [dish] : [];
-            }).map((dish) => (
-              <li key={dish.slug} className="flex">
-                <DishCard dish={dish} locale={lang} text={t.menu} />
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section className="flex flex-col gap-3">
           <h2 className="text-3xl">{t.restaurants.title}</h2>
           <ul className="grid gap-3 sm:grid-cols-2">

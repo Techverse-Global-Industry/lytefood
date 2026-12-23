@@ -28,7 +28,7 @@ export const en: Dictionary = {
       mode: "Pickup or delivery",
       go: "Order",
     },
-    featuredTitle: "Worth a try",
+    platesTitle: "Taste these first",
     lastOrderTitle: "Your last order",
   },
   nav: {

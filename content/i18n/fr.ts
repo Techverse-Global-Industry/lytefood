@@ -26,7 +26,7 @@ export const fr = {
       mode: "Retrait ou livraison",
       go: "Commander",
     },
-    featuredTitle: "À découvrir",
+    platesTitle: "À goûter en premier",
     lastOrderTitle: "Votre dernière commande",
   },
   nav: {
