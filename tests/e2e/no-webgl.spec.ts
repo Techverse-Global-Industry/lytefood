@@ -17,7 +17,8 @@ for (const lang of langs) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.waitForTimeout(2500);
     await expect(page.locator("canvas")).toHaveCount(0);
-    await expect(page.locator("main img").first()).toBeVisible();
+    // The hero holds one photo per moment of the day and shows only the current one
+    await expect(page.locator("main img").filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: t.home.menuButton }).first()).toBeVisible();
 
     await fillCart(page, lang);
