@@ -13,7 +13,7 @@ type Props = { locale: Locale; text: Dictionary["nav"] };
 
 type Item = { href: string; label: string; icon: ReactNode; badge?: number };
 
-/** Accueil, Menu, Panier and Mes commandes, at the bottom of phone screens. */
+/** Accueil, Menu, Panier and Mes commandes, at the bottom of phone screens; the page you are on in blue. */
 export function BottomNav({ locale, text }: Props) {
   const pathname = usePathname();
   const count = itemCount(useCart((state) => state.lines));
@@ -34,7 +34,7 @@ export function BottomNav({ locale, text }: Props) {
       aria-label={text.label}
       // Measured by pages that scroll content into the space above this bar
       data-bottom-bar=""
-      className="fixed inset-x-0 bottom-0 z-30 border-bois/10 border-t bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-ligne border-t bg-nappe pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid grid-cols-4">
         {items.map((item) => {
@@ -44,23 +44,17 @@ export function BottomNav({ locale, text }: Props) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 font-semibold text-xs ${
-                  active ? "text-bleu" : "text-bois"
+                className={`relative flex min-h-16 flex-col items-center justify-center gap-1 text-xs transition-colors duration-150 ease-table ${
+                  active ? "font-semibold text-bleu" : "font-medium text-bois-doux"
                 }`}
               >
                 {item.icon}
                 {item.label}
                 {item.badge ? (
-                  <span className="absolute top-1.5 left-1/2 ml-2 min-w-5 rounded-full bg-braise px-1 text-center text-white text-xs leading-5">
+                  <span className="absolute top-1.5 left-1/2 ml-2 min-w-5 rounded-full bg-ananas px-1 text-center font-semibold text-bois text-xs tabular-nums leading-5">
                     {item.badge}
                   </span>
                 ) : null}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 h-1 w-8 rounded-full bg-orange-logo"
-                  />
-                )}
               </Link>
             </li>
           );
