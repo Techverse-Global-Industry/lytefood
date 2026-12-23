@@ -320,6 +320,32 @@ export const media: MediaSlot[] = [
     credit: null,
   },
   {
+    key: "event.grill",
+    kind: "photo",
+    source: "11801343-hd_1920_1080_25fps.mp4",
+    file: published("photos", "evenement-grill.jpg"),
+    description: {
+      fr: "Des poissons embrochés grillent au-dessus des braises",
+      en: "Skewered fish grilling over glowing charcoal",
+    },
+    width: 1280,
+    height: 720,
+    credit: null,
+  },
+  {
+    key: "video.grill",
+    kind: "video",
+    source: "11801343-hd_1920_1080_25fps.mp4",
+    file: published("videos", "evenement-grill.mp4"),
+    description: {
+      fr: "Des poissons embrochés grillent au-dessus des braises",
+      en: "Skewered fish grilling over glowing charcoal",
+    },
+    width: 1280,
+    height: 720,
+    credit: null,
+  },
+  {
     key: "livraison.sac",
     kind: "photo",
     source: "pexels-mart-production-7706373.jpg",

@@ -121,6 +121,12 @@ const photos = [
     why: "keeps the sharing board, not the flowers and lamp behind it",
   },
   {
+    file: "evenement-grill.jpg",
+    source: "frames/evenement-grill.png",
+    crop: null,
+    why: "the first frame of the grill video, shown before it plays (from prepare-video.mjs)",
+  },
+  {
     file: "service-terrasse.jpg",
     source: "originals/pexels-criticalimagery-31412508.jpg",
     crop: null,

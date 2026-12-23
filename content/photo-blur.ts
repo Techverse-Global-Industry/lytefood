@@ -30,6 +30,8 @@ export const photoBlur: Record<string, string> = {
     "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQAgCdASoQAAsAA4BaJZACdAYs3zF8UJhix5NGaAD2vmH5NJlF0+PzTF5yAQ8pJD9u4hcfNfe28/nD861qeY5D4oZbaOv5YwjXZh/kyguJHiVml8JznhExaLp0mokHdMHum8LlHOiineRqH19B6bLoRpjXYAAA",
   "/assets/photos/evenement-plateau.jpg":
     "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoQAA8AA4BaJbACdAYu5sRrkY+70fEAAP7ameKFGIVILO3kYx08D83rsLQzlteF8W5QjpnoQkDqjgE/FupMryG2jD6C9q//rbUyuqnF8nhMK1gA6iVVOzenbWFzH6hJp7UGqss5L4NB9AHRfvA4oWPa+Pg7wXAA",
+  "/assets/photos/evenement-grill.jpg":
+    "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkAA4BaJQBOgB7HE9duf/8gAP7pXwgUEzMGU2BIPVJObkPfZB0NXH4ludYZX6jcFk47WNrM693MkjDlNEb2+x85DGcZCakIQiQhAAA=",
   "/assets/photos/service-terrasse.jpg":
     "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgCdMoAlrRJ5edXEkH+WkcFWwsAA/tAbY28mOVYerzXkcBAoWrcEQ/ExeeD9iqum7QnWZcW7qMeVmvEfvmo0zCH/fcykntKaq28ntwuNYVv5vLQKjNvtNJSqGNEYluzDK5DacdUS2fzHCE/8QTP6ftRg4tO+j8c/I+yIXwgrbfVvbHwCygygITB/gB22AAA=",
   "/assets/photos/service-comptoir.jpg":
