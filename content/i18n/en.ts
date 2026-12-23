@@ -42,6 +42,13 @@ export const en: Dictionary = {
       title: "On the menu right now",
       all: "See the full menu",
     },
+    restaurants: {
+      title: "Four addresses, one table",
+      order: "Order",
+      directions: "Directions",
+      newTab: "opens in a new tab",
+      sampleHours: "Sample hours.",
+    },
     lastOrderTitle: "Your last order",
   },
   nav: {

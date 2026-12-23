@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DayAtLyte } from "@/components/home/day-at-lyte";
 import { Hero } from "@/components/home/hero";
 import { MenuOfMoment } from "@/components/home/menu-of-moment";
 import { OrderAgain } from "@/components/home/order-again";
 import { OrderBar } from "@/components/home/order-bar";
+import { RestaurantRows } from "@/components/home/restaurant-rows";
 import { ThreePlates } from "@/components/home/three-plates";
-import { OpenStatus } from "@/components/ui/open-status";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches, listDishes } from "@/lib/menu";
 import { alternates } from "@/lib/seo";
@@ -65,28 +64,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         }}
       />
 
-      <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col gap-10 px-4 pb-10">
-        <section className="flex flex-col gap-3">
-          <h2 className="text-3xl">{t.restaurants.title}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {listBranches().map((branch) => (
-              <li key={branch.slug}>
-                <Link
-                  href={`/${lang}/restaurants/${branch.slug}/`}
-                  className="flex min-h-16 flex-col justify-center rounded-2xl bg-white px-4 py-3"
-                >
-                  <span className="font-semibold text-bleu text-lg">
-                    {branch.name} · {branch.city}
-                  </span>
-                  <span className="text-sm">
-                    <OpenStatus branch={branch} locale={lang} text={t.branch} days={t.days} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <RestaurantRows
+        branches={listBranches()}
+        locale={lang}
+        text={{ rows: t.home.restaurants, branch: t.branch, days: t.days }}
+      />
     </main>
   );
 }

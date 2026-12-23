@@ -40,6 +40,13 @@ export const fr = {
       title: "La carte du moment",
       all: "Voir toute la carte",
     },
+    restaurants: {
+      title: "Quatre adresses, une même table",
+      order: "Commander",
+      directions: "Itinéraire",
+      newTab: "s’ouvre dans un nouvel onglet",
+      sampleHours: "Horaires d’exemple.",
+    },
     lastOrderTitle: "Votre dernière commande",
   },
   nav: {
