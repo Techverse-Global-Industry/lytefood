@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Photo } from "@/components/ui/photo";
 import { home } from "@/content/home";
 import type { Dictionary } from "@/content/i18n/fr";
 import { openingScript } from "@/lib/hero-opening";
 import type { Locale } from "@/lib/i18n";
-import { MOMENTS, momentScript } from "@/lib/moment";
+import { momentScript } from "@/lib/moment";
+import { HeroPhotos } from "./hero-photos";
 import { MomentMark } from "./moment-mark";
 
 type Props = {
@@ -26,20 +26,8 @@ export function Hero({ locale, text }: Props) {
       <MomentMark />
 
       <div className="bleed-grid lg:min-h-[clamp(36rem,calc(100svh-6.5rem),60rem)]">
-        <div className="opening-photo relative col-[full] h-[48svh] min-h-64 lg:col-[7/full-end] lg:row-start-1 lg:h-auto">
-          {MOMENTS.map((moment) => (
-            <div key={moment} data-moment={moment} className="hero-photo absolute inset-0">
-              <Photo
-                mediaKey={home.heroPhotos[moment]}
-                locale={locale}
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                aspect="fill"
-                backdrop="nuit"
-                priority
-                className="absolute inset-0"
-              />
-            </div>
-          ))}
+        <div className="opening-photo relative col-[full] overflow-hidden h-[48svh] min-h-64 lg:col-[7/full-end] lg:row-start-1 lg:h-auto">
+          <HeroPhotos locale={locale} photos={home.heroPhotos} />
           {/* Keeps the header readable where it lies over the photo */}
           <div
             aria-hidden="true"
