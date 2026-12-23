@@ -67,6 +67,17 @@ const mediaBase = {
     .string()
     .regex(/^\d{1,3}% \d{1,3}%$/, "object-position such as 50% 40%")
     .optional(),
+  points: z
+    .array(
+      z.object({
+        x: z.number().min(0).max(1),
+        y: z.number().min(0).max(1),
+        label: text,
+      }),
+    )
+    .min(2)
+    .max(4)
+    .optional(),
   credit: z.string().min(1).nullable(),
 };
 

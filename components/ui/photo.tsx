@@ -23,6 +23,8 @@ type Props = {
   /** Shown while the photo loads: linen on light sections, night blue on dark ones */
   backdrop?: "lin" | "nuit";
   className?: string;
+  /** Classes for the image itself, such as a zoom on hover */
+  imageClassName?: string;
 };
 
 /**
@@ -39,6 +41,7 @@ export function Photo({
   priority = false,
   backdrop = "lin",
   className = "",
+  imageClassName = "",
 }: Props) {
   const slot = getMedia(mediaKey);
   const [failed, setFailed] = useState(false);
@@ -65,7 +68,7 @@ export function Photo({
           fetchPriority={priority ? "high" : undefined}
           placeholder={blur ? "blur" : "empty"}
           blurDataURL={blur}
-          className="object-cover"
+          className={`object-cover ${imageClassName}`}
           style={slot.focus ? { objectPosition: slot.focus } : undefined}
           onError={() => setFailed(true)}
         />

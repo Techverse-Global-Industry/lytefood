@@ -72,6 +72,12 @@ export const media: MediaSlot[] = [
     width: 2000,
     height: 2622,
     focus: "50% 45%",
+    points: [
+      { x: 0.78, y: 0.4, label: { fr: "Poisson frit", en: "Fried fish" } },
+      { x: 0.35, y: 0.25, label: { fr: "Frites", en: "Fries" } },
+      { x: 0.48, y: 0.43, label: { fr: "Citron vert", en: "Lime" } },
+      { x: 0.3, y: 0.65, label: { fr: "Sauce pimentée", en: "Chilli sauce" } },
+    ],
     credit: null,
   },
   {
@@ -86,6 +92,10 @@ export const media: MediaSlot[] = [
     width: 2000,
     height: 1947,
     focus: "45% 55%",
+    points: [
+      { x: 0.6, y: 0.45, label: { fr: "Riz au gras", en: "Riz au gras" } },
+      { x: 0.2, y: 0.55, label: { fr: "Alloco", en: "Alloco" } },
+    ],
     credit: null,
   },
   {
@@ -165,6 +175,12 @@ export const media: MediaSlot[] = [
     width: 2000,
     height: 2246,
     focus: "50% 45%",
+    points: [
+      { x: 0.5, y: 0.52, label: { fr: "Riz", en: "Rice" } },
+      { x: 0.78, y: 0.64, label: { fr: "Alloco", en: "Alloco" } },
+      { x: 0.6, y: 0.16, label: { fr: "Brochettes", en: "Skewers" } },
+      { x: 0.82, y: 0.42, label: { fr: "Sauce", en: "Sauce" } },
+    ],
     credit: null,
   },
   {
