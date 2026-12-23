@@ -294,6 +294,52 @@
 }
 
 /*
+ * A day at LYTE as one pinned scene: the moments lie on top of each other and open in turn.
+ * The scene is as tall as the screen with the phone's address bar hidden, and its words sit
+ * above the bar when it shows, so nothing jumps as the bar comes and goes. Outside the layers on
+ * purpose, so these rules win over the utility classes of the sections they rearrange.
+ */
+.day-nav {
+  display: none;
+}
+
+.day-stage[data-pinned] {
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.day-stage[data-pinned] .day-moment {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+/* On phones the words also stay clear of the tab bar at the bottom of the screen */
+.day-stage[data-pinned] .day-text {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom) + 100lvh - 100svh);
+}
+
+@media (min-width: 48rem) {
+  .day-stage[data-pinned] .day-text {
+    padding-bottom: calc(3.5rem + 100lvh - 100svh);
+  }
+}
+
+.day-stage[data-pinned] .day-labels {
+  display: none;
+}
+
+.day-stage[data-pinned] .day-nav {
+  display: block;
+}
+
+@media (min-width: 64rem) {
+  .day-stage[data-pinned] .day-text {
+    padding-bottom: calc(5rem + 100lvh - 100svh);
+  }
+}
+
+/*
  * The opening of the home page, once per visit: the table line draws across, the photo opens
  * upward from it, then the headline rises line by line; 1.2 s in all. An inline script marks
  * <html data-opening> before the first paint, so it starts without waiting for any script and

@@ -5,6 +5,7 @@ import type { Dictionary } from "@/content/i18n/fr";
 import type { Locale } from "@/lib/i18n";
 import { getDish, lowestPrice } from "@/lib/menu";
 import { formatPrice } from "@/lib/money";
+import { DayStage } from "./day-stage";
 
 type Props = {
   locale: Locale;
@@ -31,65 +32,71 @@ export function DayAtLyte({ locale, text }: Props) {
       <h2 id="day-title" className="sr-only">
         {text.day.title}
       </h2>
-      {steps.map((step) => (
-        <article
-          key={step.moment}
-          id={`jour-${step.moment}`}
-          aria-labelledby={`jour-${step.moment}-line`}
-          className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden lg:min-h-svh"
-        >
-          <Photo
-            mediaKey={step.photo}
-            locale={locale}
-            sizes="100vw"
-            aspect="fill"
-            backdrop="nuit"
-            className="absolute inset-0 -z-10"
-          />
-          {/* Darkens the bottom of the photo, where the words sit, to keep them readable */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-t from-bois/90 via-bois/60 via-55% to-transparent"
-          />
+      <DayStage
+        moments={steps.map((step) => step.moment)}
+        names={text.moments}
+        label={text.day.title}
+      >
+        {steps.map((step) => (
+          <article
+            key={step.moment}
+            id={`jour-${step.moment}`}
+            aria-labelledby={`jour-${step.moment}-line`}
+            className="day-moment relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden lg:min-h-svh"
+          >
+            <Photo
+              mediaKey={step.photo}
+              locale={locale}
+              sizes="100vw"
+              aspect="fill"
+              backdrop="nuit"
+              className="day-photo absolute inset-0 -z-10"
+            />
+            {/* Darkens the bottom of the photo, where the words sit, to keep them readable */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-linear-to-t from-bois/90 via-bois/60 via-55% to-transparent"
+            />
 
-          <div className="page flex flex-col gap-5 pb-14 lg:gap-7 lg:pb-20">
-            {/* Mouse and touch can jump between moments; the page reads in order without them */}
-            <p aria-hidden="true" className="flex gap-6 font-medium text-small">
-              {steps.map((each) => (
-                <a
-                  key={each.moment}
-                  href={`#jour-${each.moment}`}
-                  tabIndex={-1}
-                  className={`inline-flex min-h-11 items-center ${
-                    each.moment === step.moment ? "text-nappe" : "text-nappe/75 hover:text-nappe"
-                  }`}
-                >
-                  <span className={each.moment === step.moment ? "link-line [--rest:100%]" : ""}>
-                    {text.moments[each.moment]}
-                  </span>
-                </a>
-              ))}
-            </p>
-            <h3 id={`jour-${step.moment}-line`} className="max-w-[13ch] text-hero">
-              {text.day.lines[step.moment]}
-            </h3>
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-              <p className="flex items-baseline gap-3">
-                <span className="font-display text-dish">{step.dish.name[locale]}</span>
-                <span className="text-nappe/80 tabular-nums">
-                  {formatPrice(lowestPrice(step.dish), locale)}
-                </span>
+            <div className="day-text page flex flex-col gap-5 pb-14 lg:gap-7 lg:pb-20">
+              {/* Mouse and touch can jump between moments; the page reads in order without them */}
+              <p aria-hidden="true" className="day-labels flex gap-6 font-medium text-small">
+                {steps.map((each) => (
+                  <a
+                    key={each.moment}
+                    href={`#jour-${each.moment}`}
+                    tabIndex={-1}
+                    className={`inline-flex min-h-11 items-center ${
+                      each.moment === step.moment ? "text-nappe" : "text-nappe/75 hover:text-nappe"
+                    }`}
+                  >
+                    <span className={each.moment === step.moment ? "link-line [--rest:100%]" : ""}>
+                      {text.moments[each.moment]}
+                    </span>
+                  </a>
+                ))}
               </p>
-              <AddButton
-                dish={step.dish}
-                locale={locale}
-                text={text.add}
-                className="button button-ananas min-w-32"
-              />
+              <h3 id={`jour-${step.moment}-line`} className="max-w-[13ch] text-hero">
+                {text.day.lines[step.moment]}
+              </h3>
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+                <p className="flex items-baseline gap-3">
+                  <span className="font-display text-dish">{step.dish.name[locale]}</span>
+                  <span className="text-nappe/80 tabular-nums">
+                    {formatPrice(lowestPrice(step.dish), locale)}
+                  </span>
+                </p>
+                <AddButton
+                  dish={step.dish}
+                  locale={locale}
+                  text={text.add}
+                  className="button button-ananas min-w-32"
+                />
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </DayStage>
     </section>
   );
 }
