@@ -48,11 +48,45 @@ export function HeroPhotos({ locale, photos, text }: Props) {
   const frames = useRef<Partial<Record<Moment, HTMLDivElement | null>>>({});
   const [shown, setShown] = useState<Moment | null>(null);
   const [change, setChange] = useState<Change | null>(null);
-  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const stepRef = useRef<(by: 1 | -1) => void>(() => {});
 
   useEffect(() => {
     const named = document.documentElement.dataset.moment as Moment | undefined;
     setShown(named && MOMENTS.includes(named) ? named : currentMoment(new Date()));
+  }, []);
+
+  // A sideways swipe changes the photo, as the labels do; vertical moves still scroll the page
+  useEffect(() => {
+    const area = stage.current;
+    if (!area) return;
+    let start: { x: number; y: number } | null = null;
+    const down = (event: PointerEvent) => {
+      start = { x: event.clientX, y: event.clientY };
+    };
+    const up = (event: PointerEvent) => {
+      if (!start) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5)
+        stepRef.current(dx < 0 ? 1 : -1);
+    };
+    const cancel = () => {
+      start = null;
+    };
+    // A mouse dragging the photo would otherwise pick up the image itself
+    const noDrag = (event: DragEvent) => event.preventDefault();
+    area.addEventListener("pointerdown", down);
+    area.addEventListener("pointerup", up);
+    area.addEventListener("pointercancel", cancel);
+    area.addEventListener("dragstart", noDrag);
+    return () => {
+      area.removeEventListener("pointerdown", down);
+      area.removeEventListener("pointerup", up);
+      area.removeEventListener("pointercancel", cancel);
+      area.removeEventListener("dragstart", noDrag);
+    };
   }, []);
 
   useEffect(() => {
@@ -155,28 +189,15 @@ export function HeroPhotos({ locale, photos, text }: Props) {
     if (next) show(next);
   };
 
+  stepRef.current = step;
+
   const visible = (moment: Moment) => moment === shown || moment === change?.from;
 
   return (
     <div
+      ref={stage}
       data-live={shown ? "" : undefined}
       className="hero-photos absolute inset-0 touch-pan-y"
-      onPointerDown={(event) => {
-        swipe.current = { x: event.clientX, y: event.clientY };
-      }}
-      onPointerUp={(event) => {
-        const start = swipe.current;
-        swipe.current = null;
-        if (!start) return;
-        const dx = event.clientX - start.x;
-        const dy = event.clientY - start.y;
-        if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
-      }}
-      onPointerCancel={() => {
-        swipe.current = null;
-      }}
-      // A mouse dragging the photo would otherwise pick up the image itself
-      onDragStart={(event) => event.preventDefault()}
     >
       <div ref={zoom} className="absolute inset-0">
         <div ref={drift} className="absolute inset-0">
