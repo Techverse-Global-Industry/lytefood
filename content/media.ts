@@ -63,15 +63,15 @@ export const media: MediaSlot[] = [
   {
     key: "dish.poisson-frit",
     kind: "photo",
-    source: "pexels-criss-33649028.jpg",
-    file: published("photos", "midi-poissons-panier.jpg"),
+    source: "fish.jpg",
+    file: published("photos", "midi-poisson-planche.jpg"),
     description: {
-      fr: "Poissons frits servis en paniers, avec frites, citron vert, salade et sauce tomate",
-      en: "Fried fish served in baskets, with fries, lime, salad and tomato salsa",
+      fr: "Poisson entier frit sur une planche en bois, avec des frites, du citron vert et une sauce pimentée",
+      en: "Whole fried fish on a wooden board, with fries, lime and chilli sauce",
     },
     width: 2000,
-    height: 1203,
-    focus: "28% 55%",
+    height: 2622,
+    focus: "50% 45%",
     credit: null,
   },
   {
@@ -199,15 +199,15 @@ export const media: MediaSlot[] = [
   {
     key: "scene.midi",
     kind: "photo",
-    source: "fish.jpg",
-    file: published("photos", "midi-poisson-planche.jpg"),
+    source: "pexels-criss-33649028.jpg",
+    file: published("photos", "midi-poissons-panier.jpg"),
     description: {
-      fr: "Midi : poisson entier frit sur une planche, avec frites, citron vert et sauce pimentée",
-      en: "Midday: whole fried fish on a board, with fries, lime and chilli sauce",
+      fr: "Midi : deux poissons frits servis en paniers, avec frites, citron vert et salade",
+      en: "Midday: two fried fish served in baskets, with fries, lime and salad",
     },
     width: 2000,
-    height: 2622,
-    focus: "50% 45%",
+    height: 1203,
+    focus: "28% 55%",
     credit: null,
   },
   {

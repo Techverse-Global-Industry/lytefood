@@ -20,7 +20,7 @@ export const home = {
   /** A day at LYTE: one full-screen photo and one dish for each moment; wide photos only */
   day: [
     { moment: "matin", dish: "cappuccino", photo: "scene.matin" },
-    { moment: "midi", dish: "poisson-frit", photo: "dish.poisson-frit" },
+    { moment: "midi", dish: "poisson-frit", photo: "scene.midi" },
     { moment: "gouter", dish: "alloco", photo: "scene.gouter" },
     { moment: "soir", dish: "cocktail-ananas", photo: "scene.soir" },
   ] satisfies { moment: Moment; dish: string; photo: string }[],
