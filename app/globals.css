@@ -69,6 +69,11 @@
     [content-end] minmax(var(--spacing-gutter), 1fr) [full-end];
 }
 
+/* A photo that opens upward, as from the table line: the gesture the whole site repeats */
+@utility photo-opens {
+  animation: photo-open 700ms var(--ease-table) both;
+}
+
 /* Paragraphs stay under 65 characters a line */
 @utility measure {
   max-width: 34em;
@@ -387,13 +392,12 @@
   animation-delay: 600ms;
 }
 
-/* A photo that opens upward, as from the table line: the gesture the whole site repeats */
-.photo-opens {
-  animation: photo-open 700ms var(--ease-table) both;
-}
-
-/* In the menu of the moment, the dish under the pointer or the focus leads; the others step back */
-.menu-rows > li {
+/*
+ * In the menu of the moment, the dish under the pointer or the focus leads; the others step back.
+ * On laptops, while the restaurants are pointed at or reached by keyboard, the open one leads.
+ */
+.menu-rows > li,
+.restaurant-rows > li {
   transition: opacity 300ms var(--ease-table);
 }
 
@@ -405,6 +409,18 @@
 
 .menu-rows:has(> li:focus-visible, > li :focus-visible) > li:not(:focus-within) {
   opacity: 0.45;
+}
+
+@media (min-width: 64rem) and (hover: hover) {
+  .restaurant-rows:hover > li:not([data-open]) {
+    opacity: 0.45;
+  }
+}
+
+@media (min-width: 64rem) {
+  .restaurant-rows:has(:focus-visible) > li:not([data-open]) {
+    opacity: 0.45;
+  }
 }
 
 /*

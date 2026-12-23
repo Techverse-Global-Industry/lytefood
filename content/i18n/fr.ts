@@ -52,6 +52,15 @@ export const fr = {
       directions: "Itinéraire",
       newTab: "s’ouvre dans un nouvel onglet",
       sampleHours: "Horaires d’exemple.",
+      illustration: "Photo d’illustration",
+      week: {
+        everyDay: "tous les jours",
+        and: "et",
+        through: "à",
+        closed: "fermé",
+        range: "{from} à {to}",
+        days: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+      },
     },
     events: {
       titleStart: "Une équipe à nourrir\u00a0?",

@@ -54,6 +54,15 @@ export const en: Dictionary = {
       directions: "Directions",
       newTab: "opens in a new tab",
       sampleHours: "Sample hours.",
+      illustration: "Illustrative photo",
+      week: {
+        everyDay: "every day",
+        and: "and",
+        through: "to",
+        closed: "closed",
+        range: "{from} to {to}",
+        days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      },
     },
     events: {
       titleStart: "A team to feed?",

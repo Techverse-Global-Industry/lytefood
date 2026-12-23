@@ -9,6 +9,7 @@ import { OrderBar } from "@/components/home/order-bar";
 import { PhotoStrip } from "@/components/home/photo-strip";
 import { RestaurantRows } from "@/components/home/restaurant-rows";
 import { ThreePlates } from "@/components/home/three-plates";
+import { home } from "@/content/home";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { listBranches, listDishes } from "@/lib/menu";
 import { alternates } from "@/lib/seo";
@@ -69,7 +70,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <RestaurantRows
         branches={listBranches()}
         locale={lang}
-        text={{ rows: t.home.restaurants, branch: t.branch, days: t.days }}
+        photos={home.restaurants}
+        text={{
+          rows: t.home.restaurants,
+          branch: t.branch,
+          days: t.days,
+          details: t.restaurants.details,
+        }}
       />
       <EventsBand locale={lang} text={t.home.events} />
     </main>

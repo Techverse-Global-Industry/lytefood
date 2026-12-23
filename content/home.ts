@@ -39,6 +39,14 @@ export const home = {
     { key: "livraison.boite", shape: "4 / 5" },
   ],
 
+  /** A food photo for each restaurant, shown when its row opens: never presented as the place */
+  restaurants: {
+    avotrou: "dish.poulet-braise",
+    jericho: "dish.jus-ananas",
+    "sainte-rita": "dish.plateau-a-partager",
+    calavi: "dish.poisson-frit",
+  } as Record<string, string>,
+
   /** Party food, with no other brand in sight */
   events: { photo: "event.plateau" },
 };
