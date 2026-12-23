@@ -78,7 +78,11 @@ export function MenuOfMoment({ dishes, locale, text }: Props) {
         <h2 id={`${id}-title`} className="text-title">
           {text.carte.title}
         </h2>
-        <div role="tablist" aria-label={text.tabs} className="-mx-1 flex gap-6 lg:gap-8">
+        <div
+          role="tablist"
+          aria-label={text.tabs}
+          className="-mx-1 flex flex-wrap gap-x-5 min-[380px]:gap-x-6 lg:gap-x-8"
+        >
           {MOMENTS.map((each, index) => {
             const selected = each === moment;
             return (
