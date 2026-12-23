@@ -7,16 +7,20 @@
  *
  *   node scripts/prepare-photos.mjs
  *
- * It prints each file's final size, to copy into `content/media.ts`. When a new crop removes
+ * It prints each file's final size, to copy into `content/media.ts`, and writes a tiny blurred
+ * copy of each photo to `content/photo-blur.ts`, shown while the real one loads. When a new crop removes
  * something that must not be seen, give the file a new name too: image caches keep the old
  * picture under the old address.
  */
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
 const ORIGINALS = "assets";
 const OUTPUT = "public/assets/photos";
+const BLUR_FILE = "content/photo-blur.ts";
+/** Wide enough to keep the colours, small enough to cost a few hundred bytes */
+const BLUR_WIDTH = 16;
 const MAX_WIDTH = 2000;
 
 /** Red up a touch, blue down a touch: warm light, the same on every photo. */
@@ -173,7 +177,26 @@ async function prepare(photo) {
     .jpeg({ quality: 80, mozjpeg: true })
     .toFile(path.join(OUTPUT, photo.file));
   console.log(`${photo.file}\t${info.width} x ${info.height}\t${photo.why}`);
+  const tiny = await sharp(path.join(OUTPUT, photo.file))
+    .resize({ width: BLUR_WIDTH })
+    .webp({ quality: 40 })
+    .toBuffer();
+  blurs.push([`/assets/photos/${photo.file}`, `data:image/webp;base64,${tiny.toString("base64")}`]);
 }
+
+const blurs = [];
 
 mkdirSync(OUTPUT, { recursive: true });
 for (const photo of photos) await prepare(photo);
+writeFileSync(
+  BLUR_FILE,
+  [
+    "// Written by scripts/prepare-photos.mjs: run it again rather than editing this file.",
+    "",
+    "/** A tiny blurred copy of each photo, keyed by its address, shown while the photo loads. */",
+    "export const photoBlur: Record<string, string> = {",
+    ...blurs.map(([file, data]) => `  "${file}":\n    "${data}",`),
+    "};",
+    "",
+  ].join("\n"),
+);

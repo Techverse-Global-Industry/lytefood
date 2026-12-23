@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { photoBlur } from "@/content/photo-blur";
 import type { Locale } from "@/lib/i18n";
 import { getMedia } from "@/lib/media";
 import { CutleryIcon } from "./nav-icons";
@@ -25,7 +26,8 @@ type Props = {
 };
 
 /**
- * A photo from the media list, cropped around its focus point. When a slot has no photo yet, a
+ * A photo from the media list, cropped around its focus point. While it loads, a tiny blurred
+ * copy of it fills the frame, then the sharp photo replaces it. When a slot has no photo yet, a
  * quiet brand mark of the same size stands in, so the page never shows a broken image.
  */
 export function Photo({
@@ -43,6 +45,7 @@ export function Photo({
   if (slot.kind !== "photo") throw new Error(`Not a photo: ${mediaKey}`);
 
   const alt = slot.description[locale];
+  const blur = slot.file ? photoBlur[slot.file] : undefined;
   const fill = aspect === "fill";
   const ratio = aspect ?? `${slot.width} / ${slot.height}`;
 
@@ -60,6 +63,8 @@ export function Photo({
           quality={70}
           preload={preload}
           fetchPriority={priority ? "high" : undefined}
+          placeholder={blur ? "blur" : "empty"}
+          blurDataURL={blur}
           className="object-cover"
           style={slot.focus ? { objectPosition: slot.focus } : undefined}
           onError={() => setFailed(true)}
