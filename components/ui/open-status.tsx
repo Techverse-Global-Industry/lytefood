@@ -12,10 +12,12 @@ type Props = {
   locale: Locale;
   text: Dictionary["branch"];
   days: Dictionary["days"];
+  /** Add "horaires à confirmer" here; off where the page says it once for every branch */
+  note?: boolean;
 };
 
 /** "Ouvert jusqu’à 23h00", or when it opens next, worked out in the browser at the real time. */
-export function OpenStatus({ branch, locale, text, days }: Props) {
+export function OpenStatus({ branch, locale, text, days, note = true }: Props) {
   const now = useNow();
   if (!now) return <span aria-hidden="true">&nbsp;</span>;
 
@@ -36,7 +38,7 @@ export function OpenStatus({ branch, locale, text, days }: Props) {
         className={`mr-1.5 inline-block size-2 rounded-full ${status.open ? "bg-bleu" : "bg-braise"}`}
       />
       {label}
-      {!branch.hoursConfirmed && ` · ${text.toConfirm}`}
+      {note && !branch.hoursConfirmed && ` · ${text.toConfirm}`}
     </span>
   );
 }

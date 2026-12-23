@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/hero";
+import { OrderBar } from "@/components/home/order-bar";
 import { OrderAgain } from "@/components/home/order-again";
 import { DishCard } from "@/components/shop/dish-card";
 import { OpenStatus } from "@/components/ui/open-status";
@@ -23,6 +24,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <main>
       <Hero locale={lang} text={t.home} />
+      <OrderBar
+        branches={listBranches()}
+        locale={lang}
+        text={{
+          bar: t.home.orderBar,
+          pickup: t.checkout.pickup,
+          delivery: t.checkout.delivery,
+          branch: t.branch,
+          days: t.days,
+        }}
+      />
 
       <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col gap-10 px-4 pb-10">
         <OrderAgain

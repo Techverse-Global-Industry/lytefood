@@ -20,6 +20,12 @@ export const fr = {
     },
     menuButton: "Voir le menu",
     book: "Réserver une table",
+    orderBar: {
+      title: "Commander en ligne",
+      branch: "Restaurant",
+      mode: "Retrait ou livraison",
+      go: "Commander",
+    },
     featuredTitle: "À découvrir",
     lastOrderTitle: "Votre dernière commande",
   },

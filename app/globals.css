@@ -180,6 +180,21 @@
     transform: none;
   }
 
+  /* A second action beside a main one: the same shape, drawn as a line */
+  .button-line {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px currentColor;
+    color: inherit;
+  }
+
+  .button-line:hover {
+    background-color: var(--color-lin);
+  }
+
+  [data-tone="nuit"] .button-line:hover {
+    background-color: rgb(255 255 255 / 0.1);
+  }
+
   /* The one main button on night blue: pineapple with wood text */
   .button-ananas {
     background-color: var(--color-ananas);

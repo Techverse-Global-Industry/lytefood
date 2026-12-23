@@ -22,6 +22,12 @@ export const en: Dictionary = {
     },
     menuButton: "See the menu",
     book: "Book a table",
+    orderBar: {
+      title: "Order online",
+      branch: "Restaurant",
+      mode: "Pickup or delivery",
+      go: "Order",
+    },
     featuredTitle: "Worth a try",
     lastOrderTitle: "Your last order",
   },
