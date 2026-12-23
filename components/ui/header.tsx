@@ -12,18 +12,20 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <HeaderShell>
       <OfflineBanner locale={locale} template={t.offline.banner} />
-      <div className="page flex h-(--header-height) items-center gap-8 lg:gap-12">
+      <div className="page flex h-(--header-height) items-center gap-4 md:gap-8 lg:gap-12">
         <Link
           href={`/${locale}/`}
           aria-label={t.header.homeLink}
-          className="-mx-1 flex min-h-11 shrink-0 items-center gap-2.5 px-1"
+          className="-mx-1 flex min-h-11 shrink-0 items-center gap-2 px-1 min-[380px]:gap-2.5"
         >
-          <LogoMark className="h-7 w-auto group-data-[over=true]/header:hidden" />
+          <LogoMark className="h-6 w-auto group-data-[over=true]/header:hidden min-[380px]:h-7" />
           <LogoMark
             tone="on-blue"
-            className="hidden h-7 w-auto group-data-[over=true]/header:block"
+            className="hidden h-6 w-auto group-data-[over=true]/header:block min-[380px]:h-7"
           />
-          <span className="font-display text-[1.375rem] leading-none">LYTE FOOD</span>
+          <span className="font-display text-[1.25rem] leading-none min-[380px]:text-[1.375rem]">
+            LYTE FOOD
+          </span>
         </Link>
         <HeaderNav
           locale={locale}

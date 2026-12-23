@@ -17,8 +17,9 @@ export function LanguageSwitch({ current, target, label }: Props) {
 
   return (
     <p className="flex items-center gap-1.5 font-medium text-small">
-      <span>{current.toUpperCase()}</span>
-      <span aria-hidden="true" className="opacity-40">
+      {/* On the narrowest phones only the other language shows */}
+      <span className="hidden min-[360px]:inline">{current.toUpperCase()}</span>
+      <span aria-hidden="true" className="hidden opacity-40 min-[360px]:inline">
         ·
       </span>
       <Link

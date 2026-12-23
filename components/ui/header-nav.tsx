@@ -61,7 +61,7 @@ export function HeaderNav({ locale, text, cartCount, language }: Props) {
         </ul>
       </nav>
 
-      <div className="ml-auto flex items-center gap-5 lg:gap-7">
+      <div className="ml-auto flex items-center gap-3 min-[380px]:gap-5 lg:gap-7">
         <Link
           href={booking.href}
           aria-current={isCurrent(booking.href) ? "page" : undefined}
