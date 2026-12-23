@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Photo } from "@/components/ui/photo";
+import { HERO_SIZES } from "@/lib/hero-preload";
 import type { Locale } from "@/lib/i18n";
 import { currentMoment, MOMENTS } from "@/lib/moment";
 import { motionLibrary } from "@/lib/motion";
@@ -214,7 +215,7 @@ export function HeroPhotos({ locale, photos, text }: Props) {
               <Photo
                 mediaKey={photos[moment]}
                 locale={locale}
-                sizes="(min-width: 1024px) 60vw, 100vw"
+                sizes={HERO_SIZES}
                 aspect="fill"
                 backdrop="nuit"
                 priority

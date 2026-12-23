@@ -8,6 +8,7 @@ import { Header } from "@/components/ui/header";
 import { isDemo } from "@/lib/demo";
 import { fontVariables } from "@/lib/fonts";
 import { openingScript } from "@/lib/hero-opening";
+import { heroPreloadScript, heroPreloads } from "@/lib/hero-preload";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { momentScript } from "@/lib/moment";
 import { siteUrl } from "@/lib/site";
@@ -43,8 +44,12 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <head>
         {/* Before the first paint: the moment in Cotonou for the hero photo, and the opening */}
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from our own constants */}
-        <script dangerouslySetInnerHTML={{ __html: momentScript() + openingScript() }} />
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from our own constants
+          dangerouslySetInnerHTML={{
+            __html: momentScript() + openingScript() + heroPreloadScript(heroPreloads()),
+          }}
+        />
       </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <AppWorker text={getDictionary(lang).app}>
