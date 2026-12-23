@@ -63,6 +63,16 @@
 }
 
 @layer base {
+  :root {
+    --header-height: 4rem;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --header-height: 4.5rem;
+    }
+  }
+
   html {
     /* Young Serif has one weight: never fake a bold one */
     font-synthesis-weight: none;
@@ -155,13 +165,15 @@
   /*
    * A text link: a faint line at rest, then the full line draws in from the left on hover or
    * focus. The faint line keeps it recognisable as a link without relying on colour.
+   * Put it on the words; the link around them can be taller, for a 44 px touch area.
    */
   .link-line {
+    --rest: 35%;
     background-image:
       linear-gradient(currentColor, currentColor),
       linear-gradient(
-        color-mix(in srgb, currentColor 35%, transparent),
-        color-mix(in srgb, currentColor 35%, transparent)
+        color-mix(in srgb, currentColor var(--rest), transparent),
+        color-mix(in srgb, currentColor var(--rest), transparent)
       );
     background-position:
       0 100%,
@@ -174,8 +186,16 @@
     transition: background-size 300ms var(--ease-table);
   }
 
+  /* In navigation, where everything is a link, no line until hover, focus or the current page */
+  .link-nav {
+    --rest: 0%;
+  }
+
   .link-line:hover,
-  .link-line:focus-visible {
+  .link-line:focus-visible,
+  :hover > .link-line,
+  :focus-visible > .link-line,
+  [aria-current="page"] > .link-line {
     background-size:
       100% 1.5px,
       100% 1.5px;

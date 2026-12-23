@@ -41,6 +41,7 @@ export const en: Dictionary = {
     orders: "My orders",
     restaurants: "Restaurants",
     events: "Teams and events",
+    eventsShort: "Events",
     booking: "Book a table",
   },
   moments: { matin: "Morning", midi: "Midday", gouter: "Afternoon", soir: "Evening" },

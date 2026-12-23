@@ -11,20 +11,23 @@ type Props = {
   label: string;
 };
 
+/** "FR · EN": the language you read is plain, the other one is the link. */
 export function LanguageSwitch({ current, target, label }: Props) {
   const pathname = usePathname();
 
   return (
-    <p className="flex items-center gap-1 font-semibold text-sm">
-      <span className="px-1 text-bleu">{current.toUpperCase()}</span>
-      <span aria-hidden="true">/</span>
+    <p className="flex items-center gap-1.5 font-medium text-small">
+      <span className="opacity-70">{current.toUpperCase()}</span>
+      <span aria-hidden="true" className="opacity-40">
+        ·
+      </span>
       <Link
         href={switchLocalePath(pathname, target)}
         hrefLang={target}
         lang={target}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full underline underline-offset-4 hover:text-bleu"
+        className="inline-flex min-h-11 min-w-8 items-center justify-center"
       >
-        {target.toUpperCase()}
+        <span className="link-line link-nav">{target.toUpperCase()}</span>
         <span className="sr-only"> {label}</span>
       </Link>
     </p>

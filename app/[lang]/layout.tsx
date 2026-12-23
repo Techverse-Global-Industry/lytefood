@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { AppWorker } from "@/components/app/app-worker";
-import { OfflineBanner } from "@/components/app/offline-banner";
 import { CartRestorer } from "@/components/shop/cart-restorer";
 import { BottomNav } from "@/components/ui/bottom-nav";
 import { Footer } from "@/components/ui/footer";
@@ -41,7 +40,6 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} className={fontVariables}>
       <body className="flex min-h-dvh flex-col pb-16 antialiased md:pb-0">
         <AppWorker text={getDictionary(lang).app}>
-          <OfflineBanner locale={lang} template={getDictionary(lang).offline.banner} />
           <Header locale={lang} />
           <div className="flex-1">{children}</div>
           <Footer locale={lang} />

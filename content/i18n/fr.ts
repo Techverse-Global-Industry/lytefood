@@ -39,6 +39,7 @@ export const fr = {
     orders: "Mes commandes",
     restaurants: "Restaurants",
     events: "Équipes et événements",
+    eventsShort: "Événements",
     booking: "Réserver",
   },
   moments: { matin: "Matin", midi: "Midi", gouter: "Goûter", soir: "Soir" },
