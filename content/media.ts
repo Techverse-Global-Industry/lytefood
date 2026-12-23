@@ -291,6 +291,19 @@ export const media: MediaSlot[] = [
     credit: null,
   },
   {
+    key: "event.plateau",
+    kind: "photo",
+    source: "pexels-valeriya-25390062.jpg",
+    file: published("photos", "evenement-plateau.jpg"),
+    description: {
+      fr: "Plateau à partager : frites, frites de patate douce, bouchées de poulet, croquettes, rondelles d’oignon et trois sauces",
+      en: "Sharing board: fries, sweet potato fries, chicken bites, croquettes, onion rings and three dips",
+    },
+    width: 2000,
+    height: 1919,
+    credit: null,
+  },
+  {
     key: "livraison.sac",
     kind: "photo",
     source: "pexels-mart-production-7706373.jpg",

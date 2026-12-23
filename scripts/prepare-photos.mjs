@@ -109,6 +109,12 @@ const photos = [
     why: "whole",
   },
   {
+    file: "evenement-plateau.jpg",
+    source: "pexels-valeriya-25390062.jpg",
+    crop: [0, 0.28, 1, 0.64],
+    why: "keeps the sharing board, not the flowers and lamp behind it",
+  },
+  {
     file: "service-terrasse.jpg",
     source: "originals/pexels-criticalimagery-31412508.jpg",
     crop: null,
