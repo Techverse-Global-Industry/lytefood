@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/hero";
 import { MenuOfMoment } from "@/components/home/menu-of-moment";
 import { OrderAgain } from "@/components/home/order-again";
 import { OrderBar } from "@/components/home/order-bar";
+import { PhotoStrip } from "@/components/home/photo-strip";
 import { RestaurantRows } from "@/components/home/restaurant-rows";
 import { ThreePlates } from "@/components/home/three-plates";
 import { getDictionary, isLocale } from "@/lib/i18n";
@@ -64,6 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         }}
       />
 
+      <PhotoStrip locale={lang} text={t.home.strip} />
       <RestaurantRows
         branches={listBranches()}
         locale={lang}

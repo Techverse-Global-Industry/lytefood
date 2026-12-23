@@ -25,6 +25,20 @@ export const home = {
     { moment: "soir", dish: "cocktail-ananas", photo: "scene.soir" },
   ] satisfies { moment: Moment; dish: string; photo: string }[],
 
+  /**
+   * The photo strip between the menu and the restaurants: kitchen, counter and table, none of
+   * them in a fixed place elsewhere on the page. 4:5 for dishes and close-ups, 3:2 for scenes.
+   */
+  strip: [
+    { key: "service.cuisine", shape: "4 / 5" },
+    { key: "dish.omelette-pain-grille", shape: "4 / 5" },
+    { key: "scene.gouter", shape: "3 / 2" },
+    { key: "service.comptoir", shape: "4 / 5" },
+    { key: "dish.petit-dejeuner-complet", shape: "4 / 5" },
+    { key: "scene.soir", shape: "3 / 2" },
+    { key: "livraison.boite", shape: "4 / 5" },
+  ],
+
   /** Party food, with no other brand in sight */
   events: { photo: "event.plateau" },
 };

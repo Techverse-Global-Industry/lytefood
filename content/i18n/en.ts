@@ -44,6 +44,10 @@ export const en: Dictionary = {
       all: "See the full menu",
       photo: "See the photo: {dish}",
     },
+    strip: {
+      label: "In the kitchen and at the table",
+      drag: "Drag",
+    },
     restaurants: {
       title: "Four addresses, one table",
       order: "Order",

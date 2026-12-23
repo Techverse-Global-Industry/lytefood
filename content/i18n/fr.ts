@@ -42,6 +42,10 @@ export const fr = {
       all: "Voir toute la carte",
       photo: "Voir la photo : {dish}",
     },
+    strip: {
+      label: "En cuisine et à table",
+      drag: "Glisser",
+    },
     restaurants: {
       title: "Quatre adresses, une même table",
       order: "Commander",
