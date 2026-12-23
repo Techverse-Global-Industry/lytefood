@@ -47,6 +47,6 @@ export const home = {
     calavi: "dish.poisson-frit",
   } as Record<string, string>,
 
-  /** Party food, with no other brand in sight */
-  events: { photo: "event.plateau" },
+  /** Cooking for many: the grill video, with its first frame as the still shown before it plays */
+  events: { photo: "event.grill", video: "video.grill" },
 };

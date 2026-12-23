@@ -68,6 +68,10 @@ export const fr = {
       text: "Repas d’équipe au bureau ou traiteur pour vos fêtes et vos réunions : décrivez votre besoin, le restaurant vous répond sur WhatsApp.",
       button: "Demander un devis",
     },
+    video: {
+      pause: "Mettre la vidéo en pause",
+      play: "Lire la vidéo",
+    },
     lastOrderTitle: "Votre dernière commande",
   },
   nav: {

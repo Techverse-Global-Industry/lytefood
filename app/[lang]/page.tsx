@@ -78,7 +78,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           details: t.restaurants.details,
         }}
       />
-      <EventsBand locale={lang} text={t.home.events} />
+      <EventsBand locale={lang} text={{ ...t.home.events, video: t.home.video }} />
     </main>
   );
 }

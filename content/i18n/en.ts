@@ -70,6 +70,10 @@ export const en: Dictionary = {
       text: "Team lunches at the office, catering for your parties and meetings: tell us what you need and the restaurant replies on WhatsApp.",
       button: "Ask for a quote",
     },
+    video: {
+      pause: "Pause the video",
+      play: "Play the video",
+    },
     lastOrderTitle: "Your last order",
   },
   nav: {
