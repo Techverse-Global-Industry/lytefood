@@ -4,10 +4,16 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import type { Locale } from "@/lib/i18n";
 
-type Props = { branch: string; locale: Locale; label: string };
+type Props = {
+  branch: string;
+  locale: Locale;
+  label: string;
+  /** "link" reads as a text link, for rows that hold several actions */
+  look?: "button" | "link";
+};
 
 /** Chooses this branch for the cart, then opens the menu. */
-export function OrderHere({ branch, locale, label }: Props) {
+export function OrderHere({ branch, locale, label, look = "button" }: Props) {
   const router = useRouter();
   const setBranch = useCart((state) => state.setBranch);
   return (
@@ -17,9 +23,13 @@ export function OrderHere({ branch, locale, label }: Props) {
         setBranch(branch);
         router.push(`/${locale}/menu/`);
       }}
-      className="min-h-12 rounded-full bg-braise px-6 font-semibold text-white"
+      className={
+        look === "link"
+          ? "inline-flex min-h-11 items-center font-medium"
+          : "min-h-12 rounded-full bg-braise px-6 font-semibold text-white"
+      }
     >
-      {label}
+      {look === "link" ? <span className="link-line">{label}</span> : label}
     </button>
   );
 }

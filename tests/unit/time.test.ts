@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentMoment, momentAt } from "@/lib/moment";
+import { currentMoment, momentAt, momentScript } from "@/lib/moment";
 import {
   addDays,
   beninClock,
@@ -30,6 +30,23 @@ describe("Cotonou time", () => {
     expect(momentAt(15 * 60)).toBe("gouter");
     expect(momentAt(18 * 60)).toBe("soir");
     expect(currentMoment(utc("2026-12-22T11:30:00"))).toBe("midi");
+  });
+
+  it("names the same moment in the inline script the built pages run before React", () => {
+    const run = new Function("Date", "document", momentScript());
+    for (let minutes = 0; minutes < 24 * 60; minutes += 15) {
+      const at = new Date(Date.UTC(2026, 11, 22, 0, minutes));
+      const document = { documentElement: { dataset: {} as Record<string, string> } };
+      run(
+        class extends Date {
+          constructor() {
+            super(at.getTime());
+          }
+        },
+        document,
+      );
+      expect(document.documentElement.dataset.moment, at.toISOString()).toBe(currentMoment(at));
+    }
   });
 });
 

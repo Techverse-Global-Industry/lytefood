@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
@@ -13,12 +12,12 @@ import type { Order } from "@/lib/types";
 
 type Props = {
   locale: Locale;
-  text: { title: string; orderAgain: string; seeOrders: string };
+  text: { title: string; orderAgain: string };
 };
 
 /**
- * The last order on this phone, ready to order again in one tap. When the menu has changed
- * since, Mes commandes shows what changed first.
+ * The last order on this phone, as one quiet line under the order bar, ready to order again in
+ * one tap. When the menu has changed since, Mes commandes shows what changed first.
  */
 export function OrderAgain({ locale, text }: Props) {
   const router = useRouter();
@@ -46,29 +45,31 @@ export function OrderAgain({ locale, text }: Props) {
   };
 
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-white p-5">
-      <h2 className="text-2xl">{text.title}</h2>
-      <p>
-        {last.lines
-          .map((line) => `${line.quantity} × ${getDish(line.dish)?.name[locale] ?? line.dish}`)
-          .join(", ")}
-        {" · "}
-        <strong>{formatPrice(last.total, locale)}</strong>
-      </p>
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={again}
-          className="min-h-12 rounded-full bg-braise px-6 font-semibold text-white"
-        >
-          {text.orderAgain}
-        </button>
-        <Link
-          href={`/${locale}/mes-commandes/`}
-          className="inline-flex min-h-12 items-center rounded-full border-2 border-bleu px-6 font-semibold text-bleu"
-        >
-          {text.seeOrders}
-        </Link>
+    <section aria-labelledby="order-again-title" className="border-ligne border-b bg-lin">
+      <div className="page flex flex-col gap-x-8 gap-y-2 py-5 lg:flex-row lg:items-center">
+        <h2 id="order-again-title" className="font-medium font-sans text-small">
+          {text.title}
+        </h2>
+        <p className="text-bois-doux lg:flex-1">
+          {last.lines
+            .map((line) => `${line.quantity} × ${getDish(line.dish)?.name[locale] ?? line.dish}`)
+            .join(", ")}
+          <span className="whitespace-nowrap">
+            {" · "}
+            <span className="font-medium text-bois tabular-nums">
+              {formatPrice(last.total, locale)}
+            </span>
+          </span>
+        </p>
+        <div>
+          <button
+            type="button"
+            onClick={again}
+            className="inline-flex min-h-11 items-center font-medium"
+          >
+            <span className="link-line">{text.orderAgain}</span>
+          </button>
+        </div>
       </div>
     </section>
   );

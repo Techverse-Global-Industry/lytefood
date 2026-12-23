@@ -1,15 +1,16 @@
-import { Gabarito, Hanken_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Young_Serif } from "next/font/google";
 
-export const headlineFont = Gabarito({
+/** Headlines and dish names: sturdy and warm, like a painted restaurant sign. */
+export const headlineFont = Young_Serif({
   subsets: ["latin"],
-  weight: "700",
-  variable: "--font-gabarito",
+  weight: "400",
+  variable: "--font-young-serif",
   display: "swap",
 });
 
+/** Everything else, at 400, 500 and 600, from one variable file. */
 export const bodyFont = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "600"],
   variable: "--font-hanken",
   display: "swap",
 });

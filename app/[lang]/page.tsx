@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DayScroller } from "@/components/home/day-scroller";
+import { DayAtLyte } from "@/components/home/day-at-lyte";
+import { EventsBand } from "@/components/home/events-band";
+import { Hero } from "@/components/home/hero";
+import { MenuOfMoment } from "@/components/home/menu-of-moment";
 import { OrderAgain } from "@/components/home/order-again";
-import { DishCard } from "@/components/shop/dish-card";
-import { OpenStatus } from "@/components/ui/open-status";
+import { OrderBar } from "@/components/home/order-bar";
+import { PhotoStrip } from "@/components/home/photo-strip";
+import { RestaurantRows } from "@/components/home/restaurant-rows";
+import { ThreePlates } from "@/components/home/three-plates";
+import { home } from "@/content/home";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { featuredDish, listBranches, lowestPrice, sceneDish } from "@/lib/menu";
-import { MOMENTS } from "@/lib/moment";
-import { formatPrice } from "@/lib/money";
+import { listBranches, listDishes } from "@/lib/menu";
 import { alternates } from "@/lib/seo";
-import type { Moment } from "@/lib/types";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -22,68 +24,61 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
 
-  const captions = Object.fromEntries(
-    MOMENTS.map((moment) => {
-      const dish = sceneDish(moment);
-      return [moment, dish ? `${dish.name[lang]} · ${formatPrice(lowestPrice(dish), lang)}` : ""];
-    }),
-  ) as Record<Moment, string>;
-  const plate = sceneDish("midi");
-
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-10">
-      <DayScroller
+    <main>
+      <Hero locale={lang} text={{ ...t.home, moments: t.moments }} />
+      <OrderBar
+        branches={listBranches()}
         locale={lang}
-        captions={captions}
-        platePrice={plate ? formatPrice(lowestPrice(plate), lang) : ""}
-        text={{ ...t.home, moments: t.moments, momentsLabel: t.menu.moments }}
+        text={{
+          bar: t.home.orderBar,
+          pickup: t.checkout.pickup,
+          delivery: t.checkout.delivery,
+          branch: t.branch,
+          days: t.days,
+        }}
       />
 
-      <div className="mt-6 flex flex-col gap-10">
-        <OrderAgain
-          locale={lang}
-          text={{
-            title: t.home.lastOrderTitle,
-            orderAgain: t.orders.orderAgain,
-            seeOrders: t.checkout.seeOrders,
-          }}
-        />
+      <OrderAgain
+        locale={lang}
+        text={{
+          title: t.home.lastOrderTitle,
+          orderAgain: t.orders.orderAgain,
+        }}
+      />
+      <ThreePlates locale={lang} title={t.home.platesTitle} />
+      <DayAtLyte
+        locale={lang}
+        text={{
+          day: t.home.day,
+          moments: t.moments,
+          add: { ...t.menu, added: t.dish.added, notServed: t.dish.notServed },
+        }}
+      />
+      <MenuOfMoment
+        dishes={listDishes()}
+        locale={lang}
+        text={{
+          carte: t.home.carte,
+          tabs: t.menu.moments,
+          moments: t.moments,
+          add: { ...t.menu, added: t.dish.added, notServed: t.dish.notServed },
+        }}
+      />
 
-        <section className="flex flex-col gap-3">
-          <h2 className="text-3xl">{t.home.featuredTitle}</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {MOMENTS.flatMap((moment) => {
-              const dish = featuredDish(moment);
-              return dish ? [dish] : [];
-            }).map((dish) => (
-              <li key={dish.slug} className="flex">
-                <DishCard dish={dish} locale={lang} text={t.menu} />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-3xl">{t.restaurants.title}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {listBranches().map((branch) => (
-              <li key={branch.slug}>
-                <Link
-                  href={`/${lang}/restaurants/${branch.slug}/`}
-                  className="flex min-h-16 flex-col justify-center rounded-2xl bg-white px-4 py-3"
-                >
-                  <span className="font-semibold text-bleu text-lg">
-                    {branch.name} · {branch.city}
-                  </span>
-                  <span className="text-sm">
-                    <OpenStatus branch={branch} locale={lang} text={t.branch} days={t.days} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <PhotoStrip locale={lang} text={t.home.strip} />
+      <RestaurantRows
+        branches={listBranches()}
+        locale={lang}
+        photos={home.restaurants}
+        text={{
+          rows: t.home.restaurants,
+          branch: t.branch,
+          days: t.days,
+          details: t.restaurants.details,
+        }}
+      />
+      <EventsBand locale={lang} text={{ ...t.home.events, video: t.home.video }} />
     </main>
   );
 }

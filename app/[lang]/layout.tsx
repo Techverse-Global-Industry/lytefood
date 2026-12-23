@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { AppWorker } from "@/components/app/app-worker";
-import { OfflineBanner } from "@/components/app/offline-banner";
 import { CartRestorer } from "@/components/shop/cart-restorer";
 import { BottomNav } from "@/components/ui/bottom-nav";
 import { Footer } from "@/components/ui/footer";
 import { Header } from "@/components/ui/header";
 import { isDemo } from "@/lib/demo";
 import { fontVariables } from "@/lib/fonts";
+import { openingScript } from "@/lib/hero-opening";
+import { heroPreloadScript, heroPreloads } from "@/lib/hero-preload";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { momentScript } from "@/lib/moment";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 export const dynamicParams = false;
 
-export const viewport: Viewport = { themeColor: "#2f52a2" };
+export const viewport: Viewport = { themeColor: "#16285e" };
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -38,10 +40,19 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={fontVariables}>
-      <body className="flex min-h-dvh flex-col pb-16 antialiased md:pb-0">
+    // The head script writes data-moment and data-opening on <html> before React starts
+    <html lang={lang} className={fontVariables} suppressHydrationWarning>
+      <head>
+        {/* Before the first paint: the moment in Cotonou for the hero photo, and the opening */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from our own constants
+          dangerouslySetInnerHTML={{
+            __html: momentScript() + openingScript() + heroPreloadScript(heroPreloads()),
+          }}
+        />
+      </head>
+      <body className="flex min-h-dvh flex-col antialiased">
         <AppWorker text={getDictionary(lang).app}>
-          <OfflineBanner locale={lang} template={getDictionary(lang).offline.banner} />
           <Header locale={lang} />
           <div className="flex-1">{children}</div>
           <Footer locale={lang} />

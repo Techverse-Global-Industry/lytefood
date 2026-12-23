@@ -1,73 +1,444 @@
 @import "tailwindcss";
 
 @theme {
-  --color-fond: #eef2fa;
+  /* "La table est mise": calm white, warm wood, one night blue */
+  --color-nappe: #ffffff;
+  --color-lin: #f3f1ee;
+  --color-nuit: #16285e;
   --color-bleu: #2f52a2;
-  --color-bois: #402417;
+  --color-bois: #2b1810;
+  --color-bois-doux: #6b5348;
   --color-braise: #b84a2b;
-  --color-orange-logo: #ce5a39;
+  --color-orange-table: #ce5a39;
   --color-ananas: #f4b73b;
+  /* The thin line that separates content instead of cards */
+  --color-ligne: rgb(43 24 16 / 0.12);
+
+  /* Old names, kept until the pages that still use them are rebuilt */
+  --color-fond: #f3f1ee;
+  --color-orange-logo: #ce5a39;
 
   --font-sans: var(--font-hanken), system-ui, sans-serif;
-  --font-display: var(--font-gabarito), system-ui, sans-serif;
+  --font-display: var(--font-young-serif), Georgia, serif;
+
+  /* Type: each size grows smoothly from a 390 px phone to a 1,440 px laptop */
+  --text-hero: clamp(2.75rem, 1.7286rem + 4.1905vw, 5.5rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.015em;
+  --text-title: clamp(2rem, 1.5357rem + 1.9048vw, 3.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.01em;
+  --text-dish: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
+  --text-dish--line-height: 1.25;
+  --text-body: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: clamp(0.875rem, 0.8518rem + 0.0952vw, 0.9375rem);
+  --text-small--line-height: 1.5;
+
+  /* Space: 72 px between sections on phones, 144 px on laptops; side margins grow with them */
+  --spacing-section: clamp(4.5rem, 2.8286rem + 6.8571vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6667vw, 3rem);
+  --container-page: 80rem;
+
+  /* Shape: photos nearly square-cornered, controls softer, sheets softest */
+  --radius-photo: 4px;
+  --radius-control: 10px;
+  --radius-sheet: 20px;
+
+  /* Movement: smooth and slightly weighted, like setting down a plate */
+  --ease-table: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The page column: 1,280 px of content, centred, with side margins that grow with the screen */
+@utility page {
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/*
+ * A 12-column page with a margin track on each side, so a photo can run from a column to the
+ * screen edge: grid-column "content" for the page column, "full" for edge to edge.
+ */
+@utility bleed-grid {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--spacing-gutter), 1fr)
+    [content-start] repeat(12, minmax(0, calc(var(--container-page) / 12)))
+    [content-end] minmax(var(--spacing-gutter), 1fr) [full-end];
+}
+
+/* A photo that opens upward, as from the table line: the gesture the whole site repeats */
+@utility photo-opens {
+  animation: photo-open 700ms var(--ease-table) both;
+}
+
+/* Paragraphs stay under 65 characters a line */
+@utility measure {
+  max-width: 34em;
 }
 
 @layer base {
-  body {
-    background-color: var(--color-fond);
-    color: var(--color-bois);
-    font-family: var(--font-sans);
+  :root {
+    --header-height: 4rem;
   }
 
+  @media (min-width: 48rem) {
+    :root {
+      --header-height: 4.5rem;
+    }
+  }
+
+  html {
+    /* Young Serif has one weight: never fake a bold one */
+    font-synthesis-weight: none;
+  }
+
+  body {
+    background-color: var(--color-nappe);
+    color: var(--color-bois);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Headings take the colour of their section: wood on light, white on night blue */
   h1,
   h2,
   h3 {
-    color: var(--color-bleu);
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-ananas);
+    color: var(--color-bois);
   }
 
   :focus-visible {
     outline: 3px solid var(--color-bleu);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  /* On night blue, the focus ring turns pineapple so it stays visible */
+  [data-tone="nuit"] :focus-visible {
+    outline-color: var(--color-ananas);
+  }
+}
+
+@layer components {
+  /*
+   * The hero shows the photo of the moment the inline script named; Midi without JavaScript.
+   * The hidden ones are lazy, so the browser never downloads them.
+   */
+  .hero-photo {
+    display: none;
+  }
+
+  html:not([data-moment]) .hero-photo[data-moment="midi"],
+  html[data-moment="matin"] .hero-photo[data-moment="matin"],
+  html[data-moment="midi"] .hero-photo[data-moment="midi"],
+  html[data-moment="gouter"] .hero-photo[data-moment="gouter"],
+  html[data-moment="soir"] .hero-photo[data-moment="soir"] {
+    display: block;
+  }
+
+  /* Once React runs, the photo shown, and the one it replaces during a wipe, decide */
+  .hero-photos[data-live] .hero-photo:not([data-shown]) {
+    display: none;
+  }
+
+  .hero-photos[data-live] .hero-photo[data-shown] {
+    display: block;
+  }
+
+  /* The one main button of a light section: ember with white text */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: var(--radius-control);
+    background-color: var(--color-braise);
+    color: var(--color-nappe);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 150ms var(--ease-table),
+      background-color 150ms var(--ease-table);
+  }
+
+  .button:hover {
+    background-color: #a3401f;
+  }
+
+  /* Pressed, it sinks by 2% */
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+
+  /* A second action beside a main one: the same shape, drawn as a line */
+  .button-line {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px currentColor;
+    color: inherit;
+  }
+
+  .button-line:hover {
+    background-color: var(--color-lin);
+  }
+
+  [data-tone="nuit"] .button-line:hover {
+    background-color: rgb(255 255 255 / 0.1);
+  }
+
+  /* The one main button on night blue: pineapple with wood text */
+  .button-ananas {
+    background-color: var(--color-ananas);
+    color: var(--color-bois);
+  }
+
+  .button-ananas:hover {
+    background-color: #f7c55f;
+  }
+
+  /*
+   * A text link: a faint line at rest, then the full line draws in from the left on hover or
+   * focus. The faint line keeps it recognisable as a link without relying on colour.
+   * Put it on the words; the link around them can be taller, for a 44 px touch area.
+   */
+  .link-line {
+    --rest: 35%;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(
+        color-mix(in srgb, currentColor var(--rest), transparent),
+        color-mix(in srgb, currentColor var(--rest), transparent)
+      );
+    background-position:
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    background-size:
+      0% 1.5px,
+      100% 1.5px;
+    padding-bottom: 0.125em;
+    transition: background-size 300ms var(--ease-table);
+  }
+
+  /* In navigation, where everything is a link, no line until hover, focus or the current page */
+  .link-nav {
+    --rest: 0%;
+  }
+
+  [aria-current="page"] .link-line,
+  .link-line:hover,
+  .link-line:focus-visible,
+  a:hover .link-line,
+  a:focus-visible .link-line {
+    background-size:
+      100% 1.5px,
+      100% 1.5px;
+  }
+
+  .field-label {
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: var(--text-small--line-height);
+  }
+
+  /* Text boxes and lists: a border of at least 3:1 on white and linen, so the edge shows */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 0.875rem;
+    border: 1px solid rgb(43 24 16 / 0.55);
+    border-radius: var(--radius-control);
+    background-color: var(--color-nappe);
+    color: var(--color-bois);
+    transition: border-color 150ms var(--ease-table);
+  }
+
+  .field:hover {
+    border-color: rgb(43 24 16 / 0.8);
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-bleu);
+    outline-offset: 1px;
+  }
+
+  textarea.field {
+    padding-block: 0.75rem;
+  }
+
+  select.field {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232b1810' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
   }
 }
 
 /*
- * Scene headlines: each line rises out of its own mask when its scene arrives, the second a beat
- * after the first. Only transform moves, so nothing shifts, and the text is always in the page.
+ * A day at LYTE as one pinned scene: the moments lie on top of each other and open in turn.
+ * The scene is as tall as the screen with the phone's address bar hidden, and its words sit
+ * above the bar when it shows, so nothing jumps as the bar comes and goes. Outside the layers on
+ * purpose, so these rules win over the utility classes of the sections they rearrange.
  */
-.headline-line {
-  display: block;
+.day-nav {
+  display: none;
+}
+
+.day-stage[data-pinned] {
+  height: 100lvh;
   overflow: hidden;
-  /* Room for descenders and accents inside the mask */
-  padding-block: 0.06em;
-  margin-block: -0.06em;
 }
 
-.headline-line > span {
+.day-stage[data-pinned] .day-moment {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+/* The moving layers, kept on the graphics card while the scene is pinned */
+.day-stage[data-pinned] :is(.day-moment, .day-inner, .day-photo) {
+  will-change: transform;
+}
+
+/* On phones the words also stay clear of the tab bar at the bottom of the screen */
+.day-stage[data-pinned] .day-text {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom) + 100lvh - 100svh);
+}
+
+@media (min-width: 48rem) {
+  .day-stage[data-pinned] .day-text {
+    padding-bottom: calc(3.5rem + 100lvh - 100svh);
+  }
+}
+
+.day-stage[data-pinned] .day-labels {
+  display: none;
+}
+
+.day-stage[data-pinned] .day-nav {
   display: block;
 }
 
-[data-reveal="on"] .headline-line > span {
-  animation: headline-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@media (min-width: 64rem) {
+  .day-stage[data-pinned] .day-text {
+    padding-bottom: calc(5rem + 100lvh - 100svh);
+  }
 }
 
-[data-reveal="on"] .headline-line + .headline-line > span {
-  animation-delay: 90ms;
-}
-
-@keyframes headline-rise {
+/*
+ * The opening of the home page, once per visit: the table line draws across, the photo opens
+ * upward from it, then the headline rises line by line; 1.2 s in all. An inline script marks
+ * <html data-opening> before the first paint, so it starts without waiting for any script and
+ * the button can be pressed throughout.
+ */
+@keyframes table-draw {
   from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: translateY(0);
+    transform: scaleX(0);
   }
 }
 
+@keyframes photo-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+[data-opening] .opening-table {
+  transform-origin: left;
+  animation: table-draw 500ms var(--ease-table) both;
+}
+
+[data-opening] .opening-photo {
+  animation: photo-open 750ms var(--ease-table) 250ms both;
+}
+
+/* Each line rises out of its own mask, with room for accents and descenders */
+[data-opening] .opening-line {
+  overflow: clip;
+  padding-block: 0.12em 0.08em;
+  margin-block: -0.12em -0.08em;
+}
+
+[data-opening] .opening-line > span {
+  animation: line-rise 600ms var(--ease-table) 480ms both;
+}
+
+[data-opening] .opening-line + .opening-line > span {
+  animation-delay: 600ms;
+}
+
+/*
+ * In the menu of the moment, the dish under the pointer or the focus leads; the others step back.
+ * On laptops, while the restaurants are pointed at or reached by keyboard, the open one leads.
+ */
+.menu-rows > li,
+.restaurant-rows > li {
+  transition: opacity 300ms var(--ease-table);
+}
+
+@media (hover: hover) {
+  .menu-rows:has(> li:hover) > li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+.menu-rows:has(> li:focus-visible, > li :focus-visible) > li:not(:focus-within) {
+  opacity: 0.45;
+}
+
+@media (min-width: 64rem) and (hover: hover) {
+  .restaurant-rows:hover > li:not([data-open]) {
+    opacity: 0.45;
+  }
+}
+
+@media (min-width: 64rem) {
+  .restaurant-rows:has(:focus-visible) > li:not([data-open]) {
+    opacity: 0.45;
+  }
+}
+
+/*
+ * With reduced motion, every change happens at once. Left outside the layers on purpose:
+ * unlayered rules win over every layered utility, so no !important is needed.
+ */
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal="on"] .headline-line > span {
-    animation: none;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }

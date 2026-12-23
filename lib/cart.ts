@@ -6,13 +6,18 @@ import { listBranches } from "./menu";
 
 export type CustomerDetails = { name: string; area: string };
 
+/** Pickup or delivery, chosen on the home page or at checkout */
+export type CartMode = "retrait" | "livraison";
+
 type CartState = {
   /** The branch last chosen; the first branch until the visitor picks one */
   branch: string;
   lines: CartLine[];
+  mode: CartMode;
   /** Kept on this phone so the next checkout is quicker */
   customer: CustomerDetails;
   setBranch: (slug: string) => void;
+  setMode: (mode: CartMode) => void;
   add: (line: CartLine) => void;
   setQuantity: (key: string, quantity: number) => void;
   replace: (branch: string, lines: CartLine[]) => void;
@@ -24,6 +29,7 @@ type CartState = {
 const empty = () => ({
   branch: listBranches()[0]?.slug ?? "",
   lines: [] as CartLine[],
+  mode: "retrait" as CartMode,
   customer: { name: "", area: "" },
 });
 
@@ -36,6 +42,7 @@ export const useCart = create<CartState>()(
     (set) => ({
       ...empty(),
       setBranch: (branch) => set({ branch }),
+      setMode: (mode) => set({ mode }),
       add: (line) => set((state) => ({ lines: addLine(state.lines, line) })),
       setQuantity: (key, quantity) =>
         set((state) => ({ lines: setLineQuantity(state.lines, key, quantity) })),
@@ -49,7 +56,7 @@ export const useCart = create<CartState>()(
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
-      partialize: ({ branch, lines, customer }) => ({ branch, lines, customer }),
+      partialize: ({ branch, lines, mode, customer }) => ({ branch, lines, mode, customer }),
     },
   ),
 );

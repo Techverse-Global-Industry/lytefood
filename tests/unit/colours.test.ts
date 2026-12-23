@@ -24,23 +24,29 @@ function contrast(a: string, b: string): number {
 
 describe("brand colours", () => {
   it("match the values in the brief", () => {
-    expect(token("fond")).toBe("#eef2fa");
+    expect(token("nappe")).toBe("#ffffff");
+    expect(token("lin")).toBe("#f3f1ee");
+    expect(token("nuit")).toBe("#16285e");
     expect(token("bleu")).toBe("#2f52a2");
-    expect(token("bois")).toBe("#402417");
+    expect(token("bois")).toBe("#2b1810");
+    expect(token("bois-doux")).toBe("#6b5348");
     expect(token("braise")).toBe("#b84a2b");
-    expect(token("orange-logo")).toBe("#ce5a39");
+    expect(token("orange-table")).toBe("#ce5a39");
     expect(token("ananas")).toBe("#f4b73b");
   });
 
   it.each([
-    ["bois", "fond"],
-    ["bleu", "fond"],
+    ["bois", "nappe"],
+    ["bois", "lin"],
+    ["bois-doux", "nappe"],
+    ["bois-doux", "lin"],
+    ["bleu", "nappe"],
+    ["bleu", "lin"],
+    ["nappe", "nuit"],
+    ["nappe", "braise"],
     ["bois", "ananas"],
+    ["ananas", "nuit"],
   ])("%s text on %s meets 4.5:1", (text, background) => {
     expect(contrast(token(text), token(background))).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("white text on braise buttons meets 4.5:1", () => {
-    expect(contrast("#ffffff", token("braise"))).toBeGreaterThanOrEqual(4.5);
   });
 });
