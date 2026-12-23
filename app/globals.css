@@ -1,12 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-fond: #eef2fa;
+  /* "La table est mise": calm white, warm wood, one night blue */
+  --color-nappe: #ffffff;
+  --color-lin: #f3f1ee;
+  --color-nuit: #16285e;
   --color-bleu: #2f52a2;
-  --color-bois: #402417;
+  --color-bois: #2b1810;
+  --color-bois-doux: #6b5348;
   --color-braise: #b84a2b;
-  --color-orange-logo: #ce5a39;
+  --color-orange-table: #ce5a39;
   --color-ananas: #f4b73b;
+  /* The thin line that separates content instead of cards */
+  --color-ligne: rgb(43 24 16 / 0.12);
+
+  /* Old names, kept until the pages that still use them are rebuilt */
+  --color-fond: #f3f1ee;
+  --color-orange-logo: #ce5a39;
 
   --font-sans: var(--font-hanken), system-ui, sans-serif;
   --font-display: var(--font-gabarito), system-ui, sans-serif;
@@ -14,15 +24,15 @@
 
 @layer base {
   body {
-    background-color: var(--color-fond);
+    background-color: var(--color-nappe);
     color: var(--color-bois);
     font-family: var(--font-sans);
   }
 
+  /* Headings take the colour of their section: wood on light, white on night blue */
   h1,
   h2,
   h3 {
-    color: var(--color-bleu);
     font-family: var(--font-display);
     font-weight: 700;
   }

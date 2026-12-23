@@ -14,7 +14,7 @@ import "../globals.css";
 
 export const dynamicParams = false;
 
-export const viewport: Viewport = { themeColor: "#2f52a2" };
+export const viewport: Viewport = { themeColor: "#16285e" };
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
