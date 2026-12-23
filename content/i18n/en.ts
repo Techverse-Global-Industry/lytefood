@@ -42,6 +42,7 @@ export const en: Dictionary = {
     carte: {
       title: "On the menu right now",
       all: "See the full menu",
+      photo: "See the photo: {dish}",
     },
     restaurants: {
       title: "Four addresses, one table",

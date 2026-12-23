@@ -5,7 +5,7 @@ import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { AddButton } from "@/components/shop/add-button";
 import { Photo } from "@/components/ui/photo";
 import type { Dictionary } from "@/content/i18n/fr";
-import type { Locale } from "@/lib/i18n";
+import { format, type Locale } from "@/lib/i18n";
 import { getMedia } from "@/lib/media";
 import { lowestPrice } from "@/lib/menu";
 import { currentMoment, MOMENTS } from "@/lib/moment";
@@ -25,6 +25,10 @@ type Props = {
 
 const hasPhoto = (dish: Dish) => getMedia(dish.photo).file !== null;
 
+function getMediaKey(dishes: Dish[], slug: string): string {
+  return dishes.find((dish) => dish.slug === slug)?.photo ?? "";
+}
+
 /**
  * The menu of the moment, laid out like a printed menu: Matin, Midi, Goûter and Soir as plain
  * tabs, then each dish with its words on the left and its price on the right. On laptops one
@@ -35,6 +39,10 @@ export function MenuOfMoment({ dishes, locale, text }: Props) {
   const id = useId();
   const [moment, setMoment] = useState<Moment>("midi");
   const [pointed, setPointed] = useState<string | null>(null);
+  /** The photo the new one opens over, on laptops */
+  const [under, setUnder] = useState<string | null>(null);
+  /** The dish whose photo is open inside its row, on phones */
+  const [opened, setOpened] = useState<string | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => setMoment(currentMoment(new Date())), []);
@@ -43,9 +51,17 @@ export function MenuOfMoment({ dishes, locale, text }: Props) {
   const pictured =
     shown.find((dish) => dish.slug === pointed && hasPhoto(dish)) ?? shown.find(hasPhoto);
 
+  const point = (dish: Dish) => {
+    if (!hasPhoto(dish) || dish.slug === pictured?.slug) return;
+    setUnder(pictured?.slug ?? null);
+    setPointed(dish.slug);
+  };
+
   const choose = (next: Moment) => {
     setMoment(next);
     setPointed(null);
+    setUnder(null);
+    setOpened(null);
   };
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -120,38 +136,70 @@ export function MenuOfMoment({ dishes, locale, text }: Props) {
       >
         {pictured && (
           <div className="hidden lg:col-span-4 lg:block">
-            <div className="sticky top-[calc(var(--header-height)+2rem)]">
+            <div className="sticky top-[calc(var(--header-height)+2rem)] aspect-4/5 overflow-hidden rounded-photo">
+              {under && under !== pictured.slug && (
+                <Photo
+                  key={`under-${under}`}
+                  mediaKey={getMediaKey(dishes, under)}
+                  locale={locale}
+                  sizes="30vw"
+                  aspect="fill"
+                  className="absolute inset-0"
+                />
+              )}
+              {/* Each new photo opens upward over the last, like a plate set down */}
               <Photo
                 key={pictured.slug}
                 mediaKey={pictured.photo}
                 locale={locale}
                 sizes="30vw"
-                aspect="4 / 5"
-                className="rounded-photo"
+                aspect="fill"
+                className={`absolute inset-0 ${under ? "photo-opens" : ""}`}
               />
             </div>
           </div>
         )}
         <ul
-          className={`flex flex-col border-ligne border-b ${
+          className={`menu-rows flex flex-col border-ligne border-b ${
             pictured ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-12"
           }`}
         >
           {shown.map((dish) => (
             <li
               key={dish.slug}
-              onPointerEnter={() => hasPhoto(dish) && setPointed(dish.slug)}
-              onFocus={() => hasPhoto(dish) && setPointed(dish.slug)}
+              onPointerEnter={() => point(dish)}
+              onFocus={() => point(dish)}
               className="grid grid-cols-[1fr_auto] items-start gap-x-5 gap-y-1.5 border-ligne border-t py-6"
             >
-              <h3 className="text-dish">
-                <Link
-                  href={`/${locale}/menu/${dish.slug}/`}
-                  className="inline-flex min-h-11 items-center"
-                >
-                  <span className="link-line link-nav">{dish.name[locale]}</span>
-                </Link>
-              </h3>
+              <div className="flex items-center gap-3">
+                {hasPhoto(dish) && (
+                  // Phones: the photo opens inside the row
+                  <button
+                    type="button"
+                    aria-expanded={opened === dish.slug}
+                    aria-controls={`${id}-photo-${dish.slug}`}
+                    aria-label={format(text.carte.photo, { dish: dish.name[locale] })}
+                    onClick={() => setOpened(opened === dish.slug ? null : dish.slug)}
+                    className="relative size-11 shrink-0 overflow-hidden rounded-photo lg:hidden"
+                  >
+                    <Photo
+                      mediaKey={dish.photo}
+                      locale={locale}
+                      sizes="44px"
+                      aspect="fill"
+                      className="absolute inset-0"
+                    />
+                  </button>
+                )}
+                <h3 className="text-dish">
+                  <Link
+                    href={`/${locale}/menu/${dish.slug}/`}
+                    className="inline-flex min-h-11 items-center"
+                  >
+                    <span className="link-line link-nav">{dish.name[locale]}</span>
+                  </Link>
+                </h3>
+              </div>
               <p className="pt-2.5 text-right font-medium tabular-nums">
                 {formatPrice(lowestPrice(dish), locale)}
               </p>
@@ -165,6 +213,20 @@ export function MenuOfMoment({ dishes, locale, text }: Props) {
                   className="flex size-11 items-center justify-center rounded-control border border-bois/25 text-bois transition-[background-color,transform] duration-150 ease-table hover:bg-lin active:scale-[0.98]"
                 />
               </div>
+              {opened === dish.slug && (
+                <div
+                  id={`${id}-photo-${dish.slug}`}
+                  className="photo-opens relative col-span-2 mt-3 aspect-4/5 overflow-hidden rounded-photo lg:hidden"
+                >
+                  <Photo
+                    mediaKey={dish.photo}
+                    locale={locale}
+                    sizes="100vw"
+                    aspect="fill"
+                    className="absolute inset-0"
+                  />
+                </div>
+              )}
             </li>
           ))}
         </ul>

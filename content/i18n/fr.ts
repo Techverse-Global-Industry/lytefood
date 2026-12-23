@@ -40,6 +40,7 @@ export const fr = {
     carte: {
       title: "La carte du moment",
       all: "Voir toute la carte",
+      photo: "Voir la photo : {dish}",
     },
     restaurants: {
       title: "Quatre adresses, une même table",

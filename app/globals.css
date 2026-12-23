@@ -387,6 +387,26 @@
   animation-delay: 600ms;
 }
 
+/* A photo that opens upward, as from the table line: the gesture the whole site repeats */
+.photo-opens {
+  animation: photo-open 700ms var(--ease-table) both;
+}
+
+/* In the menu of the moment, the dish under the pointer or the focus leads; the others step back */
+.menu-rows > li {
+  transition: opacity 300ms var(--ease-table);
+}
+
+@media (hover: hover) {
+  .menu-rows:has(> li:hover) > li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+.menu-rows:has(> li:focus-visible, > li :focus-visible) > li:not(:focus-within) {
+  opacity: 0.45;
+}
+
 /*
  * With reduced motion, every change happens at once. Left outside the layers on purpose:
  * unlayered rules win over every layered utility, so no !important is needed.
