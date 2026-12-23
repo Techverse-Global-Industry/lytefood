@@ -105,6 +105,122 @@
   }
 }
 
+@layer components {
+  /* The one main button of a light section: ember with white text */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: var(--radius-control);
+    background-color: var(--color-braise);
+    color: var(--color-nappe);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 150ms var(--ease-table),
+      background-color 150ms var(--ease-table);
+  }
+
+  .button:hover {
+    background-color: #a3401f;
+  }
+
+  /* Pressed, it sinks by 2% */
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+
+  /* The one main button on night blue: pineapple with wood text */
+  .button-ananas {
+    background-color: var(--color-ananas);
+    color: var(--color-bois);
+  }
+
+  .button-ananas:hover {
+    background-color: #f7c55f;
+  }
+
+  /*
+   * A text link: a faint line at rest, then the full line draws in from the left on hover or
+   * focus. The faint line keeps it recognisable as a link without relying on colour.
+   */
+  .link-line {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(
+        color-mix(in srgb, currentColor 35%, transparent),
+        color-mix(in srgb, currentColor 35%, transparent)
+      );
+    background-position:
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    background-size:
+      0% 1.5px,
+      100% 1.5px;
+    padding-bottom: 0.125em;
+    transition: background-size 300ms var(--ease-table);
+  }
+
+  .link-line:hover,
+  .link-line:focus-visible {
+    background-size:
+      100% 1.5px,
+      100% 1.5px;
+  }
+
+  .field-label {
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: var(--text-small--line-height);
+  }
+
+  /* Text boxes and lists: a border of at least 3:1 on white and linen, so the edge shows */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 0.875rem;
+    border: 1px solid rgb(43 24 16 / 0.55);
+    border-radius: var(--radius-control);
+    background-color: var(--color-nappe);
+    color: var(--color-bois);
+    transition: border-color 150ms var(--ease-table);
+  }
+
+  .field:hover {
+    border-color: rgb(43 24 16 / 0.8);
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-bleu);
+    outline-offset: 1px;
+  }
+
+  textarea.field {
+    padding-block: 0.75rem;
+  }
+
+  select.field {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232b1810' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+  }
+}
+
 /*
  * With reduced motion, every change happens at once. Left outside the layers on purpose:
  * unlayered rules win over every layered utility, so no !important is needed.
