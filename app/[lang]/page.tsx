@@ -24,7 +24,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <main>
-      <Hero locale={lang} text={t.home} />
+      <Hero locale={lang} text={{ ...t.home, moments: t.moments }} />
       <OrderBar
         branches={listBranches()}
         locale={lang}

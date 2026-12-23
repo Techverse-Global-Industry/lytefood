@@ -17,6 +17,7 @@ export const fr = {
       titleStart: "Le goût local,",
       titleEnd: "à toute heure.",
       intro: "Cuisine béninoise, café et terrasse à Cotonou.",
+      photoLabel: "Photo du moment",
     },
     menuButton: "Voir le menu",
     book: "Réserver une table",

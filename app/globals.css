@@ -144,6 +144,15 @@
     display: block;
   }
 
+  /* Once React runs, the photo shown, and the one it replaces during a wipe, decide */
+  .hero-photos[data-live] .hero-photo:not([data-shown]) {
+    display: none;
+  }
+
+  .hero-photos[data-live] .hero-photo[data-shown] {
+    display: block;
+  }
+
   /* The one main button of a light section: ember with white text */
   .button {
     display: inline-flex;

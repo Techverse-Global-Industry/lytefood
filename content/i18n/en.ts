@@ -19,6 +19,7 @@ export const en: Dictionary = {
       titleStart: "Local flavour,",
       titleEnd: "at any hour.",
       intro: "Beninese cooking, coffee and a terrace in Cotonou.",
+      photoLabel: "Photo of the moment",
     },
     menuButton: "See the menu",
     book: "Book a table",

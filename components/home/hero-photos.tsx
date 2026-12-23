@@ -1,28 +1,59 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Photo } from "@/components/ui/photo";
 import type { Locale } from "@/lib/i18n";
-import { MOMENTS } from "@/lib/moment";
+import { currentMoment, MOMENTS } from "@/lib/moment";
 import { motionLibrary } from "@/lib/motion";
-import { FINE_POINTER, MOTION_OK } from "@/lib/motion-tokens";
+import { DURATION, FINE_POINTER, MOTION_OK } from "@/lib/motion-tokens";
 import type { Moment } from "@/lib/types";
 
 /** How far the photo follows the pointer, in pixels */
 const DRIFT = 12;
 /** How much the photo grows while the hero scrolls away */
 const ZOOM_AWAY = 1.08;
+/** A sideways swipe at least this long, in pixels, changes the photo */
+const SWIPE = 40;
+/** Longest wait for the next photo before the wipe starts anyway, over its blurred copy */
+const LOAD_WAIT_MS = 1200;
 
-type Props = { locale: Locale; photos: Record<Moment, string> };
+type Props = {
+  locale: Locale;
+  photos: Record<Moment, string>;
+  text: { label: string; moments: Record<Moment, string> };
+};
+
+type Change = { from: Moment; to: Moment; direction: 1 | -1 };
+
+function loaded(frame: HTMLElement): Promise<void> {
+  const image = frame.querySelector("img");
+  if (!image || image.complete) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => resolve();
+    image.addEventListener("load", done, { once: true });
+    image.addEventListener("error", done, { once: true });
+    window.setTimeout(done, LOAD_WAIT_MS);
+  });
+}
 
 /**
- * The four photos of the hero, one per moment; CSS shows the one of the moment named before the
- * first paint. The photo follows a mouse by a few pixels and grows slightly as the page scrolls
- * away from it. Nothing moves with reduced motion or on touch screens.
+ * The four photos of the hero, one per moment; before React starts, CSS shows the one of the
+ * moment named by the inline script. Then small time labels, or a sideways swipe on phones,
+ * change the photo with a wipe. The photo follows a mouse by a few pixels and grows slightly as
+ * the page scrolls away. With reduced motion the photo changes at once and nothing drifts.
  */
-export function HeroPhotos({ locale, photos }: Props) {
+export function HeroPhotos({ locale, photos, text }: Props) {
   const zoom = useRef<HTMLDivElement>(null);
   const drift = useRef<HTMLDivElement>(null);
+  const frames = useRef<Partial<Record<Moment, HTMLDivElement | null>>>({});
+  const [shown, setShown] = useState<Moment | null>(null);
+  const [change, setChange] = useState<Change | null>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const named = document.documentElement.dataset.moment as Moment | undefined;
+    setShown(named && MOMENTS.includes(named) ? named : currentMoment(new Date()));
+  }, []);
 
   useEffect(() => {
     const zoomLayer = zoom.current;
@@ -69,23 +100,132 @@ export function HeroPhotos({ locale, photos }: Props) {
     return () => media.revert();
   }, []);
 
+  // The incoming photo starts closed, before it is drawn, so it never flashes in whole
+  useLayoutEffect(() => {
+    if (!change) return;
+    const frame = frames.current[change.to];
+    if (frame)
+      frame.style.clipPath = change.direction > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
+  }, [change]);
+
+  useEffect(() => {
+    if (!change) return;
+    const frame = frames.current[change.to];
+    if (!frame) return;
+    const { gsap } = motionLibrary();
+    const still = !window.matchMedia(MOTION_OK).matches;
+    let tween: gsap.core.Tween | undefined;
+    let cancelled = false;
+    const finish = () => {
+      frame.style.clipPath = "";
+      setChange((now) => (now === change ? null : now));
+    };
+    if (still) finish();
+    else
+      void loaded(frame).then(() => {
+        if (cancelled) return;
+        tween = gsap.to(frame, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: DURATION.reveal,
+          ease: "table",
+          onComplete: finish,
+        });
+      });
+    return () => {
+      cancelled = true;
+      tween?.kill();
+      frame.style.clipPath = "";
+    };
+  }, [change]);
+
+  const show = (next: Moment) => {
+    if (!shown || next === shown) return;
+    setChange({
+      from: shown,
+      to: next,
+      direction: MOMENTS.indexOf(next) > MOMENTS.indexOf(shown) ? 1 : -1,
+    });
+    setShown(next);
+  };
+
+  const step = (by: 1 | -1) => {
+    if (!shown) return;
+    const index = (MOMENTS.indexOf(shown) + by + MOMENTS.length) % MOMENTS.length;
+    const next = MOMENTS[index];
+    if (next) show(next);
+  };
+
+  const visible = (moment: Moment) => moment === shown || moment === change?.from;
+
   return (
-    <div ref={zoom} className="absolute inset-0">
-      <div ref={drift} className="absolute inset-0">
-        {MOMENTS.map((moment) => (
-          <div key={moment} data-moment={moment} className="hero-photo absolute inset-0">
-            <Photo
-              mediaKey={photos[moment]}
-              locale={locale}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              aspect="fill"
-              backdrop="nuit"
-              priority
-              className="absolute inset-0"
-            />
-          </div>
-        ))}
+    <div
+      data-live={shown ? "" : undefined}
+      className="hero-photos absolute inset-0 touch-pan-y"
+      onPointerDown={(event) => {
+        swipe.current = { x: event.clientX, y: event.clientY };
+      }}
+      onPointerUp={(event) => {
+        const start = swipe.current;
+        swipe.current = null;
+        if (!start) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+      }}
+      onPointerCancel={() => {
+        swipe.current = null;
+      }}
+      // A mouse dragging the photo would otherwise pick up the image itself
+      onDragStart={(event) => event.preventDefault()}
+    >
+      <div ref={zoom} className="absolute inset-0">
+        <div ref={drift} className="absolute inset-0">
+          {MOMENTS.map((moment) => (
+            <div
+              key={moment}
+              ref={(frame) => {
+                frames.current[moment] = frame;
+              }}
+              data-moment={moment}
+              data-shown={visible(moment) ? "" : undefined}
+              className={`hero-photo absolute inset-0 ${moment === change?.to ? "z-10" : ""}`}
+            >
+              <Photo
+                mediaKey={photos[moment]}
+                locale={locale}
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                aspect="fill"
+                backdrop="nuit"
+                priority
+                className="absolute inset-0"
+              />
+            </div>
+          ))}
+        </div>
       </div>
+
+      {shown && (
+        <div className="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-nuit/70 to-transparent pt-16">
+          <fieldset className="flex justify-start gap-5 px-(--spacing-gutter) pb-3 lg:justify-end lg:gap-7 lg:pb-5">
+            <legend className="sr-only">{text.label}</legend>
+            {MOMENTS.map((moment) => (
+              <button
+                key={moment}
+                type="button"
+                aria-pressed={moment === shown}
+                onClick={() => show(moment)}
+                className={`inline-flex min-h-11 items-center font-medium text-small transition-colors duration-150 ease-table ${
+                  moment === shown ? "text-nappe" : "text-nappe/75 hover:text-nappe"
+                }`}
+              >
+                <span className={`link-line link-nav ${moment === shown ? "[--rest:100%]" : ""}`}>
+                  {text.moments[moment]}
+                </span>
+              </button>
+            ))}
+          </fieldset>
+        </div>
+      )}
     </div>
   );
 }

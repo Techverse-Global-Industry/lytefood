@@ -9,7 +9,9 @@ import { MomentMark } from "./moment-mark";
 
 type Props = {
   locale: Locale;
-  text: Pick<Dictionary["home"], "hero" | "menuButton" | "book">;
+  text: Pick<Dictionary["home"], "hero" | "menuButton" | "book"> & {
+    moments: Dictionary["moments"];
+  };
 };
 
 /**
@@ -27,7 +29,11 @@ export function Hero({ locale, text }: Props) {
 
       <div className="bleed-grid lg:min-h-[clamp(36rem,calc(100svh-6.5rem),60rem)]">
         <div className="opening-photo relative col-[full] overflow-hidden h-[48svh] min-h-64 lg:col-[7/full-end] lg:row-start-1 lg:h-auto">
-          <HeroPhotos locale={locale} photos={home.heroPhotos} />
+          <HeroPhotos
+            locale={locale}
+            photos={home.heroPhotos}
+            text={{ label: text.hero.photoLabel, moments: text.moments }}
+          />
           {/* Keeps the header readable where it lies over the photo */}
           <div
             aria-hidden="true"
