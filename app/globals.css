@@ -57,6 +57,18 @@
   padding-inline: var(--spacing-gutter);
 }
 
+/*
+ * A 12-column page with a margin track on each side, so a photo can run from a column to the
+ * screen edge: grid-column "content" for the page column, "full" for edge to edge.
+ */
+@utility bleed-grid {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--spacing-gutter), 1fr)
+    [content-start] repeat(12, minmax(0, calc(var(--container-page) / 12)))
+    [content-end] minmax(var(--spacing-gutter), 1fr) [full-end];
+}
+
 /* Paragraphs stay under 65 characters a line */
 @utility measure {
   max-width: 34em;
@@ -116,6 +128,22 @@
 }
 
 @layer components {
+  /*
+   * The hero shows the photo of the moment the inline script named; Midi without JavaScript.
+   * The hidden ones are lazy, so the browser never downloads them.
+   */
+  .hero-photo {
+    display: none;
+  }
+
+  html:not([data-moment]) .hero-photo[data-moment="midi"],
+  html[data-moment="matin"] .hero-photo[data-moment="matin"],
+  html[data-moment="midi"] .hero-photo[data-moment="midi"],
+  html[data-moment="gouter"] .hero-photo[data-moment="gouter"],
+  html[data-moment="soir"] .hero-photo[data-moment="soir"] {
+    display: block;
+  }
+
   /* The one main button of a light section: ember with white text */
   .button {
     display: inline-flex;
@@ -253,44 +281,5 @@
     animation-iteration-count: 1;
     transition-duration: 0.01ms;
     scroll-behavior: auto;
-  }
-}
-
-/*
- * Scene headlines: each line rises out of its own mask when its scene arrives, the second a beat
- * after the first. Only transform moves, so nothing shifts, and the text is always in the page.
- */
-.headline-line {
-  display: block;
-  overflow: hidden;
-  /* Room for descenders and accents inside the mask */
-  padding-block: 0.06em;
-  margin-block: -0.06em;
-}
-
-.headline-line > span {
-  display: block;
-}
-
-[data-reveal="on"] .headline-line > span {
-  animation: headline-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-[data-reveal="on"] .headline-line + .headline-line > span {
-  animation-delay: 90ms;
-}
-
-@keyframes headline-rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal="on"] .headline-line > span {
-    animation: none;
   }
 }

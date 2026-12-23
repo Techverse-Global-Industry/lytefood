@@ -15,6 +15,11 @@ export const alt = "LYTE FOOD";
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "fr";
-  const scene = getDictionary(locale).home.scenes.midi;
-  return shareCard({ locale, title: scene.title, subtitle: scene.line, photo: "scene.midi" });
+  const hero = getDictionary(locale).home.hero;
+  return shareCard({
+    locale,
+    title: `${hero.titleStart} ${hero.titleEnd}`,
+    subtitle: hero.intro,
+    photo: "scene.midi",
+  });
 }

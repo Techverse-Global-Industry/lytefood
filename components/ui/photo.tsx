@@ -11,25 +11,45 @@ type Props = {
   locale: Locale;
   /** Same format as the sizes attribute, such as "(min-width: 768px) 50vw, 100vw" */
   sizes: string;
-  /** Crop to this ratio, such as "4 / 3"; the photo's own ratio by default */
+  /**
+   * Crop to this ratio, such as "4 / 5"; "fill" to cover a positioned parent, with the size and
+   * place given in className; the photo's own ratio by default.
+   */
   aspect?: string;
   preload?: boolean;
+  /** Ask the browser to fetch it first, for a photo in the first screen */
+  priority?: boolean;
+  /** Shown while the photo loads: linen on light sections, night blue on dark ones */
+  backdrop?: "lin" | "nuit";
   className?: string;
 };
 
-/** A photo from the media list, or a quiet brand placeholder of the same size when there is none. */
-export function Photo({ mediaKey, locale, sizes, aspect, preload = false, className = "" }: Props) {
+/**
+ * A photo from the media list, cropped around its focus point. When a slot has no photo yet, a
+ * quiet brand mark of the same size stands in, so the page never shows a broken image.
+ */
+export function Photo({
+  mediaKey,
+  locale,
+  sizes,
+  aspect,
+  preload = false,
+  priority = false,
+  backdrop = "lin",
+  className = "",
+}: Props) {
   const slot = getMedia(mediaKey);
   const [failed, setFailed] = useState(false);
   if (slot.kind !== "photo") throw new Error(`Not a photo: ${mediaKey}`);
 
   const alt = slot.description[locale];
+  const fill = aspect === "fill";
   const ratio = aspect ?? `${slot.width} / ${slot.height}`;
 
   return (
     <div
-      className={`relative overflow-hidden bg-bleu/10 ${className}`}
-      style={{ aspectRatio: ratio }}
+      className={`overflow-hidden ${fill ? "" : "relative"} ${backdrop === "nuit" ? "bg-nuit" : "bg-lin"} ${className}`}
+      style={fill ? undefined : { aspectRatio: ratio }}
     >
       {slot.file && !failed ? (
         <Image
@@ -39,7 +59,9 @@ export function Photo({ mediaKey, locale, sizes, aspect, preload = false, classN
           sizes={sizes}
           quality={70}
           preload={preload}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover"
+          style={slot.focus ? { objectPosition: slot.focus } : undefined}
           onError={() => setFailed(true)}
         />
       ) : (
@@ -47,12 +69,11 @@ export function Photo({ mediaKey, locale, sizes, aspect, preload = false, classN
         <div
           role="img"
           aria-label={alt}
-          className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-bleu/40"
+          className="absolute inset-0 flex items-center justify-center text-bois/30"
         >
           <span className="[&>svg]:size-10">
             <CutleryIcon />
           </span>
-          <span className="h-1.5 w-6 rounded-full bg-orange-logo" />
         </div>
       )}
     </div>

@@ -15,22 +15,15 @@ export const en: Dictionary = {
     homeLink: "LYTE FOOD, home",
   },
   home: {
+    hero: {
+      titleStart: "Local flavour,",
+      titleEnd: "at any hour.",
+      intro: "Beninese cooking, coffee and a terrace in Cotonou.",
+    },
+    menuButton: "See the menu",
+    book: "Book a table",
     featuredTitle: "Worth a try",
     lastOrderTitle: "Your last order",
-    menuButton: "See today’s menu",
-    scenes: {
-      matin: { title: "Morning in Cotonou.", line: "The coffee is served." },
-      midi: { title: "Midday in Cotonou.", line: "The fish is ready." },
-      gouter: { title: "Afternoon in Cotonou.", line: "The iced tea is ready." },
-      soir: { title: "Evening in Cotonou.", line: "The lamps are coming on." },
-    },
-    turnHint: "Drag across the dish to turn it.",
-    ingredients: {
-      fish: "Fried fish",
-      plantain: "Alloco, fried plantain",
-      sauce: "Chilli sauce and green sauce",
-      plate: "{item} · the plate {price}",
-    },
   },
   nav: {
     label: "Main navigation",

@@ -37,7 +37,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={fontVariables}>
+    // The moment script writes data-moment on <html> before React starts
+    <html lang={lang} className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col antialiased">
         <AppWorker text={getDictionary(lang).app}>
           <Header locale={lang} />

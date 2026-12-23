@@ -63,6 +63,10 @@ const mediaBase = {
   source: z.string().min(1).nullable(),
   file: z.string().startsWith("/").nullable(),
   description: text,
+  focus: z
+    .string()
+    .regex(/^\d{1,3}% \d{1,3}%$/, "object-position such as 50% 40%")
+    .optional(),
   credit: z.string().min(1).nullable(),
 };
 

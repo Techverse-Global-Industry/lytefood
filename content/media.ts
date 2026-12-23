@@ -71,6 +71,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 2622,
+    focus: "50% 45%",
     credit: null,
   },
   {
@@ -84,6 +85,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 1947,
+    focus: "45% 55%",
     credit: null,
   },
   {
@@ -109,6 +111,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 2372,
+    focus: "40% 50%",
     credit: null,
   },
   {
@@ -147,6 +150,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 2400,
+    focus: "50% 35%",
     credit: null,
   },
   {
@@ -160,6 +164,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 2246,
+    focus: "50% 45%",
     credit: null,
   },
   {
@@ -201,6 +206,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 1203,
+    focus: "28% 55%",
     credit: null,
   },
   {
@@ -266,6 +272,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 3000,
+    focus: "50% 68%",
     credit: null,
   },
   {
@@ -279,6 +286,7 @@ export const media: MediaSlot[] = [
     },
     width: 2000,
     height: 1333,
+    focus: "55% 35%",
     credit: null,
   },
   {

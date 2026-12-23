@@ -93,6 +93,8 @@ type MediaBase = {
   /** Path served by the site, or null while the slot is empty */
   file: string | null;
   description: Text;
+  /** Where the eye should land when the photo is cropped, as CSS object-position; centre by default */
+  focus?: string;
   /** Author, source link and licence, or null until they are known */
   credit: string | null;
 };

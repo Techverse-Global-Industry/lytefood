@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DayScroller } from "@/components/home/day-scroller";
+import { Hero } from "@/components/home/hero";
 import { OrderAgain } from "@/components/home/order-again";
 import { DishCard } from "@/components/shop/dish-card";
 import { OpenStatus } from "@/components/ui/open-status";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { featuredDish, listBranches, lowestPrice, sceneDish } from "@/lib/menu";
+import { featuredDish, listBranches } from "@/lib/menu";
 import { MOMENTS } from "@/lib/moment";
-import { formatPrice } from "@/lib/money";
 import { alternates } from "@/lib/seo";
-import type { Moment } from "@/lib/types";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -22,24 +20,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
 
-  const captions = Object.fromEntries(
-    MOMENTS.map((moment) => {
-      const dish = sceneDish(moment);
-      return [moment, dish ? `${dish.name[lang]} · ${formatPrice(lowestPrice(dish), lang)}` : ""];
-    }),
-  ) as Record<Moment, string>;
-  const plate = sceneDish("midi");
-
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-10">
-      <DayScroller
-        locale={lang}
-        captions={captions}
-        platePrice={plate ? formatPrice(lowestPrice(plate), lang) : ""}
-        text={{ ...t.home, moments: t.moments, momentsLabel: t.menu.moments }}
-      />
+    <main>
+      <Hero locale={lang} text={t.home} />
 
-      <div className="mt-6 flex flex-col gap-10">
+      <div className="mx-auto mt-6 flex w-full max-w-6xl flex-col gap-10 px-4 pb-10">
         <OrderAgain
           locale={lang}
           text={{
