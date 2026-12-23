@@ -59,9 +59,10 @@ export function Checkout({ branches, locale, text }: Props) {
   const setQuantity = useCart((state) => state.setQuantity);
   const setCustomer = useCart((state) => state.setCustomer);
   const clearLines = useCart((state) => state.clearLines);
+  const mode = useCart((state) => state.mode);
+  const setMode = useCart((state) => state.setMode);
   const branch = branches.find((candidate) => candidate.slug === slug) ?? branches[0];
 
-  const [mode, setMode] = useState<Mode>("retrait");
   const [chosenSlot, setChosenSlot] = useState("");
   const [note, setNote] = useState("");
   const [coupon, setCoupon] = useState("");
