@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { OPENING_KEY, openingScript } from "@/lib/hero-opening";
 
-function visit(stored: Record<string, string>, reducedMotion: boolean) {
+function visit(stored: Record<string, string>, reducedMotion: boolean, pathname = "/fr/") {
   const dataset: Record<string, string> = {};
   const timers: (() => void)[] = [];
   const window = {
@@ -12,6 +12,7 @@ function visit(stored: Record<string, string>, reducedMotion: boolean) {
       },
     },
     matchMedia: () => ({ matches: !reducedMotion }),
+    location: { pathname },
   };
   new Function("window", "document", "setTimeout", openingScript())(
     window,
@@ -34,6 +35,13 @@ describe("the hero opening", () => {
   it("does not play again in the same visit", () => {
     const { dataset } = visit({ [OPENING_KEY]: "1" }, false);
     expect("opening" in dataset).toBe(false);
+  });
+
+  it("plays only on the home page", () => {
+    const stored: Record<string, string> = {};
+    expect("opening" in visit(stored, false, "/fr/menu/").dataset).toBe(false);
+    expect(stored[OPENING_KEY]).toBeUndefined();
+    expect("opening" in visit(stored, false, "/en").dataset).toBe(true);
   });
 
   it("never plays with reduced motion", () => {

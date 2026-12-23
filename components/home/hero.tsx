@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { home } from "@/content/home";
 import type { Dictionary } from "@/content/i18n/fr";
-import { openingScript } from "@/lib/hero-opening";
 import type { Locale } from "@/lib/i18n";
-import { momentScript } from "@/lib/moment";
 import { HeroPhotos } from "./hero-photos";
 import { MomentMark } from "./moment-mark";
 
@@ -22,9 +20,7 @@ type Props = {
 export function Hero({ locale, text }: Props) {
   return (
     <section data-tone="nuit" className="bg-nuit text-nappe">
-      {/* Runs while the page loads, before the photos below are drawn */}
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from our own constants */}
-      <script dangerouslySetInnerHTML={{ __html: momentScript() + openingScript() }} />
+      {/* The page head names the moment on a full load; this keeps it right on later visits */}
       <MomentMark />
 
       <div className="bleed-grid lg:min-h-[clamp(36rem,calc(100svh-6.5rem),60rem)]">

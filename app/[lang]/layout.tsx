@@ -7,7 +7,9 @@ import { Footer } from "@/components/ui/footer";
 import { Header } from "@/components/ui/header";
 import { isDemo } from "@/lib/demo";
 import { fontVariables } from "@/lib/fonts";
+import { openingScript } from "@/lib/hero-opening";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { momentScript } from "@/lib/moment";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -37,8 +39,13 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    // The moment script writes data-moment on <html> before React starts
+    // The head script writes data-moment and data-opening on <html> before React starts
     <html lang={lang} className={fontVariables} suppressHydrationWarning>
+      <head>
+        {/* Before the first paint: the moment in Cotonou for the hero photo, and the opening */}
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from our own constants */}
+        <script dangerouslySetInnerHTML={{ __html: momentScript() + openingScript() }} />
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <AppWorker text={getDictionary(lang).app}>
           <Header locale={lang} />
