@@ -76,14 +76,14 @@ export function DayStage({ moments, names, label, children }: Props) {
             },
           },
         });
+        // Each moment opens upward from the bottom edge: the frame rises while its contents slide
+        // down by as much, which looks like a reveal and moves only layers, never repaints them
         scenes.forEach((scene, index) => {
           if (index === 0) return;
-          timeline.fromTo(
-            scene,
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", ease: "table" },
-            index - 1,
-          );
+          timeline.fromTo(scene, { yPercent: 100 }, { yPercent: 0, ease: "table" }, index - 1);
+          const inner = scene.querySelector(".day-inner");
+          if (inner)
+            timeline.fromTo(inner, { yPercent: -100 }, { yPercent: 0, ease: "table" }, index - 1);
           const before = scenes[index - 1]?.querySelector(".day-photo");
           if (before)
             timeline.fromTo(before, { scale: 1 }, { scale: ZOOM, ease: "none" }, index - 1);
