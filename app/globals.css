@@ -285,6 +285,54 @@
 }
 
 /*
+ * The opening of the home page, once per visit: the table line draws across, the photo opens
+ * upward from it, then the headline rises line by line; 1.2 s in all. An inline script marks
+ * <html data-opening> before the first paint, so it starts without waiting for any script and
+ * the button can be pressed throughout.
+ */
+@keyframes table-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes photo-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+[data-opening] .opening-table {
+  transform-origin: left;
+  animation: table-draw 500ms var(--ease-table) both;
+}
+
+[data-opening] .opening-photo {
+  animation: photo-open 750ms var(--ease-table) 250ms both;
+}
+
+/* Each line rises out of its own mask, with room for accents and descenders */
+[data-opening] .opening-line {
+  overflow: clip;
+  padding-block: 0.12em 0.08em;
+  margin-block: -0.12em -0.08em;
+}
+
+[data-opening] .opening-line > span {
+  animation: line-rise 600ms var(--ease-table) 480ms both;
+}
+
+[data-opening] .opening-line + .opening-line > span {
+  animation-delay: 600ms;
+}
+
+/*
  * With reduced motion, every change happens at once. Left outside the layers on purpose:
  * unlayered rules win over every layered utility, so no !important is needed.
  */
