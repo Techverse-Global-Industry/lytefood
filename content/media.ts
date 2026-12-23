@@ -25,7 +25,7 @@ export const media: MediaSlot[] = [
       en: "Cappuccino with a leaf drawn in the foam, seen from above on a wooden table",
     },
     width: 2000,
-    height: 1333,
+    height: 1852,
     credit: null,
   },
   {
@@ -44,7 +44,7 @@ export const media: MediaSlot[] = [
       en: "Breakfast table: coffee, orange juice, croissant, bread, ham and cheese",
     },
     width: 2000,
-    height: 2995,
+    height: 2111,
     credit: null,
   },
   {
@@ -57,7 +57,7 @@ export const media: MediaSlot[] = [
       en: "Herb omelette and two slices of toast on a white plate",
     },
     width: 2000,
-    height: 2667,
+    height: 2364,
     credit: null,
   },
   {
@@ -70,7 +70,7 @@ export const media: MediaSlot[] = [
       en: "Whole fried fish on a wooden board, with fries, lime and chilli sauce",
     },
     width: 2000,
-    height: 2211,
+    height: 2622,
     credit: null,
   },
   {
@@ -83,7 +83,7 @@ export const media: MediaSlot[] = [
       en: "Riz au gras and cubes of fried plantain on a white plate",
     },
     width: 2000,
-    height: 2667,
+    height: 1947,
     credit: null,
   },
   {
@@ -108,7 +108,7 @@ export const media: MediaSlot[] = [
       en: "Pineapple juice in a tall glass with a slice of pineapple, in front of a whole pineapple",
     },
     width: 2000,
-    height: 2726,
+    height: 2372,
     credit: null,
   },
   {
@@ -133,7 +133,7 @@ export const media: MediaSlot[] = [
       en: "Golden slices of fried plantain on a white plate",
     },
     width: 2000,
-    height: 1335,
+    height: 1756,
     credit: null,
   },
   {
@@ -146,7 +146,7 @@ export const media: MediaSlot[] = [
       en: "Chickens on the grill, one lifted with tongs",
     },
     width: 2000,
-    height: 3000,
+    height: 2400,
     credit: null,
   },
   {
@@ -159,7 +159,7 @@ export const media: MediaSlot[] = [
       en: "Large platter of rice, fries, plantain, skewers, peppers and sauce",
     },
     width: 2000,
-    height: 2656,
+    height: 2246,
     credit: null,
   },
   {
@@ -187,20 +187,20 @@ export const media: MediaSlot[] = [
       en: "Morning: a cappuccino on a wooden table",
     },
     width: 2000,
-    height: 1333,
+    height: 1852,
     credit: null,
   },
   {
     key: "scene.midi",
     kind: "photo",
-    source: "fish.jpg",
-    file: published("photos", "midi-poisson-frit.jpg"),
+    source: "pexels-criss-33649028.jpg",
+    file: published("photos", "midi-poissons-panier.jpg"),
     description: {
-      fr: "Midi : poisson frit, frites et sauce pimentée sur une planche",
-      en: "Midday: fried fish, fries and chilli sauce on a board",
+      fr: "Midi : deux poissons frits servis en paniers, avec frites, citron vert et salade",
+      en: "Midday: two fried fish served in baskets, with fries, lime and salad",
     },
     width: 2000,
-    height: 2211,
+    height: 1203,
     credit: null,
   },
   {
@@ -213,7 +213,7 @@ export const media: MediaSlot[] = [
       en: "Afternoon: a cold pineapple juice",
     },
     width: 2000,
-    height: 2726,
+    height: 2372,
     credit: null,
   },
   {
@@ -251,8 +251,8 @@ export const media: MediaSlot[] = [
       fr: "Un chef fait flamber une poêle en cuisine",
       en: "A chef flambés a pan in the kitchen",
     },
-    width: 2000,
-    height: 3000,
+    width: 1762,
+    height: 3701,
     credit: null,
   },
   {
