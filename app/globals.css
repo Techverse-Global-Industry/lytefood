@@ -19,10 +19,15 @@
   --color-orange-logo: #ce5a39;
 
   --font-sans: var(--font-hanken), system-ui, sans-serif;
-  --font-display: var(--font-gabarito), system-ui, sans-serif;
+  --font-display: var(--font-young-serif), Georgia, serif;
 }
 
 @layer base {
+  html {
+    /* Young Serif has one weight: never fake a bold one */
+    font-synthesis-weight: none;
+  }
+
   body {
     background-color: var(--color-nappe);
     color: var(--color-bois);
@@ -34,7 +39,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 400;
   }
 
   :focus-visible {
