@@ -38,6 +38,10 @@ export const en: Dictionary = {
         soir: "The lamps are coming on.",
       },
     },
+    carte: {
+      title: "On the menu right now",
+      all: "See the full menu",
+    },
     lastOrderTitle: "Your last order",
   },
   nav: {

@@ -36,6 +36,10 @@ export const fr = {
         soir: "Les lampes s’allument.",
       },
     },
+    carte: {
+      title: "La carte du moment",
+      all: "Voir toute la carte",
+    },
     lastOrderTitle: "Votre dernière commande",
   },
   nav: {

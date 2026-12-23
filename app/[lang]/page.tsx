@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DayAtLyte } from "@/components/home/day-at-lyte";
 import { Hero } from "@/components/home/hero";
+import { MenuOfMoment } from "@/components/home/menu-of-moment";
 import { OrderAgain } from "@/components/home/order-again";
 import { OrderBar } from "@/components/home/order-bar";
 import { ThreePlates } from "@/components/home/three-plates";
 import { OpenStatus } from "@/components/ui/open-status";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { listBranches } from "@/lib/menu";
+import { listBranches, listDishes } from "@/lib/menu";
 import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -49,6 +50,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         locale={lang}
         text={{
           day: t.home.day,
+          moments: t.moments,
+          add: { ...t.menu, added: t.dish.added, notServed: t.dish.notServed },
+        }}
+      />
+      <MenuOfMoment
+        dishes={listDishes()}
+        locale={lang}
+        text={{
+          carte: t.home.carte,
+          tabs: t.menu.moments,
           moments: t.moments,
           add: { ...t.menu, added: t.dish.added, notServed: t.dish.notServed },
         }}
