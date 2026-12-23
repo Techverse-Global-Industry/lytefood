@@ -38,7 +38,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang} className={fontVariables}>
-      <body className="flex min-h-dvh flex-col pb-16 antialiased md:pb-0">
+      <body className="flex min-h-dvh flex-col antialiased">
         <AppWorker text={getDictionary(lang).app}>
           <Header locale={lang} />
           <div className="flex-1">{children}</div>

@@ -366,6 +366,11 @@ export const en: Dictionary = {
     back: "Back to orders",
   },
   footer: {
+    tagline: "Local flavour, at any hour.",
+    siteMap: "Site map",
+    pages: "Pages",
+    restaurants: "Our restaurants",
+    help: "Help and information",
     privacy: "Privacy",
     legal: "Legal notice",
     demo: "Demo. Illustrative photos and sample prices.",

@@ -371,6 +371,11 @@ export const fr = {
     back: "Retour aux commandes",
   },
   footer: {
+    tagline: "Le goût local, à toute heure.",
+    siteMap: "Plan du site",
+    pages: "Pages",
+    restaurants: "Nos restaurants",
+    help: "Aide et informations",
     privacy: "Confidentialité",
     legal: "Mentions légales",
     demo: "Démo. Photos d’illustration et prix d’exemple.",
